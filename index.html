@@ -2413,7 +2413,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 .mug-row input:focus,.mug-row select:focus{border-color:#2f6fd0;box-shadow:0 0 0 1px #2f6fd0;outline:none}
 .mug-w-name{width:420px}.mug-w-alias{width:200px}.mug-w-lang{width:130px}.mug-w-langalias{width:278px}
 .mug-under-wrap{position:relative;display:inline-flex;width:420px}.mug-under-wrap input{width:100%}
-.mug-uqc-list{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:220px;overflow:auto;background:#fff;border:1px solid #d7dfe8;border-radius:8px;box-shadow:0 14px 30px rgba(16,24,40,.14);z-index:40;padding:5px 0}
+.mug-uqc-list{display:none;position:fixed;max-height:220px;overflow:auto;background:#fff;border:1px solid #d7dfe8;border-radius:8px;box-shadow:0 14px 30px rgba(16,24,40,.14);z-index:40;padding:5px 0}
 .mug-uqc-list button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:7px 12px;font-size:13px;color:#1f2937;cursor:pointer}
 .mug-uqc-list button:hover,.mug-uqc-list button.mug-uqc-cur{background:#edf1fb}
 .mug-uqc-list button.custom{color:#1d4ed8;font-weight:700}
@@ -2430,10 +2430,8 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 .mugc-option .v{font-weight:700;color:#172033;flex:none}
 .mugc-option input{display:none}
 .mugc-option:hover{background:#f4f7fd}
-.mugc-option.mugc-focus{background:#172033;color:#fff;outline:none;box-shadow:none}
-.mugc-option.mugc-focus .v{color:#fff}
-#mayaacc-unit-config .mugc-option.mayaacc-f12-final-active,#mayaacc-unit-config .mugc-option.mayaacc-f12-active-row{background:#172033!important;color:#fff!important;outline:2px solid #172033!important;box-shadow:none!important}
-#mayaacc-unit-config .mugc-option.mayaacc-f12-final-active .v,#mayaacc-unit-config .mugc-option.mayaacc-f12-active-row .v{color:#fff!important}
+.mugc-option.mugc-focus{background:#edf1fb;border-color:#8ba5df;box-shadow:0 0 0 2px rgba(87,126,214,.10);outline:2px solid #7b9ae0;outline-offset:-2px}
+#mayaacc-unit-config .mugc-option.mayaacc-f12-final-active,#mayaacc-unit-config .mugc-option.mayaacc-f12-active-row{background:#edf1fb!important;outline:2px solid #7b9ae0!important;outline-offset:-2px!important;box-shadow:0 0 0 2px rgba(123,154,224,.10)!important}
 .mugc-footer{display:flex;justify-content:space-between;gap:8px;padding:11px 18px;border-top:1px solid #e3e8ef;background:#fff}
 .mugc-footer button{border:1px solid #d7dee8;background:#fff;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}
 .mugc-footer .primary{background:#1d2d42;color:#fff;border-color:#1d2d42}
@@ -2547,7 +2545,41 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     });
     list.innerHTML=html;
   }
-  function openUqc(){uqcIndex=1;paintUqc();uqcOpen=true;$('muUqcList').style.display='block';}
+  /* Run #39 fix: the list is position:fixed (it used to be absolute inside
+     .mug-main, whose overflow:auto clipped its bottom ~48px so the last
+     items could never be seen or clicked). Position it from the field's
+     viewport rect on open, and re-position while open. */
+  function positionUqc(){
+    const list=$('muUqcList'),f=$('muUqc');if(!list||!f)return;
+    /* The list is position:fixed, but its containing block is the overlay
+       (#mayaacc-unit-overlay, backdrop-filter makes it one) — and the
+       overlay starts 48px below the viewport top (under the top bar). So
+       the list's top/left are OVERLAY-relative, while getBoundingClientRect
+       is viewport-relative: subtract the overlay's rect. Without this the
+       list rendered 48px too low (top 403 for a 351 field). */
+    const ov=$('mayaacc-unit-overlay');if(!ov)return;
+    const orc=ov.getBoundingClientRect();
+    const r=f.getBoundingClientRect();
+    const availBelow=orc.bottom-r.bottom-8,availAbove=r.top-orc.top-8;
+    const fullH=Math.min(list.scrollHeight||220,220);
+    let top,mh;
+    if(availBelow>=fullH||availBelow>=availAbove){mh=Math.min(220,Math.max(120,availBelow));top=r.bottom-orc.top+4;}
+    else{mh=Math.min(220,Math.max(120,availAbove));top=r.top-orc.top-4-Math.min(fullH,mh);}
+    list.style.left=(r.left-orc.left)+'px';list.style.width=r.width+'px';list.style.top=top+'px';list.style.maxHeight=mh+'px';
+  }
+  function ensureUqcCurVisible(){
+    const list=$('muUqcList');if(!list)return;
+    const cur=list.querySelector('.mug-uqc-cur');if(cur)cur.scrollIntoView({block:'nearest'});
+  }
+  function repositionUqc(){
+    if(!uqcOpen)return;
+    const f=$('muUqc'),main=document.querySelector('.mug-main');
+    if(!f||!main)return;
+    const fr=f.getBoundingClientRect(),mr=main.getBoundingClientRect();
+    if(fr.bottom<mr.top||fr.top>mr.bottom){closeUqc();return;}
+    positionUqc();
+  }
+  function openUqc(){uqcIndex=1;paintUqc();uqcOpen=true;$('muUqcList').style.display='block';positionUqc();ensureUqcCurVisible();}
   function closeUqc(){uqcOpen=false;const l=$('muUqcList');if(l)l.style.display='none';}
   function pickUqc(i){
     const rows=uqcRows();if(i<0||i>=rows.length)return;
@@ -2720,7 +2752,8 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     if(uqcOpen){
       if(k==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeUqc();$('muUqc').focus();return;}
       if(k==='Enter'){e.preventDefault();e.stopImmediatePropagation();pickUqc(uqcIndex);return;}
-      if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();const rows=uqcRows();uqcIndex=(uqcIndex+(k==='ArrowDown'?1:-1)+rows.length)%rows.length;paintUqc();return;}
+      if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();const rows=uqcRows();uqcIndex=(uqcIndex+(k==='ArrowDown'?1:-1)+rows.length)%rows.length;paintUqc();ensureUqcCurVisible();return;}
+      if(k==='PageDown'||k==='PageUp'){e.preventDefault();e.stopImmediatePropagation();const rows=uqcRows();uqcIndex=Math.max(0,Math.min(rows.length-1,uqcIndex+(k==='PageDown'?7:-7)));paintUqc();ensureUqcCurVisible();return;}
       if(k==='Tab'){closeUqc();return;}
       /* Ctrl+A / Ctrl+S / F12 / F10 / F3 must not be swallowed: close the list and let the key fall through. */
       if((ctrl&&(k==='a'||k==='A'||k==='s'||k==='S'))||k==='F12'||k==='F10'||k==='F3'){closeUqc();return;}
@@ -2754,7 +2787,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
   document.addEventListener('input',function(e){
     if(e.target===$('muUqc')){
       if(!uqcOpen){openUqc();}
-      else{uqcIndex=1;paintUqc();}
+      else{uqcIndex=1;paintUqc();const l=$('muUqcList');if(l)l.scrollTop=0;positionUqc();}
     }
     if(e.target===$('muType')){applyConfig();}
     if(e.target===$('muNewUqcCode')){e.target.value=e.target.value.toUpperCase();}
@@ -2766,10 +2799,23 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     const b=e.target&&e.target.closest?e.target.closest('#muUqcList button'):null;
     if(b){const i=parseInt(b.getAttribute('data-i'),10);if(!isNaN(i))pickUqc(i);}
   });
-  document.addEventListener('mouseover',function(e){
+  /* Run #39 fix: hover tracking uses mousemove + a pointer-position guard.
+     The old mouseover handler re-fired on every paintUqc() innerHTML
+     rebuild (Chrome re-dispatches mouseover on the button under the
+     stationary cursor), snapping the highlight back to the hovered item
+     and making ArrowDown look dead. A mousemove with unchanged
+     coordinates is a synthetic re-dispatch, not a real pointer move. */
+  let uqcMouseX=-1,uqcMouseY=-1;
+  document.addEventListener('mousemove',function(e){
+    if(e.clientX===uqcMouseX&&e.clientY===uqcMouseY)return;
+    uqcMouseX=e.clientX;uqcMouseY=e.clientY;
     const b=e.target&&e.target.closest?e.target.closest('#muUqcList button'):null;
     if(b){const i=parseInt(b.getAttribute('data-i'),10);if(!isNaN(i)&&i!==uqcIndex){uqcIndex=i;paintUqc();}}
   });
+  /* Run #39 fix: keep the fixed-position list glued to its field while the
+     form scrolls or the window resizes; close it if the field scrolls away. */
+  document.addEventListener('scroll',function(e){if(!uqcOpen)return;if(e.target===$('muUqcList'))return;repositionUqc();},true);
+  window.addEventListener('resize',function(){if(uqcOpen)positionUqc();});
 
   window.mayaOpenUnit=open;
   window.mayaCloseUnit=function(after){var _done=function(){close(true);if(typeof after==='function')after();};if(window.__mayaFormDirty&&window.__mayaFormDirty('Unit')){if(window.__mayaAskQuit)window.__mayaAskQuit('Unit',_done);else _done();}else _done();};
