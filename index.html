@@ -4296,6 +4296,11 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     if(shown(m.confirm))return {type:'confirm',name,m,id:m.confirm};
     if(m.tree&&shown(m.tree))return {type:'tree',name,m,id:m.tree};
     if(m.lists&&m.lists.some(id=>shown(id)))return {type:'list',name,m,id:m.lists.find(id=>shown(id))};
+    /* Run #40 fix: Godown More Details is a layer of its own — Esc closes
+       only More. Other masters' More sections are NOT added here; they
+       share the same gap (reported, not changed in this fix) and get
+       their own layer on their turn. */
+    if(name==='Godown'&&shown('mgdMoreSection'))return {type:'more',name,m,id:'mgdMoreSection'};
     return {type:'module',name,m,id:m.overlay};
   }
 
@@ -4431,6 +4436,16 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
         if(typeof fn==='function')fn();else{const list=$(layer.id);if(list)list.style.display='none';}
         return;
       }
+      return;
+    }
+
+    // More Details (Godown only — see activeLayer): Esc closes More only,
+    // never the form. Other keys fall through to the form (Enter/Tab must
+    // keep working in the More fields).
+    if(layer&&layer.type==='more'&&e.key==='Escape'){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      if(typeof window.mayaToggleGodownMore==='function')window.mayaToggleGodownMore();
       return;
     }
 
@@ -4901,7 +4916,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
   <div id="mayaacc-godown-panel" role="dialog" aria-modal="true" aria-labelledby="mgdTitle">
     <div class="mgd-content">
       <div class="mgd-main">
-        <div class="mgd-title"><h2 id="mgdTitle">Create Godown</h2><div class="mgd-chip" id="mgdCompanyChip">Current Company</div><button class="mgd-close" type="button" onclick="mayaCloseGodown()">×</button></div>
+        <div class="mgd-title"><h2 id="mgdTitle">Create Godown</h2><div class="mgd-chip" id="mgdCompanyChip">Current Company</div><button class="mgd-close" type="button" onclick="mayaQuitGodownStep()">×</button></div>
         <div class="mgd-row"><label for="mgdName">Godown Name*</label><input id="mgdName" class="mgd-w-name" autocomplete="off" placeholder="e.g. Main Godown"></div>
         <div class="mgd-sec"><h3>Basic Details</h3>
           <div class="mgd-row" data-gd-config="alias"><label for="mgdAlias">Alias / Nickname</label><input id="mgdAlias" class="mgd-w-alias" autocomplete="off" placeholder="Optional"></div>
@@ -4935,7 +4950,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
         </div>
       </div>
     </div>
-    <div class="mgd-footer"><div class="maya-create-foot"><span class="mcf-seg" onclick="mayaCloseGodown()"><u class="maya-u-dbl">Q</u> Quit</span><span class="mcf-seg" onclick="mayaSaveGodown(false)"><u>A</u> Accept</span><span class="mcf-seg off" onclick="window.__mayaCreateDeleteToast&&window.__mayaCreateDeleteToast('Godown')"><u>D</u> Delete</span></div></div>
+    <div class="mgd-footer"><div class="maya-create-foot"><span class="mcf-seg" onclick="mayaQuitGodownStep()"><u class="maya-u-dbl">Q</u> Quit</span><span class="mcf-seg" onclick="mayaSaveGodown(false)"><u>A</u> Accept</span><span class="mcf-seg off" onclick="window.__mayaCreateDeleteToast&&window.__mayaCreateDeleteToast('Godown')"><u>D</u> Delete</span></div></div>
     <div id="mgdConfirm" class="mg-confirm"><div class="mg-confirm-card"><h3>Save Godown?</h3><p id="mgdConfirmText">Save this Godown in the current company?</p><div class="mg-confirm-actions"><button type="button" onclick="mayaCloseGodownConfirm()">Cancel</button><button type="button" class="primary" onclick="mayaConfirmGodownSave()">Save</button></div></div></div>
   </div>
   <aside class="mgd-side">
@@ -5169,7 +5184,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     /* F3 menu / F10 picker own their keys. */
     if($('maya-f3-menu')&&$('maya-f3-menu').style.display==='block')return;
     if($('mlgOtherMasters')&&$('mlgOtherMasters').style.display==='flex')return;
-    if(k==='Escape'){e.preventDefault();if(window.mayaCloseGodown)window.mayaCloseGodown();}
+    if(k==='Escape'){e.preventDefault();quitStep();}
     else if(k==='F12'){e.preventDefault();configOpen();}
     else if(k==='F10'){e.preventDefault();if(window.mayaOpenOtherMasters)window.mayaOpenOtherMasters('Godown');}
     else if(ctrl&&!e.altKey&&(k==='i'||k==='I')){e.preventDefault();toggleMore();}
@@ -5205,6 +5220,12 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
   document.addEventListener('change',function(e){
     if(e.target&&e.target.id&&e.target.id.startsWith('mgdc')){syncCfgValues();}
   });
+  /* Run #40 fix: layer-by-layer quit — Esc / Q with More Details open
+     closes only More; otherwise the form quits (dirty → quit dialog).
+     Godown records its return and clears its form on open, so it does
+     NOT share the Price List return/discard bugs. */
+  function quitStep(){if(moreOpen){moreOpen=false;applyConfig();}else if(window.mayaCloseGodown)window.mayaCloseGodown();}
+  window.mayaQuitGodownStep=quitStep;
   window.mayaOpenGodown=open;
   window.mayaCloseGodown=function(after){var _done=function(){close(true);if(typeof after==='function')after();};if(window.__mayaFormDirty&&window.__mayaFormDirty('Godown')){if(window.__mayaAskQuit)window.__mayaAskQuit('Godown',_done);else _done();}else _done();};
   window.mayaCloseGodownRaw=close;
@@ -19683,6 +19704,7 @@ body.maya-topbar-on #mayaacc-stock-overlay,
 body.maya-topbar-on #mayaacc-unit-overlay,
 body.maya-topbar-on #mayaacc-godown-overlay,
 body.maya-topbar-on #mayaacc-cost-centre-overlay,
+body.maya-topbar-on #maya-pl-ov,
 body.maya-topbar-on #mayaacc-voucher-type-overlay,
 body.maya-topbar-on #mayaacc-alter-other,
 body.maya-topbar-on #mayaacc-sound-settings,
@@ -26512,8 +26534,8 @@ function plOverlay(){
     '</aside>';
   document.body.appendChild(ov);
   plBuildCfgBox();
-  $('maya-pl-x').addEventListener('click',function(){closePriceLists();});
-  $('mplQuitSeg').addEventListener('click',function(){closePriceLists();});
+  $('maya-pl-x').addEventListener('click',function(){plQuitStep();});
+  $('mplQuitSeg').addEventListener('click',function(){plQuitStep();});
   $('mplAcceptSeg').addEventListener('click',function(){plDoSaveFlow('save');});
   $('mplDelSeg').addEventListener('click',function(){if(window.__mayaCreateDeleteToast)window.__mayaCreateDeleteToast('Price List');});
   $('maya-pl-new').addEventListener('click',function(){plNewList();});
@@ -26811,8 +26833,11 @@ function plCommitSave(mode){
     plDoNew();
     toast('Saved “'+savedName+'”. Ready for the next list.');
   }else{
+    /* Run #40 fix: capture the name first — closePriceListsRaw() now
+       discards the working copy (bug 2), so __plEd is null after it. */
+    var savedName2=__plEd.name;
     closePriceListsRaw();
-    toast('Price list “'+__plEd.name+'” '+(isNew?'created.':'updated.'));
+    toast('Price list “'+savedName2+'” '+(isNew?'created.':'updated.'));
   }
 }
 /* ---- delete ---- */
@@ -26924,6 +26949,13 @@ function plToggleMore(){
   if(__plMoreOpen)plRenderInfo();
   toast(__plMoreOpen?'More Details shown.':'More Details hidden.');
 }
+/* Run #40 fix (bug 1): layer-by-layer quit. Esc / Q / × with More Details
+   open closes only More; otherwise the form quits (dirty → quit dialog).
+   Pickers, F12, F10/F3 and the dialogs own their own Escape above. */
+function plQuitStep(){
+  if(__plMoreOpen){__plMoreOpen=false;var m=$('plMoreSection');if(m)m.style.display='none';return;}
+  closePriceLists();
+}
 /* ---- Enter / Tab order + required-field rule ---- */
 var PL_ORDER=['plName','plItem','plRate','plFrom','plTo','plParty'];
 function plVisibleOrder(){
@@ -27025,7 +27057,7 @@ function plKeydown(e){
   if(ctrl&&!e.altKey&&(k==='i'||k==='I')){e.preventDefault();plToggleMore();return;}
   if(ctrl&&!e.altKey&&(k==='a'||k==='A')){e.preventDefault();plDoSaveFlow('save');return;}
   if(ctrl&&!e.altKey&&(k==='s'||k==='S')){e.preventDefault();plDoSaveFlow('new');return;}
-  if(k==='Escape'){e.preventDefault();closePriceLists();return;}
+  if(k==='Escape'){e.preventDefault();plQuitStep();return;}
   if((k==='Enter'||k==='Tab')&&PL_ORDER.indexOf(activeId)>=0){
     e.preventDefault();
     if(e.shiftKey&&k==='Tab')plMovePrev(activeId);
@@ -27036,6 +27068,10 @@ function plKeydown(e){
 document.addEventListener('keydown',plKeydown);
 function openPriceLists(){
   try{
+    /* Run #40 fix (bug 1): record the return BEFORE closeCreateMaster,
+       like every other master — quitting returns to the Create menu
+       instead of landing on the Gateway. */
+    if(window.__mayaRecordReturn)window.__mayaRecordReturn('Price List');
     if(typeof closeCreateMaster==='function')closeCreateMaster();
     var ov=plOverlay();
     $('maya-pl-co').textContent=companyName();
@@ -27056,6 +27092,11 @@ function plClosePanelRaw(){
   if(__plItemPicker)__plItemPicker.closeList();
   if(__plPartyPicker)__plPartyPicker.closeList();
   ['plConfirmMod','plDeleteMod','plDiscardMod'].forEach(function(id){var d=$(id);if(d)d.classList.remove('open');});
+  /* Run #40 fix (bug 2): quitting discards the working copy completely,
+     so a reopen reloads the saved record from storage. Reset the More /
+     pending state too, so a reopen never restores a stale layer. */
+  __plEd=null;__plMoreOpen=false;__plPendingSave=null;__plPendingSwitch=null;
+  var _m=$('plMoreSection');if(_m)_m.style.display='none';
   var ov=$('maya-pl-ov');
   if(ov){ov.style.display='none';ov.setAttribute('aria-hidden','true');}
   if(window.__mayaReturnToMenu)window.__mayaReturnToMenu();
