@@ -63,7 +63,7 @@ window.addEventListener('keydown',function(e){
      typing a Group/Ledger/... name used to be yanked into the picker
      search because onTop() only samples one screen point, and jsdom has
      no elementFromPoint at all, so tests never saw it. */
-  var TOP_LAYER_IDS=['mayaacc-group-overlay','mayaacc-ledger-overlay','mayaacc-stock-overlay','mayaacc-unit-overlay','mayaacc-godown-overlay','mayaacc-cost-centre-overlay','mayaacc-voucher-type-overlay','mayaacc-tax-gst-overlay','mayaacc-group-config','mayaacc-ledger-config','mayaacc-stock-config','mayaacc-unit-config','mayaacc-godown-config','mayaacc-cost-centre-config','mayaacc-voucher-type-config','mayaacc-tax-gst-config','mgConfirm','mlgConfirm','msiConfirm','muConfirm','mgdConfirm','mccConfirm','mvtConfirm','mtgConfirm','mgTree','mlgTree','mlgStateList','mlgDistrictList','mlgCountryList','mlgGSTTypeList','mlgGstRateList','msiTree','mgdTree','mccTree','mayaacc-voucher-entry-overlay','mayaacc-reports-overlay','maya-print-dialog','mayaacc-alter-group-form','mayaacc-alter-ledger-form','mayaacc-alter-other','alterGroupPickerDialog','alterLedgerPickerDialog','mayaacc-hsn-finder','msj-ov','mpy-ov','mhp-ov','maya-security-dialog','maya-setup-screen','maya-unlock-screen','mayaacc-voucher-entry-config','mveOtherDialog','mveMasterPicker','mtlp-ov','mtlu-ov','mtl-type-ov'];
+  var TOP_LAYER_IDS=['mayaacc-group-overlay','mayaacc-ledger-overlay','mayaacc-stock-overlay','mayaacc-unit-overlay','mayaacc-godown-overlay','mayaacc-cost-centre-overlay','mayaacc-voucher-type-overlay','mayaacc-tax-gst-overlay','maya-pl-ov','mayaacc-group-config','mayaacc-ledger-config','mayaacc-stock-config','mayaacc-unit-config','mayaacc-godown-config','mayaacc-cost-centre-config','mayaacc-voucher-type-config','mayaacc-tax-gst-config','maya-pl-config','mgConfirm','mlgConfirm','msiConfirm','muConfirm','mgdConfirm','mccConfirm','mvtConfirm','mtgConfirm','mgTree','mlgTree','mlgStateList','mlgDistrictList','mlgCountryList','mlgGSTTypeList','mlgGstRateList','msiTree','mgdTree','mccTree','mayaacc-voucher-entry-overlay','mayaacc-reports-overlay','maya-print-dialog','mayaacc-alter-group-form','mayaacc-alter-ledger-form','mayaacc-alter-other','alterGroupPickerDialog','alterLedgerPickerDialog','mayaacc-hsn-finder','msj-ov','mpy-ov','mhp-ov','maya-security-dialog','maya-setup-screen','maya-unlock-screen','mayaacc-voucher-entry-config','mveOtherDialog','mveMasterPicker','mtlp-ov','mtlu-ov','mtl-type-ov'];
   function layerShown(el){
     if(!el)return false;
     if(el.getAttribute('aria-hidden')==='true')return false;
@@ -833,7 +833,7 @@ window.addEventListener('DOMContentLoaded',()=>{populate();updateGSTFields()}) }
       'mayaacc-ledger-overlay','mayaacc-ledger-config','mlgConfirm','mlgTree',
       'mayaacc-stock-overlay','mayaacc-stock-config','msiConfirm','msiTree','mayaacc-hsn-finder',
       'mayaacc-unit-overlay','mayaacc-unit-config','muConfirm',
-      'mayaacc-godown-overlay','mayaacc-godown-config','mgdConfirm','mgdTree',
+      'mayaacc-godown-overlay','mayaacc-godown-config','mgdConfirm','mgdTree','maya-pl-ov','maya-pl-config',
       'mayaacc-cost-centre-overlay','mayaacc-cost-centre-config','mccConfirm','mccTree',
       'mayaacc-voucher-type-overlay','mayaacc-voucher-type-config','mvtConfirm','mayaacc-tax-gst-overlay','mayaacc-tax-gst-config','mtgConfirm','mayaacc-stock-group-overlay','mayaacc-stock-group-config','msgConfirm','msgTree','mayaacc-stock-cat-overlay','mayaacc-stock-cat-config','mscConfirm','mscTree','mayaacc-voucher-entry-overlay','mayaacc-reports-overlay','mayaacc-alter-other','mayaacc-sound-settings','mayaacc-backup','mdt-ov','mxc-ov','miox-ov','mhp-ov','mdb-ov','mayaacc-voucher-entry-config','mveOtherDialog','mveMasterPicker','alterMasterDialog','alterGroupPickerDialog','mayaacc-alter-group-form','alterLedgerPickerDialog','mayaacc-alter-ledger-form','mtlp-ov','mtlu-ov','mtl-type-ov'
     ];
@@ -1626,7 +1626,7 @@ document.addEventListener('keydown',e=>{const m=document.getElementById('alterMa
   function pickerPick(){var items=pickerItems();var i=-1;items.forEach(function(el,j){if(el.classList.contains('sel'))i=j;});if(i<0)i=0;if(window.mayaPickOtherMaster)window.mayaPickOtherMaster(i);}
   function formOpen(){
     try{if(window.__ctOpenForm&&window.__ctOpenForm())return true;}catch(e){}
-    var ids=['mayaacc-group-overlay','mayaacc-ledger-overlay','mayaacc-stock-overlay','mayaacc-unit-overlay','mayaacc-godown-overlay','mayaacc-cost-centre-overlay','mayaacc-voucher-type-overlay','mayaacc-tax-gst-overlay','mayaacc-stock-group-overlay','mayaacc-stock-cat-overlay','mayaacc-currency-overlay','mayaacc-reports-overlay','mayaacc-voucher-entry-overlay','mayaacc-alter-group-form','mayaacc-alter-ledger-form','alterMasterDialog','createMasterDialog'];
+    var ids=['mayaacc-group-overlay','mayaacc-ledger-overlay','mayaacc-stock-overlay','mayaacc-unit-overlay','mayaacc-godown-overlay','mayaacc-cost-centre-overlay','mayaacc-voucher-type-overlay','mayaacc-tax-gst-overlay','mayaacc-stock-group-overlay','mayaacc-stock-cat-overlay','mayaacc-currency-overlay','maya-pl-ov','mayaacc-reports-overlay','mayaacc-voucher-entry-overlay','mayaacc-alter-group-form','mayaacc-alter-ledger-form','alterMasterDialog','createMasterDialog'];
     for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&getComputedStyle(el).display!=='none'&&el.getAttribute('aria-hidden')!=='true')return true;}
     return false;
   }
@@ -1903,6 +1903,7 @@ document.addEventListener('keydown',e=>{const m=document.getElementById('alterMa
     if(name==='Currency'){return function(cb){if(window.__mayaFormDirty&&window.__mayaFormDirty('Currency')){if(window.mayaCloseCurrency)window.mayaCloseCurrency(cb);}else{if(window.mayaCloseCurrencyRaw)window.mayaCloseCurrencyRaw(false);cb();}};}
     if(name==='Voucher Type'){return function(cb){if(window.__mayaFormDirty&&window.__mayaFormDirty('Voucher Type')){if(window.mayaCloseVoucherType)window.mayaCloseVoucherType(cb);}else{if(window.mayaCloseVoucherTypeRaw)window.mayaCloseVoucherTypeRaw(false);cb();}};}
     if(name==='Cost Centre'){return function(cb){if(window.__mayaFormDirty&&window.__mayaFormDirty('Cost Centre')){if(window.mayaCloseCostCentre)window.mayaCloseCostCentre(cb);}else{if(window.mayaCloseCostCentreRaw)window.mayaCloseCostCentreRaw(false);cb();}};}
+    if(name==='Price List'){return function(cb){if(window.__plDirty&&window.__plDirty()){if(window.mayaClosePriceLists)window.mayaClosePriceLists(cb);}else{if(window.mayaClosePriceListsRaw)window.mayaClosePriceListsRaw();cb();}};}
     if(name==='Gateway'){return function(cb){cb();};}
     return null;
   }
@@ -2786,12 +2787,19 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
   });
   document.addEventListener('input',function(e){
     if(e.target===$('muUqc')){
+      /* Run #40 focus guard: a programmatic value set while the field is
+         NOT focused must not pop the list open (same latent pattern as
+         the Godown tree / Price List pickers). */
+      if(document.activeElement!==$('muUqc'))return;
       if(!uqcOpen){openUqc();}
       else{uqcIndex=1;paintUqc();const l=$('muUqcList');if(l)l.scrollTop=0;positionUqc();}
     }
     if(e.target===$('muType')){applyConfig();}
     if(e.target===$('muNewUqcCode')){e.target.value=e.target.value.toUpperCase();}
   });
+  /* Run #40 blur-close (mock parity, same latent gap as the Godown tree):
+     the UQC list must not stay open after the field loses focus. */
+  $('muUqc').addEventListener('blur',function(){setTimeout(function(){if(document.activeElement!==$('muUqc'))closeUqc();},150);});
   document.addEventListener('change',function(e){
     if(e.target&&e.target.id&&e.target.id.startsWith('mugc')){syncCfgValues();}
   });
@@ -2856,6 +2864,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 #mayaacc-godown-config[aria-hidden="false"],
 #mayaacc-cost-centre-config[aria-hidden="false"],
 #mayaacc-voucher-type-config[aria-hidden="false"],
+#maya-pl-config[aria-hidden="false"],
 #mayaacc-currency-config[aria-hidden="false"]{
   display:flex !important;
   flex-direction:column !important;
@@ -2865,9 +2874,10 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 #mayaacc-ledger-config[aria-hidden="false"] .mlgc-body,
 #mayaacc-stock-config[aria-hidden="false"] .msic-body,
 #mayaacc-unit-config[aria-hidden="false"] .mugc-body,
-#mayaacc-godown-config[aria-hidden="false"] .mugc-body,
+#mayaacc-godown-config[aria-hidden="false"] .mugd-body,
 #mayaacc-cost-centre-config[aria-hidden="false"] .mlgc-body,
 #mayaacc-voucher-type-config[aria-hidden="false"] .mlgc-body,
+#maya-pl-config[aria-hidden="false"] .mplc-body,
 #mayaacc-currency-config[aria-hidden="false"] .mlgc-body{
   flex:1 1 auto !important;
   min-height:0 !important;
@@ -2884,8 +2894,8 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 #mayaacc-stock-config[aria-hidden="false"] .msic-footer,
 #mayaacc-unit-config[aria-hidden="false"] .mugc-head,
 #mayaacc-unit-config[aria-hidden="false"] .mugc-footer,
-#mayaacc-godown-config[aria-hidden="false"] .mugc-head,
-#mayaacc-godown-config[aria-hidden="false"] .mugc-footer,
+#mayaacc-godown-config[aria-hidden="false"] .mugd-head,
+#mayaacc-godown-config[aria-hidden="false"] .mugd-footer,
 #mayaacc-voucher-type-config[aria-hidden="false"] .mlgc-head,
 #mayaacc-currency-config[aria-hidden="false"] .mlgc-head{
   flex:0 0 auto !important;
@@ -2898,8 +2908,8 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 }
 </style>
 <style id="mayaacc-f12-scroll-fix">
-#mayaacc-group-config,#mayaacc-ledger-config,#mayaacc-stock-config,#mayaacc-unit-config,#mayaacc-godown-config,#mayaacc-cost-centre-config,#mayaacc-voucher-type-config,#mayaacc-currency-config{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:auto;}
-#mayaacc-group-config .mlgc-body,#mayaacc-ledger-config .mlgc-body,#mayaacc-stock-config .msic-body,#mayaacc-unit-config .mugc-body,#mayaacc-godown-config .mugc-body,#mayaacc-cost-centre-config .mlgc-body,#mayaacc-voucher-type-config .mlgc-body,#mayaacc-currency-config .mlgc-body{min-height:0;}
+#mayaacc-group-config,#mayaacc-ledger-config,#mayaacc-stock-config,#mayaacc-unit-config,#mayaacc-godown-config,#mayaacc-cost-centre-config,#mayaacc-voucher-type-config,#mayaacc-currency-config,#maya-pl-config{overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scroll-behavior:auto;}
+#mayaacc-group-config .mlgc-body,#mayaacc-ledger-config .mlgc-body,#mayaacc-stock-config .msic-body,#mayaacc-unit-config .mugc-body,#mayaacc-godown-config .mugd-body,#mayaacc-cost-centre-config .mlgc-body,#mayaacc-voucher-type-config .mlgc-body,#mayaacc-currency-config .mlgc-body,#maya-pl-config .mplc-body{min-height:0;}
 </style>
 <script id="mayaacc-layered-back-script">
 (function(){
@@ -2921,7 +2931,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     'mayaacc-ledger-config':'.mlgc-option, .mlgc-footer button',
     'mayaacc-stock-config':'.msic-option, .msic-footer button',
     'mayaacc-unit-config':'.mugc-option, .mugc-footer button',
-    'mayaacc-godown-config':'.mugd-config-option, .mugd-config-footer button',
+    'mayaacc-godown-config':'.mugd-option, .mugd-footer button',
     'mayaacc-cost-centre-config':'.mlgc-option, .mlgc-footer button',
     'mayaacc-voucher-type-config':'.mlgc-option, .mlgc-footer button'
   };
@@ -2930,7 +2940,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     'mayaacc-ledger-config':'.msic-body',
     'mayaacc-stock-config':'.msic-body',
     'mayaacc-unit-config':'.mugc-body',
-    'mayaacc-godown-config':'.mugc-body',
+    'mayaacc-godown-config':'.mugd-body',
     'mayaacc-voucher-type-config':'.mlgc-body',
     'mayaacc-currency-config':'.mlgc-body'
   };
@@ -3010,7 +3020,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     const items=configItems(id); if(!items.length)return;
     const el=items[Number.isInteger(cfgIndex[id])?cfgIndex[id]:0];
     if(!el)return;
-    if(el.classList.contains('mgc-option')||el.classList.contains('mlgc-option')||el.classList.contains('msic-option')||el.classList.contains('mugc-option')||el.classList.contains('mugd-config-option')){
+    if(el.classList.contains('mgc-option')||el.classList.contains('mlgc-option')||el.classList.contains('msic-option')||el.classList.contains('mugc-option')||el.classList.contains('mugd-option')){
       const cb=el.querySelector('input[type="checkbox"]');
       if(cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}));}
     }else if(el.tagName==='BUTTON'){
@@ -3217,7 +3227,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 
   // Any mouse click on an F12 option becomes the active keyboard row.
   document.addEventListener('click',function(e){
-    const opt=e.target.closest('.mgc-option,.mlgc-option,.msic-option,.mugc-option,.mugd-config-option,.mgc-footer button,.mlgc-footer button,.msic-footer button,.mugc-footer button,.mugd-config-footer button');
+    const opt=e.target.closest('.mgc-option,.mlgc-option,.msic-option,.mugc-option,.mugd-option,.mgc-footer button,.mlgc-footer button,.msic-footer button,.mugc-footer button,.mugd-footer button');
     if(!opt)return;
     const cfg=opt.closest('#mayaacc-group-config,#mayaacc-ledger-config,#mayaacc-stock-config,#mayaacc-unit-config,#mayaacc-godown-config,#mayaacc-cost-centre-config');
     if(!cfg)return;
@@ -3271,7 +3281,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     'mayaacc-ledger-overlay':'#mlgName,#mlgNickname,#mlgUnder,#mlgInterest,#mlgPhone,#mlgWhatsapp,#mlgAadhaar,#mlgEmail,#mlgAddress,#mlgState,#mlgCountry,#mlgDistrict,#mlgPin,#mlgGSTType,#mlgGSTIN,#mlgPAN,#mlgBankName,#mlgAccount,#mlgBranch,#mlgIFSC,#mlgUPI,#mlgGstApplicable,#mlgGstRate,#mlgHsn,#mlgItc,#mlgCreditLimit,#mlgCreditDays,#mlgBillByBill,#mlgNotes,#mlgOpening,#mlgBalance',
     'mayaacc-stock-overlay':'#msiName,#msiAlias,#msiCode,#msiBarcode,#msiBrand,#msiManufacturer,#msiCategory,#msiTypeSelect,#msiGroup,#msiPrimaryUnit,#msiSecondaryUnit,#msiConversion,#msiPackSize,#msiHSN,#msiHSNDescription,#msiUQC,#msiTax,#msiTaxCustom,#msiCess,#msiTaxability,#msiSupplyType,#msiPurchaseRate,#msiSalesRate,#msiMRP,#msiDiscount,#msiValuation,#msiOpeningQty,#msiOpeningRate,#msiOpeningValue,#msiReorder,#msiMin,#msiMax,#msiLeadDays,#msiBatchNo,#msiSerialNo,#msiExpiry,#msiGodown,#msiWeight,#msiDimensions,#msiNotes',
     'mayaacc-unit-overlay':'#muName,#muType,#muSymbol,#muAlias,#muFormal,#muLang,#muLangAlias,#muUqc,#muDecimals,#muFactor,#muBaseUnit',
-    'mayaacc-godown-overlay':'#mgdName,#mgdAlias,#mgdUnder,#mgdAddress,#mgdCity,#mgdState,#mgdCountry,#mgdPin,#mgdContact,#mgdPhone,#mgdEmail,#mgdCapacity,#mgdCapacityUnit,#mgdPrimary,#mgdNegative,#mgdNotes',
+    'mayaacc-godown-overlay':'#mgdName,#mgdAlias,#mgdLang,#mgdLangAlias,#mgdUnder,#mgdAddress,#mgdCity,#mgdState,#mgdCountry,#mgdPin,#mgdContact,#mgdPhone,#mgdEmail,#mgdCapacity,#mgdCapacityUnit,#mgdPrimary,#mgdNegative,#mgdThirdName,#mgdThirdDetails,#mgdNotes',
     'mayaacc-cost-centre-overlay':'#mccName,#mccAlias,#mccUnder,#mccCategory,#mccActive,#mccAllocate,#mccNotes',
     'mayaacc-voucher-type-overlay':'#mvtName,#mvtBase,#mvtActive,#mvtNumbering,#mvtUnused,#mvtEffective,#mvtZeroValued,#mvtOptional,#mvtNarration,#mvtNarrPerLedger,#mvtCategory,#mvtNumberingEnabled,#mvtStartNo,#mvtPrefix,#mvtSuffix,#mvtSeparator,#mvtPadding,#mvtYearPosition,#mvtAnnualReset,#mvtPrintTitle,#mvtPrintAfter,#mvtBank,#mvtTpl,#mvtWhatsapp',
     'mayaacc-tax-gst-overlay':'#mtgName,#mtgAlias,#mtgNature,#mtgRate,#mtgBase,#mtgRegistration,#mtgRcm,#mtgRound,#mtgActive,#mtgPrint,#mtgNotes,#mtgInputCredit,#mtgShowInvoice,#mtgAutoCalc,#mtgConfirmSave'
@@ -3315,10 +3325,13 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
         if(fieldId==='muBaseUnit'&&v('muType')==='compound'&&!v('muBaseUnit'))return 'Base Unit is required for a Compound unit.';
         break;
       case 'mayaacc-godown-overlay': {
+        /* Run #40: requireUnder is dropped — blank Under = Primary (Tally
+           model); only the Name is required on this screen. */
         if(fieldId==='mgdName'&&!v('mgdName'))return 'Godown Name is required.';
-        var gc=cfg('mayaacc_godown_config',{requireUnder:false});
-        if(fieldId==='mgdUnder'&&gc.requireUnder&&!v('mgdUnder'))return 'Please select a parent Godown in Under.';
         break; }
+      case 'maya-pl-ov':
+        if(fieldId==='plName'&&!v('plName'))return 'Price List Name is required.';
+        break;
       case 'mayaacc-cost-centre-overlay': if(fieldId==='mccName'&&!v('mccName'))return 'Cost Centre Name is required.'; break;
       case 'mayaacc-voucher-type-overlay': if(fieldId==='mvtName'&&!v('mvtName'))return 'Voucher Type Name is required.'; break;
       case 'mayaacc-tax-gst-overlay': if(fieldId==='mtgName'&&!v('mtgName'))return 'Tax / GST Ledger Name is required.'; break;
@@ -3559,10 +3572,10 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 </script>
 
 <style id="mayaacc-universal-f12-arrow-fix">
-#mayaacc-group-config,#mayaacc-ledger-config,#mayaacc-stock-config,#mayaacc-unit-config,#mayaacc-godown-config{
+#mayaacc-group-config,#mayaacc-ledger-config,#mayaacc-stock-config,#mayaacc-unit-config,#mayaacc-godown-config,#maya-pl-config{
   overflow:hidden !important;
 }
-#mayaacc-group-config .mlgc-body,#mayaacc-ledger-config .mlgc-body,#mayaacc-stock-config .msic-body,#mayaacc-unit-config .mugc-body,#mayaacc-godown-config .mugc-body{
+#mayaacc-group-config .mlgc-body,#mayaacc-ledger-config .mlgc-body,#mayaacc-stock-config .msic-body,#mayaacc-unit-config .mugc-body,#mayaacc-godown-config .mugd-body,#maya-pl-config .mplc-body{
   overflow-y:auto !important;
   overflow-x:hidden !important;
   min-height:0 !important;
@@ -3583,7 +3596,8 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     'mayaacc-ledger-config':{row:'.mlgc-option,.mlgc-footer button',body:'.mlgc-body'},
     'mayaacc-stock-config':{row:'.msic-option,.msic-footer button',body:'.msic-body'},
     'mayaacc-unit-config':{row:'.mugc-option,.mugc-footer button',body:'.mugc-body'},
-    'mayaacc-godown-config':{row:'.mugd-config-option,.mugd-config-footer button',body:'.mugc-body'},
+    'mayaacc-godown-config':{row:'.mugd-option,.mugd-footer button',body:'.mugd-body'},
+    'maya-pl-config':{row:'.mplc-option,.mplc-footer button',body:'.mplc-body'},
     'mayaacc-cost-centre-config':{row:'.mlgc-option,.mlgc-footer button',body:'.mlgc-body'}
   };
   const $=id=>document.getElementById(id);
@@ -3602,7 +3616,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     const rs=rows(cfg); if(!rs.length)return;
     let i=Number.isInteger(forceIndex)?forceIndex:(Number.isInteger(state[cfg.id])?state[cfg.id]:0);
     i=Math.max(0,Math.min(i,rs.length-1));state[cfg.id]=i;
-    rs.forEach(x=>x.classList.remove('mayaacc-kbd-active','mayaacc-f12-active-row','mayaacc-keyboard-top','mgc-focus','mlgc-focus','msic-focus','mugc-focus'));
+    rs.forEach(x=>x.classList.remove('mayaacc-kbd-active','mayaacc-f12-active-row','mayaacc-keyboard-top','mgc-focus','mlgc-focus','msic-focus','mugc-focus','mugd-focus','mplc-focus'));
     const row=rs[i];row.classList.add('mayaacc-f12-active-row');
     moveScroll(cfg,row);
   }
@@ -3647,9 +3661,9 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
   });
   mo.observe(document.body,{subtree:true,attributes:true,attributeFilter:['style','aria-hidden','class']});
   document.addEventListener('click',function(e){
-    const row=e.target.closest('.mgc-option,.mlgc-option,.msic-option,.mugc-option,.mugd-config-option');
+    const row=e.target.closest('.mgc-option,.mlgc-option,.msic-option,.mugc-option,.mugd-option,.mplc-option');
     if(!row)return;
-    const cfg=row.closest('#mayaacc-group-config,#mayaacc-ledger-config,#mayaacc-stock-config,#mayaacc-unit-config,#mayaacc-godown-config,#mayaacc-cost-centre-config');
+    const cfg=row.closest('#mayaacc-group-config,#mayaacc-ledger-config,#mayaacc-stock-config,#mayaacc-unit-config,#mayaacc-godown-config,#mayaacc-cost-centre-config,#maya-pl-config');
     if(!cfg)return;
     const rs=rows(cfg),i=rs.indexOf(row); if(i>=0){state[cfg.id]=i;paint(cfg);}
   });
@@ -3665,6 +3679,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 #mayaacc-godown-config[aria-hidden="false"],
 #mayaacc-cost-centre-config[aria-hidden="false"],
 #mayaacc-voucher-type-config[aria-hidden="false"],
+#maya-pl-config[aria-hidden="false"],
 #mayaacc-currency-config[aria-hidden="false"]{
   display:flex !important;
   flex-direction:column !important;
@@ -3674,9 +3689,10 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 #mayaacc-ledger-config[aria-hidden="false"] .mlgc-body,
 #mayaacc-stock-config[aria-hidden="false"] .msic-body,
 #mayaacc-unit-config[aria-hidden="false"] .mugc-body,
-#mayaacc-godown-config[aria-hidden="false"] .mugc-body,
+#mayaacc-godown-config[aria-hidden="false"] .mugd-body,
 #mayaacc-cost-centre-config[aria-hidden="false"] .mlgc-body,
 #mayaacc-voucher-type-config[aria-hidden="false"] .mlgc-body,
+#maya-pl-config[aria-hidden="false"] .mplc-body,
 #mayaacc-currency-config[aria-hidden="false"] .mlgc-body{
   flex:1 1 auto !important;
   min-height:0 !important;
@@ -3698,14 +3714,15 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     'mayaacc-ledger-config':{overlay:'mayaacc-ledger-overlay',row:'.mlgc-option',body:'.mlgc-body',open:'mayaOpenLedgerConfig',close:'mayaCloseLedgerConfig'},
     'mayaacc-stock-config':{overlay:'mayaacc-stock-overlay',row:'.msic-option',body:'.msic-body',open:'mayaOpenStockConfig',close:'mayaCloseStockConfig'},
     'mayaacc-unit-config':{overlay:'mayaacc-unit-overlay',row:'.mugc-option',body:'.mugc-body',open:'mayaOpenUnitConfig',close:'mayaCloseUnitConfig'},
-    'mayaacc-godown-config':{overlay:'mayaacc-godown-overlay',row:'.mugd-config-option',body:'.mugc-body',open:'mayaOpenGodownConfig',close:'mayaCloseGodownConfig'},
+    'mayaacc-godown-config':{overlay:'mayaacc-godown-overlay',row:'.mugd-option',body:'.mugd-body',open:'mayaOpenGodownConfig',close:'mayaCloseGodownConfig'},
     'mayaacc-cost-centre-config':{overlay:'mayaacc-cost-centre-overlay',row:'.mlgc-option',body:'.mlgc-body',open:'mayaOpenCostCentreConfig',close:'mayaCloseCostCentreConfig'},
     'mayaacc-voucher-type-config':{overlay:'mayaacc-voucher-type-overlay',row:'.mlgc-option',body:'.mlgc-body',open:'mayaOpenVoucherTypeConfig',close:'mayaCloseVoucherTypeConfig'},
     'mayaacc-voucher-entry-config':{overlay:'mayaacc-voucher-entry-overlay',row:'.mvec-option',body:'.mve-config-body',open:'mayaOpenVoucherEntryConfig',close:'mayaCloseVoucherEntryConfig'},
     'mayaacc-tax-gst-config':{overlay:'mayaacc-tax-gst-overlay',row:'.mtg-config-option',body:'.mtg-config-body',open:'mayaOpenTaxGstConfig',close:'mayaCloseTaxGstConfig'},
     'mayaacc-stock-group-config':{overlay:'mayaacc-stock-group-overlay',row:'.msgc-option',body:'.msgc-body',open:'mayaOpenStockGroupConfig',close:'mayaCloseStockGroupConfig'},
     'mayaacc-stock-cat-config':{overlay:'mayaacc-stock-cat-overlay',row:'.mscc-option',body:'.mscc-body',open:'mayaOpenStockCategoryConfig',close:'mayaCloseStockCategoryConfig'},
-    'mayaacc-currency-config':{overlay:'mayaacc-currency-overlay',row:'.mlgc-option',body:'.mlgc-body',open:'mayaOpenCurrencyConfig',close:'mayaCloseCurrencyConfig'}
+    'mayaacc-currency-config':{overlay:'mayaacc-currency-overlay',row:'.mlgc-option',body:'.mlgc-body',open:'mayaOpenCurrencyConfig',close:'mayaCloseCurrencyConfig'},
+    'maya-pl-config':{overlay:'maya-pl-ov',row:'.mplc-option',body:'.mplc-body',open:'mayaOpenPriceListConfig',close:'mayaClosePriceListConfig'}
   };
   const state=Object.create(null);
   const isShown=el=>{
@@ -3732,7 +3749,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     const rs=rows(info); if(!rs.length)return;
     let i=Number.isInteger(state[info.id])?state[info.id]:0;
     i=Math.max(0,Math.min(i,rs.length-1)); state[info.id]=i;
-    rs.forEach(r=>r.classList.remove('mayaacc-kbd-active','mayaacc-f12-final-active','mayaacc-f12-active-row','mayaacc-keyboard-top','mgc-focus','mlgc-focus','msic-focus','mugc-focus','msgc-focus','mscc-focus'));
+    rs.forEach(r=>r.classList.remove('mayaacc-kbd-active','mayaacc-f12-final-active','mayaacc-f12-active-row','mayaacc-keyboard-top','mgc-focus','mlgc-focus','msic-focus','mugc-focus','msgc-focus','mscc-focus','mugd-focus','mplc-focus'));
     const row=rs[i]; row.classList.add('mayaacc-f12-final-active');
     scrollRow(info,row);
   }
@@ -3750,7 +3767,8 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
       ['mayaacc-tax-gst-overlay','mayaacc-tax-gst-config'],
       ['mayaacc-stock-group-overlay','mayaacc-stock-group-config'],
       ['mayaacc-stock-cat-overlay','mayaacc-stock-cat-config'],
-      ['mayaacc-currency-overlay','mayaacc-currency-config']
+      ['mayaacc-currency-overlay','mayaacc-currency-config'],
+      ['maya-pl-ov','maya-pl-config']
     ];
     for(const [overlay,id] of order){
       if(overlayShown(overlay)){
@@ -3822,7 +3840,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     // F12 is module-scoped only. On the main workspace it must NOT open Ledger config.
     if(e.key==='F12'){
       const _om=$('mlgOtherMasters');if(_om&&_om.style.display==='flex'){e.preventDefault();e.stopImmediatePropagation();return;}
-      const activeOverlay=['mayaacc-group-overlay','mayaacc-ledger-overlay','mayaacc-stock-overlay','mayaacc-unit-overlay','mayaacc-godown-overlay','mayaacc-cost-centre-overlay','mayaacc-voucher-type-overlay','mayaacc-voucher-entry-overlay','mayaacc-reports-overlay','mayaacc-alter-other','mayaacc-tax-gst-overlay','mayaacc-stock-group-overlay','mayaacc-stock-cat-overlay','mayaacc-currency-overlay']
+      const activeOverlay=['mayaacc-group-overlay','mayaacc-ledger-overlay','mayaacc-stock-overlay','mayaacc-unit-overlay','mayaacc-godown-overlay','mayaacc-cost-centre-overlay','mayaacc-voucher-type-overlay','mayaacc-voucher-entry-overlay','mayaacc-reports-overlay','mayaacc-alter-other','mayaacc-tax-gst-overlay','mayaacc-stock-group-overlay','mayaacc-stock-cat-overlay','mayaacc-currency-overlay','maya-pl-ov']
         .map(id=>$(id)).find(overlay=>isShown(overlay));
       // The reports overlay owns F12 (print Configuration, via the tally
       // footer line / sidebar): let the event through to the report
@@ -3857,9 +3875,9 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
   },true);
 
   document.addEventListener('click',function(e){
-    const row=e.target.closest('.mgc-option,.mlgc-option,.msic-option,.mugc-option,.mugd-config-option,.msgc-option,.mscc-option');
+    const row=e.target.closest('.mgc-option,.mlgc-option,.msic-option,.mugc-option,.mugd-option,.mplc-option,.msgc-option,.mscc-option');
     if(!row)return;
-    const host=row.closest('#mayaacc-group-config,#mayaacc-ledger-config,#mayaacc-stock-config,#mayaacc-unit-config,#mayaacc-godown-config,#mayaacc-cost-centre-config,#mayaacc-stock-group-config,#mayaacc-stock-cat-config,#mayaacc-currency-config,#mayaacc-voucher-type-config');
+    const host=row.closest('#mayaacc-group-config,#mayaacc-ledger-config,#mayaacc-stock-config,#mayaacc-unit-config,#mayaacc-godown-config,#mayaacc-cost-centre-config,#mayaacc-stock-group-config,#mayaacc-stock-cat-config,#mayaacc-currency-config,#mayaacc-voucher-type-config,#maya-pl-config');
     if(!host)return;
     const info={id:host.id,el:host,cfg:CFG[host.id]};
     const rs=rows(info),i=rs.indexOf(row);
@@ -4520,7 +4538,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
       Ledger:'.mlgc-option, .mlgc-footer button',
       'Stock Item':'.msic-option, .msic-footer button',
       Unit:'.mugc-option, .mugc-footer button',
-      Godown:'.mugd-config-option, .mugd-config-footer button',
+      Godown:'.mugd-option, .mugd-footer button',
       'Cost Centre':'.mlgc-option, .mlgc-footer button',
       'Voucher Type':'.mlgc-option'
     };
@@ -4536,7 +4554,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
     items.forEach(x=>x.classList.remove('mayaacc-kbd-active'));
     const el=items[index];
     el.classList.add('mayaacc-kbd-active');
-    const body=el.closest('.mgc-body,.mlgc-body,.msic-body,.mugc-body');
+    const body=el.closest('.mgc-body,.mlgc-body,.msic-body,.mugc-body,.mugd-body');
     if(body){
       const er=el.getBoundingClientRect(), br=body.getBoundingClientRect();
       if(er.bottom>br.bottom)body.scrollTop += er.bottom-br.bottom+8;
@@ -4585,7 +4603,7 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
         if(cfgLayerKey!==layer.name+'|'+layer.id || cfgIndex<0)cfgIndex=0;
         cfgIndex=paint(layer,cfgIndex);
         const el=items[cfgIndex];
-        if(el.classList.contains('mgc-option')||el.classList.contains('mlgc-option')||el.classList.contains('msic-option')||el.classList.contains('mugc-option')||el.classList.contains('mugd-config-option')){
+        if(el.classList.contains('mgc-option')||el.classList.contains('mlgc-option')||el.classList.contains('msic-option')||el.classList.contains('mugc-option')||el.classList.contains('mugd-option')){
           const cb=el.querySelector('input[type="checkbox"]');
           if(cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}));}
           else if(el.tagName==='BUTTON'){el.click();}
@@ -4696,8 +4714,8 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
   // Seed the F12 focus when opened by mouse.
   document.addEventListener('click',function(e){
     const layer=activeLayer();
-    if(layer?.type==='config' && e.target.closest('.mgc-option,.mgc-footer button,.mlgc-option,.mlgc-footer button,.msic-option,.msic-footer button,.mugc-option,.mugc-footer button,.mugd-config-option,.mugd-config-footer button')){
-      const items=configItems(layer), idx=items.indexOf(e.target.closest('.mgc-option,.mgc-footer button,.mlgc-option,.mlgc-footer button,.msic-option,.msic-footer button,.mugc-option,.mugc-footer button,.mugd-config-option,.mugd-config-footer button'));
+    if(layer?.type==='config' && e.target.closest('.mgc-option,.mgc-footer button,.mlgc-option,.mlgc-footer button,.msic-option,.msic-footer button,.mugc-option,.mugc-footer button,.mugd-option,.mugd-footer button')){
+      const items=configItems(layer), idx=items.indexOf(e.target.closest('.mgc-option,.mgc-footer button,.mlgc-option,.mlgc-footer button,.msic-option,.msic-footer button,.mugc-option,.mugc-footer button,.mugd-option,.mugd-footer button'));
       if(idx>=0){cfgLayerKey=layer.name+'|'+layer.id;cfgIndex=paint(layer,idx);}
     }
   },true);
@@ -4819,75 +4837,120 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 <!-- MAYAACC GODOWN MODULE -->
 <!-- Godown keyboard fixes: Enter toggles config options; Ctrl+S saves from any field focus. -->
 <style id="mayaacc-godown-module-style">
-#mayaacc-godown-overlay{display:none;position:fixed;inset:0;z-index:10040;background:rgba(10,15,26,.30);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-#mayaacc-godown-panel{position:absolute;left:0;top:0;height:100%;width:100%;min-width:0;background:rgba(255,255,255,.99);border-right:1px solid #dfe4ec;box-shadow:18px 0 45px rgba(16,24,40,.16);display:flex;flex-direction:column;overflow:hidden}
-.mugd-content{display:flex;min-height:100%;overflow:hidden}.mugd-main{padding:26px 28px 110px;overflow:auto;flex:1}.mugd-side{width:150px;background:#f7f9fc;border-left:1px solid #e3e8ef;padding:24px 12px;flex:0 0 150px}.mugd-side h3{font-size:11px;letter-spacing:.08em;color:#7b8797;margin:3px 6px 12px}.mugd-side button{width:100%;padding:10px 9px;margin:0 0 8px;border:1px solid #dce3eb;border-radius:8px;background:#fff;color:#34465d;text-align:left;cursor:pointer;font-size:12px}.mugd-side button:hover{background:#eef3fb}
-.mugd-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.mugd-title h2{margin:0;font-size:22px;color:#18273c}.mugd-chip{display:inline-block;margin-top:5px;padding:4px 8px;border-radius:999px;background:#eef3f9;color:#627188;font-size:10px;font-weight:700}.mugd-close{border:0;background:transparent;font-size:22px;color:#7b8797;cursor:pointer}
-.mugd-section{margin-bottom:18px}.mugd-section>h4{margin:0 0 10px;font-size:10px;letter-spacing:.08em;color:#78869a;text-transform:uppercase}.mugd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mugd-field{margin-bottom:2px}.mugd-field.full{grid-column:1/-1}.mugd-field label{display:block;font-size:12px;font-weight:800;color:#45546a;margin-bottom:7px}.mugd-field input,.mugd-field select,.mugd-field textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #d8e0ea;border-radius:8px;background:#fff;font:inherit;font-size:13px;outline:none}.mugd-field input:focus,.mugd-field select:focus,.mugd-field textarea:focus{border-color:#8d9bb0;box-shadow:0 0 0 3px rgba(94,108,134,.08)}.mugd-field textarea{min-height:72px;resize:vertical}
-.mugd-under-wrap{position:relative}.mugd-tree{display:none;position:absolute;left:0;right:0;top:calc(100% + 5px);max-height:260px;overflow:auto;background:#fff;border:1px solid #d7dfe8;border-radius:8px;box-shadow:0 14px 30px rgba(16,24,40,.14);z-index:35;padding:5px 0}.mugd-tree button{display:block;width:100%;border:0;background:#fff;text-align:left;padding:9px 12px;font-size:13px;color:#33445c;cursor:pointer}.mugd-tree button:hover,.mugd-tree button.mugd-focus{background:#edf1fb;color:#395ba8}.mugd-hint{margin-top:6px;font-size:10px;color:#8a96a6}.mugd-checkrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mugd-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid #e1e6ed;border-radius:9px;background:#fbfcfe}.mugd-toggle strong{font-size:12px;color:#35465e}.mugd-toggle small{display:block;color:#8793a5;font-size:10px;margin-top:3px;line-height:1.35}.mugd-switch{position:relative;width:40px;height:22px;flex:0 0 auto}.mugd-switch input{display:none}.mugd-switch span{position:absolute;inset:0;background:#d7dde6;border-radius:20px;cursor:pointer;transition:.18s}.mugd-switch span:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.18s}.mugd-switch input:checked+span{background:#577ed6}.mugd-switch input:checked+span:before{transform:translateX(18px)}
-.mugd-summary{margin-top:14px;padding:12px 14px;border-radius:9px;background:#f5f7fb;border:1px solid #e3e8ef;font-size:12px;line-height:1.7}.mugd-summary-row{display:flex;justify-content:space-between;gap:12px}.mugd-summary-row span{color:#7d899a}.mugd-summary-row strong{color:#26364c}.mugd-note{margin-top:14px;padding:11px 13px;border-left:3px solid #2c72bd;background:#f7faff;border-radius:7px;color:#647188;font-size:11px;line-height:1.5}.mugd-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}.mugd-savehint{font-size:12px;font-weight:800;color:#2b3b52;padding-bottom:6px;border-bottom:3px double #25364d;cursor:pointer}.mugd-savehint u{text-underline-offset:2px}.mugd-actions{display:flex;gap:8px}.mugd-actions button{border:1px solid #d7dee8;background:#fff;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}.mugd-actions .primary{background:#1d2d42;color:#fff;border-color:#1d2d42}
-#mayaacc-godown-config{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);right:auto;height:auto;max-height:calc(100vh - 60px);width:min(640px,94vw);background:#fff;border:1px solid #dbe4ec;border-radius:14px;box-shadow:0 24px 70px rgba(15,25,50,.35);z-index:10060;overflow:hidden}.mugd-head{position:sticky;top:0;background:#fff;border-bottom:1px solid #e4e8ef;padding:18px 20px 14px;z-index:2}.mugd-head h3{margin:0;color:#1d2d42;font-size:16px}.mugd-head p{margin:5px 0 0;color:#7a8798;font-size:11px;line-height:1.45}.mugd-close-config{position:absolute;right:14px;top:12px;border:0;background:transparent;color:#768396;font-size:22px;cursor:pointer}.mugd-config-option{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 11px;border:1px solid #e2e7ee;border-radius:9px;background:#fbfcfe;margin:7px 0;cursor:pointer}.mugd-config-option:hover{background:#f5f8fc}.mugd-config-option.mugd-kbd-active{background:#edf1fb;border-color:#8ba5df;box-shadow:0 0 0 2px rgba(87,126,214,.10);outline:2px solid #7b9ae0;outline-offset:-2px}.mugd-config-option strong{font-size:12px;color:#34445c}.mugd-config-option small{display:block;color:#8894a6;font-size:10px;line-height:1.35;margin-top:3px}.mugd-config-check{position:relative;width:40px;height:22px;flex:0 0 auto}.mugd-config-check input{display:none}.mugd-config-check span{position:absolute;inset:0;border-radius:20px;background:#d7dde6;cursor:pointer}.mugd-config-check span:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;border-radius:50%;background:#fff;transition:.18s}.mugd-config-check input:checked+span{background:#577ed6}.mugd-config-check input:checked+span:before{transform:translateX(18px)}.mugd-config-footer{position:sticky;bottom:0;background:#fff;border-top:1px solid #e3e8ef;padding:12px 18px;display:flex;justify-content:space-between;gap:8px}.mugd-config-footer button{border:1px solid #d7dee8;background:#fff;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}.mugd-config-footer .primary{background:#1d2d42;color:#fff;border-color:#1d2d42}.mugd-status{font-size:10px;color:#77849a;margin:0 0 10px}
-.mugd-confirm{display:none;position:absolute;inset:0;z-index:50;background:rgba(10,15,26,.24);align-items:center;justify-content:center}.mugd-confirm-card{width:min(360px,86%);background:#fff;border:1px solid #dce2ea;border-radius:12px;padding:22px;box-shadow:0 18px 45px rgba(16,24,40,.18)}.mugd-confirm-card h3{margin:0 0 9px;font-size:16px}.mugd-confirm-card p{margin:0 0 18px;font-size:12px;color:#6f7d90;line-height:1.5}.mugd-confirm-actions{display:flex;justify-content:flex-end;gap:8px}.mugd-confirm-actions button{border:1px solid #d7dee8;background:#fff;border-radius:8px;padding:9px 13px;font-size:12px;cursor:pointer}.mugd-confirm-actions .primary{background:#1d2d42;color:#fff;border-color:#1d2d42}
-@media(max-width:760px){#mayaacc-godown-panel{width:100%;min-width:0}.mugd-side{width:132px;flex-basis:132px}}@media(max-width:560px){.mugd-content{display:block}.mugd-side{display:flex;gap:8px;width:auto;flex:none;border-left:0;border-top:1px solid #e3e8ef;padding:10px 12px}.mugd-side h3{display:none}.mugd-side button{flex:1;margin:0}.mugd-grid{grid-template-columns:1fr}.mugd-field.full{grid-column:auto}.mugd-checkrow{grid-template-columns:1fr}}
+#mayaacc-godown-overlay{display:none;position:fixed;inset:0;z-index:10045;background:rgba(10,15,26,.30);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#mayaacc-godown-panel{position:absolute;left:0;top:0;width:660px;max-width:calc(100vw - 220px);height:100%;background:#fff;border-right:1px solid #dfe4ec;box-shadow:18px 0 45px rgba(16,24,40,.16);display:flex;flex-direction:column;overflow:hidden}
+.mgd-content{display:flex;min-height:0;flex:1 1 auto}.mgd-main{padding:0 16px 40px;overflow:auto;flex:1}
+.mgd-title{display:flex;align-items:center;height:38px;border-bottom:1px solid #e5e7eb;position:sticky;top:0;background:#fff;z-index:2;margin-bottom:12px}.mgd-title h2{margin:0;font-size:15px;font-weight:600;color:#374151}.mgd-chip{display:inline-flex;margin-left:8px;padding:3px 8px;border-radius:999px;background:#f0f3f8;color:#667389;font-size:10px;font-weight:700}.mgd-close{margin-left:auto;border:0;background:transparent;font-size:16px;color:#6b7280;cursor:pointer}
+.mgd-sec{margin-top:10px}.mgd-sec h3{margin:0 0 2px;padding:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#78869a;border-bottom:1px solid #eef1f5}
+.mgd-row{display:flex;align-items:center;min-height:33px;gap:8px}.mgd-row label{flex:0 0 180px;font-size:13px;color:#111827}
+.mgd-row input,.mgd-row select,.mgd-row textarea{height:27px;border:1px solid #9aa3ad;border-radius:2px;padding:0 6px;font-size:13px;background:#fff;box-sizing:border-box}
+.mgd-row textarea{height:56px;padding:6px;resize:vertical}
+.mgd-row input:focus,.mgd-row select:focus,.mgd-row textarea:focus{border-color:#2f6fd0;box-shadow:0 0 0 1px #2f6fd0;outline:none}
+.mgd-w-name{width:420px}.mgd-w-alias{width:200px}.mgd-w-lang{width:130px}.mgd-w-langalias{width:278px}
+.mgd-under-wrap{position:relative;display:inline-flex;width:420px}.mgd-under-wrap input{width:100%}
+.mgd-tree{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:220px;overflow:auto;background:#fff;border:1px solid #d7dfe8;border-radius:8px;box-shadow:0 14px 30px rgba(16,24,40,.14);z-index:40;padding:5px 0}
+.mgd-tree button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:7px 12px;font-size:13px;color:#1f2937;cursor:pointer}
+.mgd-tree button:hover{background:#f4f7fd}
+.mgd-more{display:none;border-top:1px dashed #d7dce3;margin-top:6px;padding-top:4px}
+.mgd-more-head{font-size:11px;letter-spacing:1px;color:#78869a;text-transform:uppercase;padding:8px 0 2px}
+.mgd-footer{position:static;flex:0 0 auto;display:block;margin:0;padding:10px 0 0;background:#fff;border-top:1px solid #e3e8ef}.mgd-footer .maya-create-foot{margin:0;padding:8px 20px 6px}
+#mayaacc-godown-overlay>.mgd-side{position:absolute;right:0;top:0;bottom:0;width:160px;background:#fff;border-left:1px solid #e3e8ef;padding:0;display:flex;flex-direction:column;z-index:5}
+#mayaacc-godown-overlay>.mgd-side .mlg-f12{margin-top:auto;border-top:1px solid #e3e8ef}
+@media(max-width:900px){#mayaacc-godown-overlay>.mgd-side{display:none}}
+#mayaacc-godown-config{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);right:auto;height:auto;max-height:calc(100vh - 60px);width:min(1020px,94vw);background:#fff;border:1px solid #dbe4ec;border-radius:10px;box-shadow:0 24px 70px rgba(15,25,50,.35);z-index:10070}
+.mugd-head{position:sticky;top:0;background:#fff;border-bottom:1px solid #e4e8ef;padding:12px 20px;z-index:2}.mugd-head h3{margin:0;color:#1d2d42;font-size:15px}.mugd-close{position:absolute;right:14px;top:8px;border:0;background:transparent;color:#768396;font-size:22px;cursor:pointer}
+.mugd-ind{position:absolute;right:14px;z-index:2;color:#8a96a6;font-size:13px}.mugd-ind.top{top:60px}.mugd-ind.bot{bottom:64px}
+.mugd-body{padding:12px 24px 14px;max-height:calc(100vh - 260px);overflow-y:auto}
+.mugd-cols{display:flex;gap:36px;padding-right:22px}.mugd-col{flex:1;min-width:0}
+.mugd-sec-h{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#64748b;border-bottom:1px solid #e2e8f0;padding:8px 0 4px;margin:0 0 2px}
+.mugd-option{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 8px;font-size:13px;border:0;border-bottom:1px solid #f0f2f6;border-radius:6px;background:transparent;margin:0;cursor:pointer}
+.mugd-option .v{font-weight:700;color:#172033;flex:none}
+.mugd-option input{display:none}
+.mugd-option:hover{background:#f4f7fd}
+.mugd-option.mugd-focus{background:#edf1fb;border-color:#8ba5df;box-shadow:0 0 0 2px rgba(87,126,214,.10);outline:2px solid #7b9ae0;outline-offset:-2px}
+#mayaacc-godown-config .mugd-option.mayaacc-f12-final-active,#mayaacc-godown-config .mugd-option.mayaacc-f12-active-row{background:#edf1fb!important;outline:2px solid #7b9ae0!important;outline-offset:-2px!important;box-shadow:0 0 0 2px rgba(123,154,224,.10)!important}
+.mugd-footer{display:flex;justify-content:space-between;gap:8px;padding:11px 18px;border-top:1px solid #e3e8ef;background:#fff}
+.mugd-footer button{border:1px solid #d7dee8;background:#fff;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}
+.mugd-footer .primary{background:#1d2d42;color:#fff;border-color:#1d2d42}
 </style>
+
+<div id="mayaacc-godown-config" aria-hidden="true">
+  <div class="mugd-head"><button class="mugd-close" type="button" onclick="mayaCloseGodownConfig()">×</button><h3>Godown Configuration</h3></div>
+  <span class="mugd-ind top" style="display:none">▲</span>
+  <div class="mugd-body"><div class="mugd-cols">
+    <div class="mugd-col">
+      <h4 class="mugd-sec-h">Godown Details</h4>
+      <label class="mugd-option"><span>Provide aliases for Name</span><span class="v">: Yes</span><input id="mgdcAlias" type="checkbox" checked></label>
+      <label class="mugd-option"><span>Provide language aliases for Name</span><span class="v">: No</span><input id="mgdcLangAlias" type="checkbox"></label>
+      <label class="mugd-option"><span>Use Primary or a parent Godown for Godowns</span><span class="v">: Yes</span><input id="mgdcUsePrimary" type="checkbox" checked></label>
+      <label class="mugd-option"><span>Use address for Godowns</span><span class="v">: No</span><input id="mgdcAddress" type="checkbox"></label>
+    </div>
+    <div class="mugd-col">
+      <h4 class="mugd-sec-h">Stock</h4>
+      <label class="mugd-option"><span>Allow storage of materials</span><span class="v">: No</span><input id="mgdcAllowMaterials" type="checkbox"></label>
+      <label class="mugd-option"><span>Enable third party stock details</span><span class="v">: No</span><input id="mgdcThirdParty" type="checkbox"></label>
+      <h4 class="mugd-sec-h">Save</h4>
+      <label class="mugd-option"><span>Confirm Before Save</span><span class="v">: Yes</span><input id="mgdcConfirm" type="checkbox" checked></label>
+    </div>
+  </div></div>
+  <span class="mugd-ind bot" style="display:none">▼</span>
+  <div class="mugd-footer"><button type="button" onclick="mayaResetGodownConfig()">Reset Defaults</button><button type="button" class="primary" onclick="mayaSaveGodownConfig(true)">Save Configuration</button></div>
+</div>
 
 <div id="mayaacc-godown-overlay" aria-hidden="true">
   <div id="mayaacc-godown-panel" role="dialog" aria-modal="true" aria-labelledby="mgdTitle">
-    <div class="mugd-content">
-      <div class="mugd-main">
-        <div class="mugd-title"><div><h2 id="mgdTitle">Create Godown</h2><div class="mugd-chip" id="mgdCompanyChip">Current Company</div></div><button class="mugd-close" type="button" onclick="mayaCloseGodown()">×</button></div>
-        <div class="mugd-section"><h4>Basic Details</h4><div class="mugd-grid">
-          <div class="mugd-field full"><label for="mgdName">Godown Name*</label><input id="mgdName" autocomplete="off" placeholder="e.g. Main Warehouse"></div>
-          <div class="mugd-field"><label for="mgdAlias">Alias / Nickname</label><input id="mgdAlias" autocomplete="off" placeholder="Optional"></div>
-          <div class="mugd-field"><label for="mgdUnder">Under</label><div class="mugd-under-wrap"><input id="mgdUnder" autocomplete="off" placeholder="Primary / another Godown"><div id="mgdTree" class="mugd-tree"></div></div><div class="mugd-hint">Leave blank to make this a primary/root Godown.</div></div>
-          <div class="mugd-field full" data-gd-config="address"><label for="mgdAddress">Address</label><textarea id="mgdAddress" placeholder="Warehouse / storage address"></textarea></div>
-          <div class="mugd-field" data-gd-config="address"><label for="mgdCity">City</label><input id="mgdCity" autocomplete="off" placeholder="City"></div>
-          <div class="mugd-field" data-gd-config="address"><label for="mgdState">State / UT</label><select id="mgdState"><option value="">Select State / UT</option></select></div>
-          <div class="mugd-field" data-gd-config="address"><label for="mgdCountry">Country</label><select id="mgdCountry"><option value="India">India</option></select></div>
-          <div class="mugd-field" data-gd-config="address"><label for="mgdPin">PIN Code</label><input id="mgdPin" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="000000"></div>
-        </div></div>
-
-        <div class="mugd-section" data-gd-config="contact"><h4>Contact & Capacity</h4><div class="mugd-grid">
-          <div class="mugd-field"><label for="mgdContact">Contact Person</label><input id="mgdContact" autocomplete="off" placeholder="Warehouse in-charge"></div>
-          <div class="mugd-field"><label for="mgdPhone">Mobile / Phone</label><input id="mgdPhone" inputmode="tel" autocomplete="off" placeholder="Phone number"></div>
-          <div class="mugd-field full"><label for="mgdEmail">Email</label><input id="mgdEmail" type="email" autocomplete="off" placeholder="warehouse@example.com"></div>
-          <div class="mugd-field" data-gd-config="capacity"><label for="mgdCapacity">Capacity</label><input id="mgdCapacity" type="number" min="0" step="any" placeholder="Optional"></div>
-          <div class="mugd-field" data-gd-config="capacity"><label for="mgdCapacityUnit">Capacity Unit</label><select id="mgdCapacityUnit"><option value="sq ft">Square Feet (sq ft)</option><option value="sq m">Square Meter (sq m)</option><option value="kg">Kilogram (kg)</option><option value="MT">Metric Ton (MT)</option><option value="units">Units</option></select></div>
-        </div></div>
-
-        <div class="mugd-section"><h4>Inventory Rules</h4><div class="mugd-checkrow">
-          <div class="mugd-toggle" data-gd-config="primary"><div><strong>Primary / Default</strong><small>Use as the primary Godown for stock by default.</small></div><label class="mugd-switch"><input id="mgdPrimary" type="checkbox"><span></span></label></div>
-          <div class="mugd-toggle" data-gd-config="negative"><div><strong>Allow Negative Stock</strong><small>Permit stock to go below zero in this location.</small></div><label class="mugd-switch"><input id="mgdNegative" type="checkbox"><span></span></label></div>
-        </div></div>
-
-        <div class="mugd-section" data-gd-config="notes"><h4>Notes</h4><div class="mugd-field"><textarea id="mgdNotes" placeholder="Optional internal notes"></textarea></div></div>
-        <div class="mugd-summary"><div class="mugd-summary-row"><span>Godown Type</span><strong id="mgdSummaryType">Primary / Root</strong></div><div class="mugd-summary-row"><span>Parent</span><strong id="mgdSummaryParent">—</strong></div><div class="mugd-summary-row"><span>Company</span><strong id="mgdSummaryCompany">—</strong></div></div>
-              </div>
-      <aside class="mugd-side"><h3>OPTIONS</h3><button type="button" onclick="mayaGodownChangeCompany()">Change Company</button><button type="button" onclick="mayaPrintGodown()">Print Godown</button></aside>
+    <div class="mgd-content">
+      <div class="mgd-main">
+        <div class="mgd-title"><h2 id="mgdTitle">Create Godown</h2><div class="mgd-chip" id="mgdCompanyChip">Current Company</div><button class="mgd-close" type="button" onclick="mayaCloseGodown()">×</button></div>
+        <div class="mgd-row"><label for="mgdName">Godown Name*</label><input id="mgdName" class="mgd-w-name" autocomplete="off" placeholder="e.g. Main Godown"></div>
+        <div class="mgd-sec"><h3>Basic Details</h3>
+          <div class="mgd-row" data-gd-config="alias"><label for="mgdAlias">Alias / Nickname</label><input id="mgdAlias" class="mgd-w-alias" autocomplete="off" placeholder="Optional"></div>
+          <div class="mgd-row" data-gd-config="langAlias"><label for="mgdLang">Name in another language</label><select id="mgdLang" class="mgd-w-lang"><option value="Hindi" selected>Hindi</option><option value="English">English</option><option value="Punjabi">Punjabi</option><option value="Gujarati">Gujarati</option><option value="Marathi">Marathi</option><option value="Bengali">Bengali</option><option value="Tamil">Tamil</option></select><input id="mgdLangAlias" class="mgd-w-langalias" autocomplete="off" placeholder="Name in the selected language"></div>
+          <div class="mgd-row" data-gd-config="usePrimary"><label for="mgdUnder">Under</label><span class="mgd-under-wrap"><input id="mgdUnder" autocomplete="off" value="Primary"><div class="mgd-tree" id="mgdTree"></div></span></div>
+        </div>
+        <div class="mgd-sec" id="mgdAddressSection" data-gd-sect="address"><h3>Address</h3>
+          <div class="mgd-row"><label for="mgdAddress">Address</label><textarea id="mgdAddress" class="mgd-w-name" autocomplete="off" placeholder="Warehouse / storage address"></textarea></div>
+          <div class="mgd-row"><label for="mgdCity">City</label><input id="mgdCity" class="mgd-w-alias" autocomplete="off" placeholder="City"></div>
+          <div class="mgd-row"><label for="mgdState">State / UT</label><select id="mgdState" class="mgd-w-alias"><option value="">Select State / UT</option></select></div>
+          <div class="mgd-row"><label for="mgdCountry">Country</label><select id="mgdCountry" class="mgd-w-alias"><option value="India" selected>India</option><option value="USA">USA</option><option value="UK">UK</option><option value="UAE">UAE</option><option value="Nepal">Nepal</option><option value="Bangladesh">Bangladesh</option><option value="Sri Lanka">Sri Lanka</option><option value="Other">Other</option></select></div>
+          <div class="mgd-row"><label for="mgdPin">PIN Code</label><input id="mgdPin" class="mgd-w-alias" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="000000"></div>
+        </div>
+        <div class="mgd-sec"><h3>Contact</h3>
+          <div class="mgd-row"><label for="mgdContact">Contact Person</label><input id="mgdContact" class="mgd-w-alias" autocomplete="off" placeholder="Warehouse in-charge"></div>
+          <div class="mgd-row"><label for="mgdPhone">Mobile / Phone</label><input id="mgdPhone" class="mgd-w-alias" inputmode="tel" autocomplete="off" placeholder="Phone number"></div>
+          <div class="mgd-row"><label for="mgdEmail">Email</label><input id="mgdEmail" class="mgd-w-name" type="email" autocomplete="off" placeholder="warehouse@example.com"></div>
+        </div>
+        <div class="mgd-sec"><h3>Inventory Rules</h3>
+          <div class="mgd-row"><label for="mgdPrimary">Primary / Default</label><select id="mgdPrimary" class="mgd-w-alias"><option value="No" selected>No</option><option value="Yes">Yes</option></select></div>
+          <div class="mgd-row"><label for="mgdNegative">Allow Negative Stock</label><select id="mgdNegative" class="mgd-w-alias"><option value="No" selected>No</option><option value="Yes">Yes</option></select></div>
+        </div>
+        <div class="mgd-sec" id="mgdThirdSection" data-gd-sect="thirdParty" style="display:none"><h3>Third Party Stock Details</h3>
+          <div class="mgd-row"><label for="mgdThirdName">Third Party Name</label><input id="mgdThirdName" class="mgd-w-name" autocomplete="off" placeholder="Party holding the stock"></div>
+          <div class="mgd-row"><label for="mgdThirdDetails">Details</label><textarea id="mgdThirdDetails" class="mgd-w-name" autocomplete="off" placeholder="e.g. Job-work stock kept at the party"></textarea></div>
+        </div>
+        <div class="mgd-sec mgd-more" id="mgdMoreSection"><div class="mgd-more-head">More Details</div>
+          <div class="mgd-row"><label for="mgdCapacity">Capacity</label><input id="mgdCapacity" class="mgd-w-alias" type="number" min="0" step="any" autocomplete="off" placeholder="Optional"></div>
+          <div class="mgd-row"><label for="mgdCapacityUnit">Capacity Unit</label><select id="mgdCapacityUnit" class="mgd-w-alias"><option value="sq ft" selected>Square Feet (sq ft)</option><option value="sq m">Square Meter (sq m)</option><option value="kg">Kilogram (kg)</option><option value="MT">Metric Ton (MT)</option><option value="units">Units</option></select></div>
+          <div class="mgd-row"><label for="mgdNotes">Notes</label><textarea id="mgdNotes" class="mgd-w-name" autocomplete="off" placeholder="Optional internal notes"></textarea></div>
+        </div>
+      </div>
     </div>
-    <div class="mugd-footer">
-      <div class="mugd-actions"><button type="button" onclick="mayaPrintGodown()">Print Preview</button><button type="button" class="primary" onclick="mayaSaveGodown(true)">Save & New</button></div>
-      <div class="maya-create-foot"><span class="mcf-seg" onclick="mayaCloseGodown()"><u class="maya-u-dbl">Q</u> Quit</span><span class="mcf-seg" onclick="mayaSaveGodown(false)"><u>A</u> Accept</span><span class="mcf-seg off" onclick="window.__mayaCreateDeleteToast&&window.__mayaCreateDeleteToast('Godown')"><u>D</u> Delete</span><span class="mcf-seg" onclick="mayaOpenGodownConfig()"><b>F12</b> Configure</span></div>
-    </div>
-    <div id="mgdConfirm" class="mugd-confirm"><div class="mugd-confirm-card"><h3>Save Godown?</h3><p id="mgdConfirmText">Save this Godown in the current company?</p><div class="mugd-confirm-actions"><button type="button" onclick="mayaCloseGodownConfirm()">Cancel</button><button type="button" class="primary" onclick="mayaConfirmGodownSave()">Save</button></div></div></div>
+    <div class="mgd-footer"><div class="maya-create-foot"><span class="mcf-seg" onclick="mayaCloseGodown()"><u class="maya-u-dbl">Q</u> Quit</span><span class="mcf-seg" onclick="mayaSaveGodown(false)"><u>A</u> Accept</span><span class="mcf-seg off" onclick="window.__mayaCreateDeleteToast&&window.__mayaCreateDeleteToast('Godown')"><u>D</u> Delete</span></div></div>
+    <div id="mgdConfirm" class="mg-confirm"><div class="mg-confirm-card"><h3>Save Godown?</h3><p id="mgdConfirmText">Save this Godown in the current company?</p><div class="mg-confirm-actions"><button type="button" onclick="mayaCloseGodownConfirm()">Cancel</button><button type="button" class="primary" onclick="mayaConfirmGodownSave()">Save</button></div></div></div>
   </div>
-</div>
-
-<div id="mayaacc-godown-config" aria-hidden="true">
-  <div class="mugd-head"><h3>Configure Godown</h3><p>Choose which fields and save behaviour are shown on the Godown screen.</p><button class="mugd-close-config" type="button" onclick="mayaCloseGodownConfig()">×</button></div>
-  <div class="mugc-body" style="padding:16px 18px 88px"><p class="mugd-status" id="mgdStatus">Changes are applied to this Godown screen.</p>
-    <div class="mugd-config-option"><div><strong>Alias / Nickname</strong><small>Show the optional alias field.</small></div><label class="mugd-config-check"><input id="mgdcAlias" type="checkbox"><span></span></label></div>
-    <div class="mugd-config-option"><div><strong>Address</strong><small>Show address and location details.</small></div><label class="mugd-config-check"><input id="mgdcAddress" type="checkbox"><span></span></label></div>
-    <div class="mugd-config-option"><div><strong>Contact</strong><small>Show contact person, phone and email fields.</small></div><label class="mugd-config-check"><input id="mgdcContact" type="checkbox"><span></span></label></div>
-    <div class="mugd-config-option"><div><strong>Capacity</strong><small>Show storage capacity fields.</small></div><label class="mugd-config-check"><input id="mgdcCapacity" type="checkbox"><span></span></label></div>
-    <div class="mugd-config-option"><div><strong>Notes</strong><small>Show the internal notes area.</small></div><label class="mugd-config-check"><input id="mgdcNotes" type="checkbox"><span></span></label></div>
-    <div class="mugd-config-option"><div><strong>Allow Negative Stock</strong><small>Show the negative-stock control.</small></div><label class="mugd-config-check"><input id="mgdcNegative" type="checkbox"><span></span></label></div>
-    <div class="mugd-config-option"><div><strong>Primary / Default</strong><small>Show the primary/default control.</small></div><label class="mugd-config-check"><input id="mgdcPrimary" type="checkbox"><span></span></label></div>
-    <div class="mugd-config-option"><div><strong>Require Parent (Under)</strong><small>Require a parent Godown instead of a root Godown.</small></div><label class="mugd-config-check"><input id="mgdcRequireUnder" type="checkbox"><span></span></label></div>
-    <div class="mugd-config-option"><div><strong>Confirm Before Save</strong><small>Ask for confirmation before committing the master.</small></div><label class="mugd-config-check"><input id="mgdcConfirm" type="checkbox"><span></span></label></div>
-    <div class="mugd-config-option"><div><strong>Print Empty Fields</strong><small>Include blank fields in Print Preview.</small></div><label class="mugd-config-check"><input id="mgdcPrintEmpty" type="checkbox"><span></span></label></div>
-  </div>
-  <div class="mugd-config-footer"><button type="button" onclick="mayaResetGodownConfig()">Reset Defaults</button><button type="button" class="primary" onclick="mayaSaveGodownConfig()">Save Configuration</button></div>
+  <aside class="mgd-side">
+    <div class="mlg-side-row off"><b>F2</b><span>Period</span></div>
+    <div class="mlg-side-row" onclick="window.mayaF3Dropdown?window.mayaF3Dropdown():window.mayaCompanyMenu()"><b>F3</b><span>Company</span></div>
+    <div class="mlg-side-row off mlg-blue"><b>F4</b></div>
+    <div class="mlg-side-row off mlg-blue"><b>F5</b></div>
+    <div class="mlg-side-row off mlg-blue"><b>F6</b></div>
+    <div class="mlg-side-row off mlg-blue"><b>F7</b></div>
+    <div class="mlg-side-row off mlg-blue"><b>F8</b></div>
+    <div class="mlg-side-row off mlg-blue"><b>F9</b></div>
+    <div class="mlg-side-row" onclick="window.mayaOpenOtherMasters&&window.mayaOpenOtherMasters('Godown')"><b>F10</b><span>Other Masters</span></div>
+    <div class="mlg-side-row" onclick="window.mayaToggleGodownMore&&window.mayaToggleGodownMore()"><b><u class="maya-u-dbl">I</u></b><span>More Details</span></div>
+    <div class="mlg-side-row mlg-f12" tabindex="-1" onclick="mayaOpenGodownConfig()"><b>F12</b><span>Configure</span></div>
+  </aside>
 </div>
 
 <script id="mayaacc-godown-module-script">
@@ -4898,38 +4961,262 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
   const companyName=()=>{try{const a=JSON.parse(localStorage.getItem('mayaacc_companies')||'[]');const c=a.find(x=>x.id===companyId());return c?.companyName||'Current Company'}catch(e){return 'Current Company'}};
   const key=()=>`mayaacc_godowns_${companyId()}`; const cfgKey=()=>`mayaacc_godown_config_${companyId()}`;
   const read=()=>{try{return JSON.parse(localStorage.getItem(key())||'[]')}catch(e){return[]}}; const write=a=>localStorage.setItem(key(),JSON.stringify(a));
-  const defaults={alias:true,address:true,contact:true,capacity:true,notes:true,negative:true,primary:true,requireUnder:false,confirm:true,printEmpty:false};
-  const getCfg=()=>{try{return {...defaults,...JSON.parse(localStorage.getItem(cfgKey())||'{}')}}catch(e){return {...defaults}}}; const saveCfg=c=>localStorage.setItem(cfgKey(),JSON.stringify(c));
-  let pending='save',dirty=false,treeFocus=-1,cfgIndex=-1;
-  function applyConfig(){const c=getCfg();document.querySelectorAll('#mayaacc-godown-overlay [data-gd-config="alias"]').forEach(e=>e.style.display=c.alias?'':'none');document.querySelectorAll('#mayaacc-godown-overlay [data-gd-config="address"]').forEach(e=>e.style.display=c.address?'':'none');document.querySelectorAll('#mayaacc-godown-overlay [data-gd-config="contact"]').forEach(e=>e.style.display=c.contact?'':'none');document.querySelectorAll('#mayaacc-godown-overlay [data-gd-config="capacity"]').forEach(e=>e.style.display=c.capacity?'':'none');document.querySelectorAll('#mayaacc-godown-overlay [data-gd-config="negative"]').forEach(e=>e.style.display=c.negative?'':'none');document.querySelectorAll('#mayaacc-godown-overlay [data-gd-config="primary"]').forEach(e=>e.style.display=c.primary?'':'none');document.querySelectorAll('#mayaacc-godown-overlay [data-gd-config="notes"]').forEach(e=>e.style.display=c.notes?'':'none');if($('mgdAddress'))$('mgdAddress').closest('.mugd-section')?.style.setProperty('display',c.address?'':'none');if($('mgdContact'))$('mgdContact').closest('.mugd-section')?.style.setProperty('display',c.contact?'':'none');}
-  function allParents(){return read().map(x=>String(x.name||'')).filter(Boolean)}
-  function renderTree(){const q=($('mgdUnder')?.value||'').trim().toLowerCase(),list=allParents().filter(x=>x.toLowerCase().includes(q)),tree=$('mgdTree');if(!tree)return;tree.innerHTML=list.length?list.map((x,i)=>'<button type="button" data-name="'+esc(x)+'">'+esc(x)+'</button>').join(''):'<div style="padding:9px 12px;font-size:12px;color:#8894a6">No existing Godown found</div>';treeFocus=list.length?0:-1;document.querySelectorAll('#mgdTree button').forEach((b,i)=>{b.addEventListener('mousedown',e=>e.preventDefault());b.addEventListener('click',()=>selectTree(i))});tree.style.display='block';paintTree()}
-  function paintTree(){const bs=$('mgdTree')?.querySelectorAll('button')||[];bs.forEach((b,i)=>b.classList.toggle('mugd-focus',i===treeFocus));if(treeFocus>=0&&bs[treeFocus])bs[treeFocus].scrollIntoView({block:'nearest'})}
-  function selectTree(i){const b=$('mgdTree')?.querySelectorAll('button')[i];if(!b)return;$('mgdUnder').value=b.dataset.name;$('mgdTree').style.display='none';treeFocus=-1;dirty=true;summary();$('mgdUnder').focus()}
-  function summary(){const p=($('mgdUnder')?.value||'').trim();$('mgdSummaryType').textContent=p?'Sub-Godown':'Primary / Root';$('mgdSummaryParent').textContent=p||'—';$('mgdSummaryCompany').textContent=companyName();applyConfig()}
-  function clearForm(){['mgdName','mgdAlias','mgdUnder','mgdAddress','mgdCity','mgdPin','mgdContact','mgdPhone','mgdEmail','mgdCapacity','mgdNotes'].forEach(id=>{if($(id))$(id).value=''});if($('mgdState'))$('mgdState').value='';if($('mgdCountry'))$('mgdCountry').value='India';if($('mgdCapacityUnit'))$('mgdCapacityUnit').value='sq ft';if($('mgdPrimary'))$('mgdPrimary').checked=false;if($('mgdNegative'))$('mgdNegative').checked=false;treeFocus=-1;dirty=false;summary()}
-  function populateLists(){const states=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];const st=$('mgdState');if(st){const v=st.value;st.innerHTML='<option value="">Select State / UT</option>'+states.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');if(states.includes(v))st.value=v}}
-  function open(){if(window.__mayaRecordReturn)window.__mayaRecordReturn('Godown');if(typeof closeCreateMaster==='function')closeCreateMaster();configClose();$('mgdTree').style.display='none';$('mayaacc-godown-overlay').style.display='block';$('mayaacc-godown-overlay').setAttribute('aria-hidden','false');$('mgdConfirm').style.display='none';if(window.__mayaTopScroll)window.__mayaTopScroll('#mayaacc-godown-overlay .mgd-main');$('mgdCompanyChip').textContent=companyName();populateLists();clearForm();setTimeout(()=>$('mgdName')?.focus(),20)}
-  function close(returnToMenu){configClose();$('mgdTree').style.display='none';$('mgdConfirm').style.display='none';$('mayaacc-godown-overlay').style.display='none';$('mayaacc-godown-overlay').setAttribute('aria-hidden','true');dirty=false;if(returnToMenu!==false&&window.__mayaReturnToMenu)window.__mayaReturnToMenu();}
-  function capture(){return{name:$('mgdName').value.trim(),alias:$('mgdAlias').value.trim(),under:$('mgdUnder').value.trim(),address:$('mgdAddress').value.trim(),city:$('mgdCity').value.trim(),state:$('mgdState').value,country:$('mgdCountry').value,pin:$('mgdPin').value.trim(),contact:$('mgdContact').value.trim(),phone:$('mgdPhone').value.trim(),email:$('mgdEmail').value.trim(),capacity:$('mgdCapacity').value.trim(),capacityUnit:$('mgdCapacityUnit').value,primary:$('mgdPrimary').checked,allowNegative:$('mgdNegative').checked,notes:$('mgdNotes').value.trim()}}
-  function validate(){const c=getCfg(),o=capture();if(!o.name){alert('Please enter Godown Name.');$('mgdName').focus();return false}if(read().some(x=>String(x.name||'').trim().toLowerCase()===o.name.toLowerCase())){alert('A Godown with this name already exists in this company.');$('mgdName').focus();return false}if(c.requireUnder&&!o.under){alert('Please select a parent Godown in Under.');$('mgdUnder').focus();return false}if(o.under&&o.under.toLowerCase()===o.name.toLowerCase()){alert('A Godown cannot be its own parent.');$('mgdUnder').focus();return false}if(o.pin&&!/^\d{6}$/.test(o.pin)){alert('Enter a valid 6-digit PIN Code or leave it blank.');$('mgdPin').focus();return false}return true}
-  function ask(mode){if(!validate())return;pending=mode;const n=$('mgdName').value.trim();if(getCfg().confirm){$('mgdConfirmText').textContent='Save “'+n+'” in the current company?';$('mgdConfirm').style.display='flex'}else commit()}
-  function commit(){if(!validate())return;const o=capture(),a=read();if(o.primary)a.forEach(x=>x.primary=false);a.push({...o,id:'GDN-'+Date.now(),createdAt:new Date().toISOString()});write(a);$('mgdConfirm').style.display='none';dirty=false;if(pending==='new'){clearForm();$('mgdName').focus()}else close()}
-  function configOpen(){const c=getCfg(),map={alias:'mgdcAlias',address:'mgdcAddress',contact:'mgdcContact',capacity:'mgdcCapacity',notes:'mgdcNotes',negative:'mgdcNegative',primary:'mgdcPrimary',requireUnder:'mgdcRequireUnder',confirm:'mgdcConfirm',printEmpty:'mgdcPrintEmpty'};Object.entries(map).forEach(([k,id])=>{if($(id))$(id).checked=!!c[k]});$('mayaacc-godown-config').style.display='flex';$('mayaacc-godown-config').setAttribute('aria-hidden','false');if(window.__mayaTopScroll)window.__mayaTopScroll('#mayaacc-godown-config');cfgIndex=0;paintConfig()}
-  function configClose(){const d=$('mayaacc-godown-config');if(d){d.style.display='none';d.setAttribute('aria-hidden','true');d.querySelectorAll('.mugd-kbd-active').forEach(e=>e.classList.remove('mugd-kbd-active'))}}
-  function readConfig(){return{alias:$('mgdcAlias').checked,address:$('mgdcAddress').checked,contact:$('mgdcContact').checked,capacity:$('mgdcCapacity').checked,notes:$('mgdcNotes').checked,negative:$('mgdcNegative').checked,primary:$('mgdcPrimary').checked,requireUnder:$('mgdcRequireUnder').checked,confirm:$('mgdcConfirm').checked,printEmpty:$('mgdcPrintEmpty').checked}}
-  function saveConfig(){saveCfg(readConfig());applyConfig();configClose();$('mgdStatus').textContent='Configuration saved for '+companyName()+'.';alert('Godown configuration saved for this company.');}
-  function resetConfig(){saveCfg({...defaults});configOpen()}
-  function changeCompany(){if(dirty&&!confirm('This Godown has unsaved changes. Change company and discard the current entry?'))return;close(false);if(typeof showCompanySelect==='function')showCompanySelect()}
-  function printGodown(){const c=getCfg(),o=capture(),row=(l,v,show=true)=>show&&(v||c.printEmpty)?'<div class="r"><span>'+esc(l)+'</span><strong>'+esc(v||'—')+'</strong></div>':'';const html='<!doctype html><html><head><meta charset="utf-8"><title>MAYAACC Godown</title><style>body{font-family:Arial,sans-serif;margin:40px;color:#172033}h1{font-size:22px;margin:0 0 4px}p{font-size:12px;color:#687286;margin:0 0 24px}.box{max-width:800px;border:1px solid #dfe4ec;border-radius:10px;padding:18px}.r{display:flex;justify-content:space-between;gap:30px;padding:9px 0;border-bottom:1px solid #edf0f4;font-size:12px}.r:last-child{border-bottom:0}.sec{margin:18px 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#78869a}</style></head><body><h1>'+esc(o.name||'Godown')+'</h1><p>MAYAACC • '+esc(companyName())+'</p><div class="box">'+row('Alias / Nickname',o.alias,c.alias)+row('Under',o.under,true)+row('Address',o.address,c.address)+row('City',o.city,c.address)+row('State / UT',o.state,c.address)+row('Country',o.country,c.address)+row('PIN Code',o.pin,c.address)+row('Contact Person',o.contact,c.contact)+row('Mobile / Phone',o.phone,c.contact)+row('Email',o.email,c.contact)+row('Capacity',o.capacity?o.capacity+' '+o.capacityUnit:'',c.capacity)+row('Primary / Default',o.primary?'Yes':'No',c.primary)+row('Allow Negative Stock',o.allowNegative?'Yes':'No',c.negative)+(c.notes?'<div class="sec">Notes</div>'+row('Notes',o.notes,true):'')+'</div><script>window.onload=function(){window.print()}<\\/script></body></html>';const w=window.open('','_blank','width=860,height=700');if(!w){alert('Please allow popups to use Print Preview.');return}w.document.write(html);w.document.close()}
-  function configRows(){return [...$('mayaacc-godown-config').querySelectorAll('.mugd-config-option,.mugd-config-footer button')].filter(x=>{const s=getComputedStyle(x);return s.display!=='none'&&s.visibility!=='hidden'&&x.offsetHeight>0})}
-  function paintConfig(){const rs=configRows();if(!rs.length)return;cfgIndex=Math.max(0,Math.min(cfgIndex,rs.length-1));rs.forEach(x=>x.classList.remove('mugd-kbd-active'));const el=rs[cfgIndex];el.classList.add('mugd-kbd-active');const body=$('mayaacc-godown-config').querySelector('.mugc-body');if(body){const rr=el.getBoundingClientRect(),br=body.getBoundingClientRect();if(rr.bottom>br.bottom)body.scrollTop+=rr.bottom-br.bottom+8;else if(rr.top<br.top)body.scrollTop-=br.top-rr.top+8}}
-  function onKey(e){const overlay=$('mayaacc-godown-overlay');if(!overlay||overlay.getAttribute('aria-hidden')==='true')return;const k=String(e.key||'').toLowerCase();const tag=(e.target?.tagName||'').toLowerCase();const cfg=$('mayaacc-godown-config');if(cfg&&cfg.getAttribute('aria-hidden')!=='true'){if(e.key==='Escape'||e.key==='F12'){e.preventDefault();e.stopImmediatePropagation();configClose();cfgIndex=-1;return}if((k==='s'&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!['input','textarea','select'].includes(tag))||(e.ctrlKey&&k==='s')){e.preventDefault();e.stopImmediatePropagation();saveConfig();cfgIndex=-1;return}if(e.key==='ArrowDown'||e.key==='ArrowUp'){const rs=configRows();if(!rs.length)return;e.preventDefault();e.stopImmediatePropagation();cfgIndex=(cfgIndex<0?(e.key==='ArrowDown'?0:rs.length-1):(cfgIndex+(e.key==='ArrowDown'?1:-1)+rs.length)%rs.length);paintConfig();return}if(e.key==='Enter'){const rs=configRows();if(!rs.length)return;e.preventDefault();e.stopImmediatePropagation();if(cfgIndex<0)cfgIndex=0;const el=rs[cfgIndex],cb=el.querySelector('input[type="checkbox"]');if(cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}))}else el.click();paintConfig();return}return}
-    const confirm=$('mgdConfirm');if(confirm&&getComputedStyle(confirm).display!=='none'){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();confirm.style.display='none';return}if(e.key==='Enter'){e.preventDefault();e.stopImmediatePropagation();commit();return}return}
-    const tree=$('mgdTree');if(tree&&getComputedStyle(tree).display!=='none'){if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();tree.style.display='none';treeFocus=-1;return}const bs=tree.querySelectorAll('button');if((e.key==='ArrowDown'||e.key==='ArrowUp')&&bs.length){e.preventDefault();e.stopImmediatePropagation();treeFocus=(treeFocus+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;paintTree();return}if(e.key==='Enter'&&treeFocus>=0){e.preventDefault();e.stopImmediatePropagation();selectTree(treeFocus);return}}
-    if(e.key==='F12'){e.preventDefault();e.stopImmediatePropagation();configOpen();return}if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();window.mayaCloseGodown();return}if(e.ctrlKey&&k==='s'){e.preventDefault();e.stopImmediatePropagation();ask('save');return}if(!e.ctrlKey&&!e.altKey&&!e.metaKey&&k==='s'&&!['input','textarea','select','button'].includes(tag)){e.preventDefault();e.stopImmediatePropagation();ask('save');return}}
-  window.mayaOpenGodown=open;window.mayaCloseGodown=function(after){var _done=function(){close(true);if(typeof after==='function')after();};if(window.__mayaFormDirty&&window.__mayaFormDirty('Godown')){if(window.__mayaAskQuit)window.__mayaAskQuit('Godown',_done);else _done();}else _done();};window.mayaCloseGodownRaw=close;window.mayaSaveGodown=ask;window.mayaConfirmGodownSave=commit;window.mayaCloseGodownConfirm=()=>{$('mgdConfirm').style.display='none'};window.mayaOpenGodownConfig=configOpen;window.mayaCloseGodownConfig=configClose;window.mayaSaveGodownConfig=saveConfig;window.mayaResetGodownConfig=resetConfig;window.mayaGodownChangeCompany=changeCompany;window.mayaPrintGodown=printGodown;
-  document.addEventListener('input',e=>{if(e.target?.id?.startsWith('mgd')){dirty=true;if(e.target.id==='mgdUnder')renderTree();summary()}});document.addEventListener('change',e=>{if(e.target?.id?.startsWith('mgdc')){saveCfg(readConfig());applyConfig()}if(e.target?.id?.startsWith('mgd')){dirty=true;summary()}});document.addEventListener('focusin',e=>{if(e.target===$('mgdUnder'))renderTree()});document.addEventListener('mousedown',e=>{if(e.target===$('mayaacc-godown-overlay'))window.mayaCloseGodown()});document.addEventListener('click',e=>{const row=e.target.closest('.mugd-config-option,.mugd-config-footer button');if(row&&getComputedStyle($('mayaacc-godown-config')).display!=='none')paintConfig()});document.addEventListener('keydown',onKey,true);populateLists();applyConfig();
+  /* Run #40 F12 FINAL = 7 rows (Tally's 6 + Confirm Before Save).
+     Old stored configs may carry contact/capacity/notes/negative/primary/
+     requireUnder/printEmpty — ignored on read (whitelist below). */
+  const defaults={alias:true,langAlias:false,usePrimary:true,address:false,allowMaterials:false,thirdParty:false,confirm:true};
+  const getCfg=()=>{try{const raw=JSON.parse(localStorage.getItem(cfgKey())||'{}');const c={...defaults};['alias','langAlias','usePrimary','address','allowMaterials','thirdParty','confirm'].forEach(k=>{if(typeof raw[k]==='boolean')c[k]=raw[k]});return c}catch(e){return {...defaults}}};
+  const saveCfg=c=>localStorage.setItem(cfgKey(),JSON.stringify(c));
+  const toast=m=>{if(window.mayaToast)window.mayaToast(m);else alert(m);};
+  let pending='save',moreOpen=false,cfgIndex=0,treeFocus=-1,skipTreeFocus=false;
+
+  function applyConfig(){
+    const c=getCfg();
+    document.querySelectorAll('#mayaacc-godown-overlay [data-gd-config]').forEach(e=>{
+      const k=e.getAttribute('data-gd-config');
+      e.style.display=(c[k]||moreOpen)?'':'none';
+    });
+    const addr=$('mgdAddressSection');
+    if(addr)addr.style.display=(c.address||moreOpen)?'':'none';
+    const third=$('mgdThirdSection');
+    if(third)third.style.display=c.thirdParty?'':'none';
+    const more=$('mgdMoreSection');
+    /* Run #40 fix: 'block', not '' — the .mgd-more class rule is
+       display:none, so an empty inline value can never show the section. */
+    if(more)more.style.display=moreOpen?'block':'none';
+  }
+  function syncCfgValues(){['alias','langAlias','usePrimary','address','allowMaterials','thirdParty','confirm'].forEach(k=>{const el=$('mgdc'+k.charAt(0).toUpperCase()+k.slice(1));if(!el)return;const row=el.closest('.mugd-option');const v=row?row.querySelector('.v'):null;if(v)v.textContent=': '+(el.checked?'Yes':'No');});}
+  function syncCfgIndicators(){
+    const b=document.querySelector('#mayaacc-godown-config .mugd-body');
+    const t=document.querySelector('#mayaacc-godown-config .mugd-ind.top');
+    const bo=document.querySelector('#mayaacc-godown-config .mugd-ind.bot');
+    if(!b||!t||!bo)return;
+    const sc=b.scrollHeight>b.clientHeight+4;
+    t.style.display=sc&&b.scrollTop>4?'':'none';
+    bo.style.display=sc&&b.scrollTop<b.scrollHeight-b.clientHeight-4?'':'none';
+  }
+  function paintCfg(){
+    const rows=[...document.querySelectorAll('#mayaacc-godown-config .mugd-option')];
+    rows.forEach((r,i)=>r.classList.toggle('mugd-focus',i===cfgIndex));
+    syncCfgIndicators();
+  }
+  /* Under tree: "Primary" first (Tally shows "• Primary"), then saved godowns. */
+  function allParents(){return ['Primary'].concat(read().map(x=>String(x.name||'')).filter(Boolean));}
+  function treeCandidates(){
+    const q=($('mgdUnder').value||'').trim().toLowerCase();
+    const all=allParents();
+    if(!q||q==='primary')return all;
+    return all.filter(x=>x.toLowerCase().includes(q));
+  }
+  function renderTree(){
+    const tree=$('mgdTree');if(!tree)return;
+    const list=treeCandidates();
+    tree.innerHTML=list.length?list.map((x,i)=>'<button type="button" data-i="'+i+'">'+esc(x)+'</button>').join(''):'<div style="padding:9px 12px;font-size:12px;color:#8894a6">No existing Godown found</div>';
+    treeFocus=list.length?0:-1;
+    tree.style.display='block';
+    paintTree();
+    tree.querySelectorAll('button').forEach((b,i)=>{
+      b.addEventListener('mousedown',e=>e.preventDefault());
+      b.addEventListener('click',()=>selectTree(i));
+    });
+  }
+  function paintTree(){
+    const bs=$('mgdTree')?.querySelectorAll('button')||[];
+    /* The shared layer (Script A) owns arrow movement and paints
+       .mayaacc-keyboard-top; this module paints the SAME class on render
+       so the first row is focused from the start — one class only, never
+       two highlights. */
+    bs.forEach((b,i)=>b.classList.toggle('mayaacc-keyboard-top',i===treeFocus));
+    if(treeFocus>=0&&bs[treeFocus])bs[treeFocus].scrollIntoView({block:'nearest'});
+  }
+  function selectTree(i){
+    const b=$('mgdTree')?.querySelectorAll('button')[i];if(!b)return;
+    $('mgdUnder').value=b.textContent;
+    $('mgdTree').style.display='none';treeFocus=-1;
+    skipTreeFocus=true;$('mgdUnder').focus();setTimeout(()=>{skipTreeFocus=false;},0);
+  }
+  function hideTree(){const t=$('mgdTree');if(t)t.style.display='none';treeFocus=-1;}
+  function clearForm(){
+    ['mgdName','mgdAlias','mgdLangAlias','mgdAddress','mgdCity','mgdPin','mgdContact','mgdPhone','mgdEmail','mgdCapacity','mgdThirdName','mgdThirdDetails','mgdNotes'].forEach(id=>{if($(id))$(id).value='';});
+    $('mgdUnder').value='Primary';
+    if($('mgdLang'))$('mgdLang').value='Hindi';
+    if($('mgdState'))$('mgdState').value='';
+    if($('mgdCountry'))$('mgdCountry').value='India';
+    if($('mgdCapacityUnit'))$('mgdCapacityUnit').value='sq ft';
+    if($('mgdPrimary'))$('mgdPrimary').value='No';
+    if($('mgdNegative'))$('mgdNegative').value='No';
+    moreOpen=false;treeFocus=-1;
+  }
+  function populateLists(){
+    const states=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
+    const st=$('mgdState');
+    if(st){const v=st.value;st.innerHTML='<option value="">Select State / UT</option>'+states.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');if(states.includes(v))st.value=v;}
+  }
+  function open(){
+    if(window.__mayaRecordReturn)window.__mayaRecordReturn('Godown');
+    if(typeof closeCreateMaster==='function')closeCreateMaster();
+    configClose();hideTree();
+    $('mayaacc-godown-overlay').style.display='block';$('mayaacc-godown-overlay').setAttribute('aria-hidden','false');
+    $('mgdConfirm').style.display='none';
+    if(window.__mayaTopScroll)window.__mayaTopScroll('#mayaacc-godown-overlay .mgd-main');
+    $('mgdCompanyChip').textContent=companyName();
+    populateLists();clearForm();applyConfig();
+    setTimeout(()=>$('mgdName')?.focus(),20);
+  }
+  function close(returnToMenu){
+    configClose();hideTree();
+    $('mgdConfirm').style.display='none';
+    $('mayaacc-godown-overlay').style.display='none';$('mayaacc-godown-overlay').setAttribute('aria-hidden','true');
+    if(returnToMenu!==false&&window.__mayaReturnToMenu)window.__mayaReturnToMenu();
+  }
+  function capture(){
+    let under=($('mgdUnder').value||'').trim();
+    if(under.toLowerCase()==='primary')under='';
+    return{
+      name:$('mgdName').value.trim(),alias:$('mgdAlias').value.trim(),
+      under:under,
+      address:$('mgdAddress').value.trim(),city:$('mgdCity').value.trim(),
+      state:$('mgdState').value,country:$('mgdCountry').value,pin:$('mgdPin').value.trim(),
+      contact:$('mgdContact').value.trim(),phone:$('mgdPhone').value.trim(),email:$('mgdEmail').value.trim(),
+      capacity:$('mgdCapacity').value.trim(),capacityUnit:$('mgdCapacityUnit').value,
+      primary:$('mgdPrimary').value==='Yes',allowNegative:$('mgdNegative').value==='Yes',
+      notes:$('mgdNotes').value.trim(),
+      langAlias:{lang:$('mgdLang').value,name:$('mgdLangAlias').value.trim()},
+      allowMaterials:!!getCfg().allowMaterials,
+      thirdParty:{name:$('mgdThirdName').value.trim(),details:$('mgdThirdDetails').value.trim()}
+    };
+  }
+  function validate(){
+    const o=capture();
+    if(!o.name){toast('Godown Name is required.');$('mgdName').focus();return false;}
+    if(read().some(x=>String(x.name||'').trim().toLowerCase()===o.name.toLowerCase())){toast('A Godown with this name already exists in this company.');$('mgdName').focus();return false;}
+    if(o.under&&o.under.toLowerCase()===o.name.toLowerCase()){toast('A Godown cannot be its own parent.');$('mgdUnder').focus();return false;}
+    if(o.pin&&!/^\d{6}$/.test(o.pin)){toast('Enter a valid 6-digit PIN Code or leave it blank.');$('mgdPin').focus();return false;}
+    return true;
+  }
+  function ask(mode){if(!validate())return;pending=mode;const n=$('mgdName').value.trim();if(getCfg().confirm){$('mgdConfirmText').textContent='Save \u201C'+n+'\u201D in the current company?';$('mgdConfirm').style.display='flex';}else commit();}
+  function commit(){
+    if(!validate())return;
+    const o=capture(),a=read();
+    if(o.primary)a.forEach(x=>x.primary=false);
+    a.push({...o,id:'GDN-'+Date.now(),createdAt:new Date().toISOString()});
+    write(a);
+    $('mgdConfirm').style.display='none';
+    if(pending==='new'){clearForm();applyConfig();$('mgdName').focus();}else close();
+  }
+  function configOpen(){
+    const c=getCfg();
+    const map={alias:'mgdcAlias',langAlias:'mgdcLangAlias',usePrimary:'mgdcUsePrimary',address:'mgdcAddress',allowMaterials:'mgdcAllowMaterials',thirdParty:'mgdcThirdParty',confirm:'mgdcConfirm'};
+    Object.entries(map).forEach(([k,id])=>{const el=$(id);if(el)el.checked=!!c[k];});
+    syncCfgValues();
+    $('mayaacc-godown-config').style.display='block';$('mayaacc-godown-config').setAttribute('aria-hidden','false');
+    if(window.__mayaTopScroll)window.__mayaTopScroll('#mayaacc-godown-config');
+    cfgIndex=0;paintCfg();
+  }
+  function configClose(){
+    const d=$('mayaacc-godown-config');if(d){d.style.display='none';d.setAttribute('aria-hidden','true');}
+    document.querySelectorAll('#mayaacc-godown-config .mugd-focus').forEach(e=>e.classList.remove('mugd-focus'));
+    cfgIndex=0;
+  }
+  function readConfig(){return{alias:$('mgdcAlias').checked,langAlias:$('mgdcLangAlias').checked,usePrimary:$('mgdcUsePrimary').checked,address:$('mgdcAddress').checked,allowMaterials:$('mgdcAllowMaterials').checked,thirdParty:$('mgdcThirdParty').checked,confirm:$('mgdcConfirm').checked};}
+  function saveConfig(closeAfter){saveCfg(readConfig());applyConfig();if(closeAfter!==false)configClose();}
+  function resetConfig(){saveCfg({...defaults});configOpen();}
+  function toggleMore(){moreOpen=!moreOpen;applyConfig();toast(moreOpen?'More Details shown \u2014 Capacity and Notes are visible.':'More Details hidden.');}
+  function mgdVisibleFields(){
+    const ids=['mgdName','mgdAlias','mgdLang','mgdLangAlias','mgdUnder','mgdAddress','mgdCity','mgdState','mgdCountry','mgdPin','mgdContact','mgdPhone','mgdEmail','mgdCapacity','mgdCapacityUnit','mgdPrimary','mgdNegative','mgdThirdName','mgdThirdDetails','mgdNotes'];
+    return ids.map(id=>$(id)).filter(el=>{
+      if(!el||el.disabled)return false;
+      const cs=getComputedStyle(el);if(cs.display==='none'||cs.visibility==='hidden')return false;
+      let n=el.parentElement;
+      while(n&&n!==$('mayaacc-godown-overlay')){
+        const s=getComputedStyle(n);
+        if(s.display==='none'||s.visibility==='hidden')return false;
+        n=n.parentElement;
+      }
+      return el.offsetWidth>0&&el.offsetHeight>0;
+    });
+  }
+  document.addEventListener('keydown',function(e){
+    const ov=$('mayaacc-godown-overlay');
+    if(!ov||ov.getAttribute('aria-hidden')==='true')return;
+    const k=e.key,ctrl=e.ctrlKey||e.metaKey;
+    const cfg=window.__ctShownEl?window.__ctShownEl($('mayaacc-godown-config')):($('mayaacc-godown-config').style.display==='block');
+    if(cfg){
+      if(k==='Escape'){e.preventDefault();configClose();}
+      else if(ctrl&&!e.altKey&&(k==='a'||k==='A')){e.preventDefault();e.stopImmediatePropagation();saveConfig(true);}
+      else if(ctrl&&!e.altKey&&(k==='s'||k==='S')){e.preventDefault();e.stopImmediatePropagation();saveConfig(false);}
+      else if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();const opts=[...document.querySelectorAll('#mayaacc-godown-config .mugd-option')];if(!opts.length)return;cfgIndex=(cfgIndex+(k==='ArrowDown'?1:-1)+opts.length)%opts.length;paintCfg();}
+      else if(k==='Enter'||k===' '){const f=document.querySelector('#mayaacc-godown-config .mugd-option.mayaacc-f12-final-active')||document.querySelector('#mayaacc-godown-config .mugd-option.mugd-focus');if(f){e.preventDefault();const inp=f.querySelector('input');if(inp){inp.checked=!inp.checked;inp.dispatchEvent(new Event('change',{bubbles:true}));}}}
+      return;
+    }
+    const conf=$('mgdConfirm').style.display==='flex';
+    if(conf){
+      if(k==='Escape'){e.preventDefault();$('mgdConfirm').style.display='none';}
+      else if(k==='Enter'){e.preventDefault();commit();}
+      return;
+    }
+    const treeShown=$('mgdTree')&&getComputedStyle($('mgdTree')).display!=='none';
+    if(treeShown){
+      if(k==='Escape'){e.preventDefault();e.stopImmediatePropagation();hideTree();$('mgdUnder').focus();return;}
+      if(k==='ArrowDown'||k==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();const bs=$('mgdTree').querySelectorAll('button');if(!bs.length)return;treeFocus=(treeFocus+(k==='ArrowDown'?1:-1)+bs.length)%bs.length;paintTree();return;}
+      if(k==='Enter'&&treeFocus>=0){e.preventDefault();e.stopImmediatePropagation();selectTree(treeFocus);return;}
+      if(k==='Tab'){hideTree();return;}
+      /* Ctrl+A / Ctrl+S / Ctrl+I / F12 / F10 / F3 must not be swallowed:
+         close the tree and let the key fall through (mock M55/M56). */
+      if((ctrl&&(k==='a'||k==='A'||k==='s'||k==='S'||k==='i'||k==='I'))||k==='F12'||k==='F10'||k==='F3'){hideTree();}
+      else return;
+    }
+    /* F3 menu / F10 picker own their keys. */
+    if($('maya-f3-menu')&&$('maya-f3-menu').style.display==='block')return;
+    if($('mlgOtherMasters')&&$('mlgOtherMasters').style.display==='flex')return;
+    if(k==='Escape'){e.preventDefault();if(window.mayaCloseGodown)window.mayaCloseGodown();}
+    else if(k==='F12'){e.preventDefault();configOpen();}
+    else if(k==='F10'){e.preventDefault();if(window.mayaOpenOtherMasters)window.mayaOpenOtherMasters('Godown');}
+    else if(ctrl&&!e.altKey&&(k==='i'||k==='I')){e.preventDefault();toggleMore();}
+    else if(ctrl&&!e.altKey&&(k==='s'||k==='S')){e.preventDefault();ask('new');}
+    else if(ctrl&&!e.altKey&&(k==='a'||k==='A')){e.preventDefault();ask('save');}
+    else if(k==='Enter'&&!ctrl&&!e.altKey&&!e.metaKey){
+      const t=e.target;
+      if(t&&(t.tagName==='INPUT'||t.tagName==='SELECT'||t.tagName==='TEXTAREA')){
+        const vis=mgdVisibleFields();
+        if(vis.length&&vis[vis.length-1]===t){e.preventDefault();ask('save');}
+      }
+    }
+  });
+  document.addEventListener('focusin',function(e){
+    if(e.target===$('mgdUnder')&&!skipTreeFocus)renderTree();
+  });
+  document.addEventListener('mousedown',function(e){
+    if(e.target===$('mgdUnder')&&getComputedStyle($('mgdTree')).display==='none')renderTree();
+  });
+  document.addEventListener('input',function(e){
+    if(e.target&&e.target.id==='mgdUnder'){
+      /* Run #40 focus guard: a programmatic value set while the field is
+         NOT focused must not pop the tree open. */
+      if(document.activeElement!==$('mgdUnder'))return;
+      renderTree();
+    }
+  });
+  /* Run #40 blur-close (mock parity): the tree must not stay open after the
+     Under field loses focus (e.g. a validation failure moves focus away).
+     The 150 ms delay lets a click on a tree item land first; the guard
+     keeps the tree open if focus came straight back to the field. */
+  $('mgdUnder').addEventListener('blur',function(){setTimeout(function(){if(document.activeElement!==$('mgdUnder'))hideTree();},150);});
+  document.addEventListener('change',function(e){
+    if(e.target&&e.target.id&&e.target.id.startsWith('mgdc')){syncCfgValues();}
+  });
+  window.mayaOpenGodown=open;
+  window.mayaCloseGodown=function(after){var _done=function(){close(true);if(typeof after==='function')after();};if(window.__mayaFormDirty&&window.__mayaFormDirty('Godown')){if(window.__mayaAskQuit)window.__mayaAskQuit('Godown',_done);else _done();}else _done();};
+  window.mayaCloseGodownRaw=close;
+  window.mayaSaveGodown=ask;
+  window.mayaConfirmGodownSave=commit;
+  window.mayaCloseGodownConfirm=()=>{$('mgdConfirm').style.display='none'};
+  window.mayaOpenGodownConfig=configOpen;
+  window.mayaCloseGodownConfig=configClose;
+  window.mayaSaveGodownConfig=saveConfig;
+  window.mayaResetGodownConfig=resetConfig;
+  window.mayaToggleGodownMore=toggleMore;
+  populateLists();applyConfig();
 })();
 </script>
 
@@ -10461,7 +10748,7 @@ header nav a.active{color:#2f57b8;font-weight:700}
   /* v12b #3: local "any blocking screen open" check — the app's
      blockingModalOpen()/anyScreenOpen() are scoped inside their own script
      and are NOT on window, so this must not call them. Mirrors isOpenEl. */
-  var __mayaToastBlockIds=['createMasterDialog','mayaacc-group-overlay','mayaacc-group-config','mgConfirm','mgTree','mayaacc-ledger-overlay','mayaacc-ledger-config','mlgConfirm','mlgTree','mayaacc-stock-overlay','mayaacc-stock-config','msiConfirm','msiTree','mayaacc-hsn-finder','mayaacc-unit-overlay','mayaacc-unit-config','muConfirm','mayaacc-godown-overlay','mayaacc-godown-config','mgdConfirm','mgdTree','mayaacc-cost-centre-overlay','mayaacc-cost-centre-config','mccConfirm','mccTree','mayaacc-voucher-type-overlay','mayaacc-voucher-type-config','mvtConfirm','mayaacc-alter-other','mayaacc-sound-settings','mayaacc-backup','mayaacc-tax-gst-overlay','mayaacc-stock-group-overlay','mayaacc-stock-group-config','msgConfirm','msgTree','mayaacc-stock-cat-overlay','mayaacc-stock-cat-config','mscConfirm','mscTree','mayaacc-currency-overlay','mayaacc-currency-config','mcurConfirm','mayaacc-voucher-entry-config','mveOtherDialog','mveMasterPicker','alterMasterDialog','alterGroupPickerDialog','mayaacc-alter-group-form','alterLedgerPickerDialog','mayaacc-alter-ledger-form','mcf-ov','maya-security-dialog','maya-setup-screen','maya-unlock-screen','mayaacc-reports-overlay','mayaacc-voucher-entry-overlay','mayaInvDesigner','mdb-ov','mdt-ov','mxc-ov','mhp-ov','mpy-ov','mbm-ov','miox-ov'];
+  var __mayaToastBlockIds=['createMasterDialog','mayaacc-group-overlay','mayaacc-group-config','mgConfirm','mgTree','mayaacc-ledger-overlay','mayaacc-ledger-config','mlgConfirm','mlgTree','mayaacc-stock-overlay','mayaacc-stock-config','msiConfirm','msiTree','mayaacc-hsn-finder','mayaacc-unit-overlay','mayaacc-unit-config','muConfirm','mayaacc-godown-overlay','mayaacc-godown-config','mgdConfirm','mgdTree','maya-pl-ov','maya-pl-config','mayaacc-cost-centre-overlay','mayaacc-cost-centre-config','mccConfirm','mccTree','mayaacc-voucher-type-overlay','mayaacc-voucher-type-config','mvtConfirm','mayaacc-alter-other','mayaacc-sound-settings','mayaacc-backup','mayaacc-tax-gst-overlay','mayaacc-stock-group-overlay','mayaacc-stock-group-config','msgConfirm','msgTree','mayaacc-stock-cat-overlay','mayaacc-stock-cat-config','mscConfirm','mscTree','mayaacc-currency-overlay','mayaacc-currency-config','mcurConfirm','mayaacc-voucher-entry-config','mveOtherDialog','mveMasterPicker','alterMasterDialog','alterGroupPickerDialog','mayaacc-alter-group-form','alterLedgerPickerDialog','mayaacc-alter-ledger-form','mcf-ov','maya-security-dialog','maya-setup-screen','maya-unlock-screen','mayaacc-reports-overlay','mayaacc-voucher-entry-overlay','mayaInvDesigner','mdb-ov','mdt-ov','mxc-ov','mhp-ov','mpy-ov','mbm-ov','miox-ov'];
   function __mayaToastElOpen(el){
     if(!el)return false;
     if(el.classList.contains('on')||el.classList.contains('is-open'))return true;
@@ -13076,7 +13363,7 @@ function openSub(k){
 
 /* ================= Open F11 screen ================= */
 function onWorkspace(){const d=$('dashboard');return !!d&&getComputedStyle(d).display!=='none'}
-const BUSY=['createMasterDialog', 'mayaacc-group-overlay', 'mayaacc-group-config', 'mgConfirm', 'mgTree', 'mayaacc-ledger-overlay', 'mayaacc-ledger-config', 'mlgConfirm', 'mlgTree', 'mayaacc-stock-overlay', 'mayaacc-stock-config', 'msiConfirm', 'msiTree', 'mayaacc-hsn-finder', 'mayaacc-unit-overlay', 'mayaacc-unit-config', 'muConfirm', 'mayaacc-godown-overlay', 'mayaacc-godown-config', 'mgdConfirm', 'mgdTree', 'mayaacc-cost-centre-overlay', 'mayaacc-cost-centre-config', 'mccConfirm', 'mccTree', 'mayaacc-voucher-type-overlay', 'mayaacc-voucher-type-config', 'mvtConfirm', 'mayaacc-voucher-entry-overlay', 'mayaacc-reports-overlay', 'mayaacc-alter-other', 'mayaacc-sound-settings', 'mayaacc-backup', 'mdt-ov', 'mxc-ov', 'miox-ov', 'mhp-ov', 'mdb-ov', 'mayaacc-voucher-entry-config', 'mveOtherDialog', 'mveMasterPicker', 'alterMasterDialog', 'alterGroupPickerDialog', 'mayaacc-alter-group-form', 'alterLedgerPickerDialog', 'mayaacc-alter-ledger-form'];
+const BUSY=['createMasterDialog', 'mayaacc-group-overlay', 'mayaacc-group-config', 'mgConfirm', 'mgTree', 'mayaacc-ledger-overlay', 'mayaacc-ledger-config', 'mlgConfirm', 'mlgTree', 'mayaacc-stock-overlay', 'mayaacc-stock-config', 'msiConfirm', 'msiTree', 'mayaacc-hsn-finder', 'mayaacc-unit-overlay', 'mayaacc-unit-config', 'muConfirm', 'mayaacc-godown-overlay', 'mayaacc-godown-config', 'mgdConfirm', 'mgdTree', 'maya-pl-ov', 'maya-pl-config', 'mayaacc-cost-centre-overlay', 'mayaacc-cost-centre-config', 'mccConfirm', 'mccTree', 'mayaacc-voucher-type-overlay', 'mayaacc-voucher-type-config', 'mvtConfirm', 'mayaacc-voucher-entry-overlay', 'mayaacc-reports-overlay', 'mayaacc-alter-other', 'mayaacc-sound-settings', 'mayaacc-backup', 'mdt-ov', 'mxc-ov', 'miox-ov', 'mhp-ov', 'mdb-ov', 'mayaacc-voucher-entry-config', 'mveOtherDialog', 'mveMasterPicker', 'alterMasterDialog', 'alterGroupPickerDialog', 'mayaacc-alter-group-form', 'alterLedgerPickerDialog', 'mayaacc-alter-ledger-form'];
 function busy(skip){return BUSY.some(id=>{if(skip&&skip.indexOf(id)>=0)return false;const el=$(id);if(!el)return false;const s=getComputedStyle(el);return s.display!=='none'&&s.visibility!=='hidden'&&el.getAttribute('aria-hidden')!=='true'})}
 /* Close Display More Reports (menu and report screens) before leaving the workspace */
 function closeReports(){try{if(window.MayaMoreMenu&&window.MayaMoreMenu.isOpen())window.MayaMoreMenu.close()}catch(e){}try{const r=$('mayaacc-reports-overlay');if(r&&r.classList.contains('is-open')&&window.mayaCloseReport)window.mayaCloseReport()}catch(e){}}
@@ -19685,7 +19972,7 @@ var anyScreenOpen=function(){
 };
 /* modals that block the top-bar nav buttons (the app's BUSY list minus
    the full-screen screens, plus the features form + security/setup/unlock) */
-var BLOCKING=['createMasterDialog','mayaacc-group-overlay','mayaacc-group-config','mgConfirm','mgTree','mayaacc-ledger-overlay','mayaacc-ledger-config','mlgConfirm','mlgTree','mayaacc-stock-overlay','mayaacc-stock-config','msiConfirm','msiTree','mayaacc-hsn-finder','mayaacc-unit-overlay','mayaacc-unit-config','muConfirm','mayaacc-godown-overlay','mayaacc-godown-config','mgdConfirm','mgdTree','mayaacc-cost-centre-overlay','mayaacc-cost-centre-config','mccConfirm','mccTree','mayaacc-voucher-type-overlay','mayaacc-voucher-type-config','mvtConfirm','mayaacc-alter-other','mayaacc-sound-settings','mayaacc-backup','mayaacc-tax-gst-overlay','mayaacc-stock-group-overlay','mayaacc-stock-group-config','msgConfirm','msgTree','mayaacc-stock-cat-overlay','mayaacc-stock-cat-config','mscConfirm','mscTree','mayaacc-currency-overlay','mayaacc-currency-config','mcurConfirm','mayaacc-voucher-entry-config','mveOtherDialog','mveMasterPicker','alterMasterDialog','alterGroupPickerDialog','mayaacc-alter-group-form','alterLedgerPickerDialog','mayaacc-alter-ledger-form','mcf-ov','maya-security-dialog','maya-setup-screen','maya-unlock-screen'];
+var BLOCKING=['createMasterDialog','mayaacc-group-overlay','mayaacc-group-config','mgConfirm','mgTree','mayaacc-ledger-overlay','mayaacc-ledger-config','mlgConfirm','mlgTree','mayaacc-stock-overlay','mayaacc-stock-config','msiConfirm','msiTree','mayaacc-hsn-finder','mayaacc-unit-overlay','mayaacc-unit-config','muConfirm','mayaacc-godown-overlay','mayaacc-godown-config','mgdConfirm','mgdTree','maya-pl-ov','maya-pl-config','mayaacc-cost-centre-overlay','mayaacc-cost-centre-config','mccConfirm','mccTree','mayaacc-voucher-type-overlay','mayaacc-voucher-type-config','mvtConfirm','mayaacc-alter-other','mayaacc-sound-settings','mayaacc-backup','mayaacc-tax-gst-overlay','mayaacc-stock-group-overlay','mayaacc-stock-group-config','msgConfirm','msgTree','mayaacc-stock-cat-overlay','mayaacc-stock-cat-config','mscConfirm','mscTree','mayaacc-currency-overlay','mayaacc-currency-config','mcurConfirm','mayaacc-voucher-entry-config','mveOtherDialog','mveMasterPicker','alterMasterDialog','alterGroupPickerDialog','mayaacc-alter-group-form','alterLedgerPickerDialog','mayaacc-alter-ledger-form','mcf-ov','maya-security-dialog','maya-setup-screen','maya-unlock-screen'];
 var blockingModalOpen=function(){
   if(isPrintDialogOpen())return true;
   for(var i=0;i<BLOCKING.length;i++){var el=$(BLOCKING[i]);if(el&&isOpenEl(el))return true;}
@@ -26040,53 +26327,220 @@ if(B.post&&!B.__sfPostWrapped){
 }
 
 /* ================================================================
-   #10a PRICE LIST SCREEN
-   Reachable from Masters → Create → Price List (button + dispatch
-   are wired by this snippet; see wireMenu() below). Esc closes.
+   #10a PRICE LIST SCREEN — rebuilt run #40 (2026-12-07) from the
+   approved preview (~/workspace/playwright/pricelist-preview.html).
+   Full-screen 900px panel (NOT a popup), left list + right editor.
+   DEFECT (a) FIXED: overlay z-index 10050 — above the Create-menu
+   backdrop (9999) and Alter backdrop (10000).
+   DEFECT (b) FIXED: the name input updates the working copy on every
+   keystroke; Add Rate re-renders ONLY the rates table + list column,
+   never the name input — a typed name can never be wiped.
+   Storage + record shape UNCHANGED:
+   mayaacc_pricelists_<cid> = [{id:'PL-'+ts, name,
+   rates:[{item,rate,from,to}], createdAt}]; ledger.priceListId links.
+   Engine (rateFor / applyPriceListRate) is untouched — it reads the
+   same storage. F12 config (NEW, per company):
+   mayaacc_pricelist_config_<cid> = {confirm, dateRange,
+   linkedParties, confirmDelete} (all Yes by default).
    ================================================================ */
-var __plEd=null; /* editor working copy {id, name, rates:[{item,rate,from,to}]} */
+var __plEd=null; /* editor working copy {id, name, rates:[{item,rate,from,to}], createdAt} */
+var __plCfgIdx=0, __plMoreOpen=false, __plPendingSave=null, __plPendingSwitch=null;
+var __plItemPicker=null, __plPartyPicker=null;
+var PL_CSS=[
+'#maya-pl-ov{display:none;position:fixed;inset:0;z-index:10050;background:rgba(10,15,26,.30);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}',
+'#maya-pl-panel{position:absolute;left:0;top:0;width:900px;max-width:calc(100vw - 220px);height:100%;background:#fff;border-right:1px solid #dfe4ec;box-shadow:18px 0 45px rgba(16,24,40,.16);display:flex;flex-direction:column;overflow:hidden}',
+'.mpl-content{display:flex;min-height:0;flex:1 1 auto}.mpl-main{padding:0 16px 40px;overflow:auto;flex:1}',
+'.mpl-title{display:flex;align-items:center;height:38px;border-bottom:1px solid #e5e7eb;position:sticky;top:0;background:#fff;z-index:2;margin-bottom:12px}.mpl-title h2{margin:0;font-size:15px;font-weight:600;color:#374151}.mpl-chip{display:inline-flex;margin-left:8px;padding:3px 8px;border-radius:999px;background:#f0f3f8;color:#667389;font-size:10px;font-weight:700}.mpl-close{margin-left:auto;border:0;background:transparent;font-size:16px;color:#6b7280;cursor:pointer}',
+'.mpl-wrap{display:flex;gap:16px}',
+'.mpl-left{flex:0 0 200px;border-right:1px solid #eef1f5;padding-right:12px}',
+'.mpl-left-head{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#78869a;margin:10px 0 8px}',
+'.mpl-list-btn{display:block;width:100%;text-align:left;padding:8px 10px;margin-bottom:4px;border-radius:8px;border:1px solid #e3e8f0;background:#fff;cursor:pointer;font-weight:600;color:#172033;font-size:13px}',
+'.mpl-list-btn.sel{border-color:#5478d4;background:#eaf0fe}',
+'.mpl-list-btn small{display:block;font-size:11px;color:#6b7a90;font-weight:400}',
+'.mpl-new{margin-top:10px;width:100%;height:34px;border:1px dashed #5478d4;color:#5478d4;background:#fff;border-radius:8px;cursor:pointer;font-weight:700}',
+'.mpl-right{flex:1;min-width:0}',
+'.mpl-row{display:flex;align-items:center;min-height:33px;gap:8px}.mpl-row label{flex:0 0 110px;font-size:13px;color:#111827}',
+'.mpl-row input,.mpl-row select{height:27px;border:1px solid #9aa3ad;border-radius:2px;padding:0 6px;font-size:13px;background:#fff;box-sizing:border-box}',
+'.mpl-row input:focus,.mpl-row select:focus{border-color:#2f6fd0;box-shadow:0 0 0 1px #2f6fd0;outline:none}',
+'.mpl-sec{margin-top:10px}.mpl-sec h3{margin:0 0 6px;padding:0 0 4px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#78869a;border-bottom:1px solid #eef1f5}',
+'.mpl-rates{width:100%;border-collapse:collapse;font-size:13px}',
+'.mpl-rates th{text-align:left;color:#5b6b88;font-size:11px;padding:4px}',
+'.mpl-rates td{padding:4px}',
+'.mpl-rates input{height:27px;border:1px solid #9aa3ad;border-radius:2px;padding:0 6px;font-size:13px;box-sizing:border-box}',
+'.mpl-rates input:focus{border-color:#2f6fd0;box-shadow:0 0 0 1px #2f6fd0;outline:none}',
+'.mpl-rates .num{width:90px}.mpl-rates .dt{width:130px}.mpl-rates input[type=date]{width:120px}',
+'.mpl-rates.mpl-hide-dates th.dt,.mpl-rates.mpl-hide-dates td.dt{display:none}',
+'.mpl-rm{border:0;background:none;color:#b3261e;cursor:pointer;font-size:16px}',
+'.mpl-norates{color:#6b7a90;padding:8px 4px;font-size:13px}',
+'.mpl-addrow{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}',
+'.mpl-addrow input{height:27px;border:1px solid #9aa3ad;border-radius:2px;padding:0 6px;font-size:13px;box-sizing:border-box}',
+'.mpl-addrow input:focus{border-color:#2f6fd0;box-shadow:0 0 0 1px #2f6fd0;outline:none}',
+'.mpl-addrow.mpl-hide-dates #plFrom,.mpl-addrow.mpl-hide-dates #plTo{display:none}',
+'#plRate{width:100px}#plFrom,#plTo{width:130px}',
+'.mpl-btn-add{height:27px;padding:0 14px;border:0;background:#172033;color:#fff;border-radius:7px;cursor:pointer;font-weight:700;font-size:12px}',
+'.mpl-pick-wrap{position:relative;flex:1;min-width:160px;display:inline-flex}',
+'.mpl-pick-wrap input{width:100%}',
+'.mpl-pick-list{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);max-height:220px;overflow:auto;background:#fff;border:1px solid #d7dfe8;border-radius:8px;box-shadow:0 14px 30px rgba(16,24,40,.14);z-index:40;padding:5px 0}',
+'.mpl-pick-list.open{display:block}',
+'.mpl-pick-list button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:7px 12px;font-size:13px;color:#1f2937;cursor:pointer}',
+'.mpl-pick-list button:hover,.mpl-pick-list button.mpl-pick-cur{background:#edf1fb}',
+'.mpl-pick-empty{padding:9px 12px;font-size:12px;color:#8894a6}',
+'.mpl-chips{margin-top:6px;font-size:12px;color:#33415c}',
+'.mpl-chip-item{display:inline-block;background:#eaf0fe;border-radius:99px;padding:3px 8px;margin:0 4px 4px 0}',
+'.mpl-chip-item button{border:0;background:none;color:#b3261e;cursor:pointer}',
+'.mpl-more{display:none;border-top:1px dashed #d7dce3;margin-top:10px;padding-top:4px}',
+'.mpl-more-head{font-size:11px;letter-spacing:1px;color:#78869a;text-transform:uppercase;padding:8px 0 2px}',
+'.mpl-info{font-size:12px;color:#33415c;padding:6px 0}',
+'.mpl-btn-del{height:27px;padding:0 12px;border:1px solid #e0a3a3;color:#b3261e;background:#fff;border-radius:7px;cursor:pointer;font-weight:700;font-size:12px}',
+'.mpl-hidden-sect{display:none!important}',
+'.mpl-footer{position:static;flex:0 0 auto;display:block;margin:0;padding:10px 0 0;background:#fff;border-top:1px solid #e3e8ef}.mpl-footer .maya-create-foot{margin:0;padding:8px 20px 6px}',
+'#maya-pl-ov>.mpl-side{position:absolute;right:0;top:0;bottom:0;width:160px;background:#fff;border-left:1px solid #e3e8ef;padding:0;display:flex;flex-direction:column;z-index:5}',
+'#maya-pl-ov>.mpl-side .mlg-f12{margin-top:auto;border-top:1px solid #e3e8ef}',
+'@media(max-width:900px){#maya-pl-ov>.mpl-side{display:none}}',
+'.mpl-mod{display:none;position:absolute;inset:0;z-index:60;background:rgba(10,15,26,.24);align-items:center;justify-content:center}',
+'.mpl-mod.open{display:flex}',
+'.mpl-mod-card{width:min(360px,86%);background:#fff;border:1px solid #dce2ea;border-radius:12px;padding:22px;box-shadow:0 18px 45px rgba(16,24,40,.18)}',
+'.mpl-mod-card h3{margin:0 0 9px;font-size:16px}',
+'.mpl-mod-card p{margin:0 0 18px;font-size:12px;color:#6f7d90;line-height:1.5}',
+'.mpl-mod-sub{margin:-8px 0 18px!important;font-size:12px;color:#6b7a90}',
+'.mpl-mod-actions{display:flex;justify-content:flex-end;gap:8px}',
+'.mpl-mod-actions button{border:1px solid #d7dee8;background:#fff;border-radius:8px;padding:9px 13px;font-size:12px;cursor:pointer}',
+'.mpl-mod-actions .primary{background:#1d2d42;color:#fff;border-color:#1d2d42}',
+'.mpl-mod-actions .danger{background:#b3261e;border-color:#b3261e;color:#fff}',
+'#maya-pl-config{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);right:auto;height:auto;max-height:calc(100vh - 60px);width:min(1020px,94vw);background:#fff;border:1px solid #dbe4ec;border-radius:10px;box-shadow:0 24px 70px rgba(15,25,50,.35);z-index:10070}',
+'.mplc-head{position:sticky;top:0;background:#fff;border-bottom:1px solid #e4e8ef;padding:12px 20px;z-index:2}.mplc-head h3{margin:0;color:#1d2d42;font-size:15px}.mplc-close{position:absolute;right:14px;top:8px;border:0;background:transparent;color:#768396;font-size:22px;cursor:pointer}',
+'.mplc-ind{position:absolute;right:14px;z-index:2;color:#8a96a6;font-size:13px}.mplc-ind.top{top:60px}.mplc-ind.bot{bottom:64px}',
+'.mplc-body{padding:12px 24px 14px;max-height:calc(100vh - 260px);overflow-y:auto}',
+'.mplc-cols{display:flex;gap:36px;padding-right:22px}.mplc-col{flex:1;min-width:0}',
+'.mplc-sec-h{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:#64748b;border-bottom:1px solid #e2e8f0;padding:8px 0 4px;margin:0 0 2px}',
+'.mplc-option{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 8px;font-size:13px;border:0;border-bottom:1px solid #f0f2f6;border-radius:6px;background:transparent;margin:0;cursor:pointer}',
+'.mplc-option .v{font-weight:700;color:#172033;flex:none}',
+'.mplc-option input{display:none}',
+'.mplc-option:hover{background:#f4f7fd}',
+'.mplc-option.mplc-focus{background:#edf1fb;border-color:#8ba5df;box-shadow:0 0 0 2px rgba(87,126,214,.10);outline:2px solid #7b9ae0;outline-offset:-2px}',
+'#maya-pl-config .mplc-option.mayaacc-f12-final-active,#maya-pl-config .mplc-option.mayaacc-f12-active-row{background:#edf1fb!important;outline:2px solid #7b9ae0!important;outline-offset:-2px!important;box-shadow:0 0 0 2px rgba(123,154,224,.10)!important}',
+'.mplc-footer{display:flex;justify-content:space-between;gap:8px;padding:11px 18px;border-top:1px solid #e3e8ef;background:#fff}',
+'.mplc-footer button{border:1px solid #d7dee8;background:#fff;border-radius:8px;padding:9px 12px;font-size:11px;font-weight:700;cursor:pointer}',
+'.mplc-footer .primary{background:#1d2d42;color:#fff;border-color:#1d2d42}'
+].join('\n');
+function plEnsureStyle(){
+  if($('mayaacc-pricelist-style'))return;
+  var st=document.createElement('style');
+  st.id='mayaacc-pricelist-style';
+  st.textContent=PL_CSS;
+  document.head.appendChild(st);
+}
+/* ---- F12 config (per company, all Yes by default) ---- */
+var PL_CFG_DEFAULTS={confirm:true,dateRange:true,linkedParties:true,confirmDelete:true};
+function plCfgKey(){return 'mayaacc_pricelist_config_'+cid();}
+function plGetCfg(){
+  try{
+    var raw=readLS(plCfgKey(),{});
+    var c={};['confirm','dateRange','linkedParties','confirmDelete'].forEach(function(k){c[k]=(raw&&typeof raw[k]==='boolean')?raw[k]:PL_CFG_DEFAULTS[k];});
+    return c;
+  }catch(e){return {confirm:true,dateRange:true,linkedParties:true,confirmDelete:true};}
+}
+function plSaveCfg(c){writeLS(plCfgKey(),c);}
+function plApplyConfig(){
+  var c=plGetCfg();
+  var t=$('plRatesTable');if(t)t.classList.toggle('mpl-hide-dates',!c.dateRange);
+  var ar=document.querySelector('#maya-pl-ov .mpl-addrow');if(ar)ar.classList.toggle('mpl-hide-dates',!c.dateRange);
+  var ls=$('plLinkedSect');if(ls)ls.classList.toggle('mpl-hidden-sect',!c.linkedParties);
+}
 function plOverlay(){
   var ov=$('maya-pl-ov');
   if(ov)return ov;
+  plEnsureStyle();
   ov=document.createElement('div');
   ov.id='maya-pl-ov';
   ov.setAttribute('role','dialog');
   ov.setAttribute('aria-label','Price Lists');
-  ov.style.cssText='position:fixed;inset:0;background:rgba(23,32,51,.55);z-index:9990;display:none;align-items:flex-start;justify-content:center;padding:28px 16px;overflow:auto';
+  ov.style.display='none';
   ov.innerHTML=
-    '<div style="background:#fff;width:920px;max-width:96vw;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35)">'+
-    '<div style="background:#172033;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center">'+
-      '<div><div style="font-size:17px;font-weight:800">Price Lists</div>'+
-      '<div id="maya-pl-co" style="font-size:11px;color:#aebbd0"></div></div>'+
-      '<button type="button" id="maya-pl-x" style="background:none;border:0;color:#fff;font-size:22px;cursor:pointer" aria-label="Close">×</button></div>'+
-    '<div style="display:flex;gap:0;min-height:380px">'+
-      '<div style="width:230px;border-right:1px solid #e3e8f0;padding:12px">'+
-        '<div style="font-size:11px;font-weight:800;letter-spacing:.06em;color:#5b6b88;margin-bottom:8px">PRICE LISTS</div>'+
-        '<div id="maya-pl-list"></div>'+
-        '<button type="button" id="maya-pl-new" style="margin-top:10px;width:100%;height:34px;border:1px dashed #5478d4;color:#5478d4;background:#fff;border-radius:8px;cursor:pointer;font-weight:700">＋ New Price List</button></div>'+
-      '<div style="flex:1;padding:14px 16px" id="maya-pl-body"></div>'+
+    '<div id="maya-pl-panel" role="dialog" aria-modal="true" aria-labelledby="plTitle">'+
+      '<div class="mpl-content"><div class="mpl-main">'+
+        '<div class="mpl-title"><h2 id="plTitle">Price List</h2><div class="mpl-chip" id="maya-pl-co"></div><button class="mpl-close" type="button" id="maya-pl-x">×</button></div>'+
+        '<div class="mpl-wrap">'+
+          '<div class="mpl-left"><div class="mpl-left-head">Price Lists</div><div id="maya-pl-list"></div><button id="maya-pl-new" class="mpl-new" type="button">+ New Price List</button></div>'+
+          '<div class="mpl-right" id="maya-pl-body">'+
+            '<div id="plEmpty" style="display:none;color:#5b6b88;font-size:13px;padding:24px 6px">Pick a price list on the left, or create a new one.<br><br>Each list holds a selling rate per stock item, optionally valid only between two dates. Link a party to a list below and the rate fills in automatically when that party buys the item in a Sales voucher.</div>'+
+            '<div id="plEditorWrap">'+
+              '<div class="mpl-row"><label for="plName">List Name <span class="req" style="color:#c0392b">*</span></label><input id="plName" autocomplete="off" placeholder="e.g. Wholesale"></div>'+
+              '<div class="mpl-sec"><h3>Item Rates</h3>'+
+                '<table class="mpl-rates" id="plRatesTable"><thead><tr><th>Item</th><th class="num">Rate ₹</th><th class="dt">From</th><th class="dt">To</th><th></th></tr></thead><tbody id="plRatesBody"></tbody></table>'+
+                '<div id="plNoRates" class="mpl-norates">No rates yet — add one below.</div>'+
+                '<div class="mpl-addrow">'+
+                  '<div class="mpl-pick-wrap"><input id="plItem" autocomplete="off" placeholder="Stock item…"><div class="mpl-pick-list" id="plItemList"></div></div>'+
+                  '<input id="plRate" type="number" min="0" step="0.01" placeholder="Rate ₹">'+
+                  '<input id="plFrom" type="date" title="Effective from">'+
+                  '<input id="plTo" type="date" title="Effective to">'+
+                  '<button id="plAddRateBtn" class="mpl-btn-add" type="button">Add Rate</button>'+
+                '</div>'+
+              '</div>'+
+              '<div class="mpl-sec" id="plLinkedSect"><h3>Linked Parties</h3>'+
+                '<div class="mpl-row"><label for="plParty">Link Party</label>'+
+                  '<div class="mpl-pick-wrap"><input id="plParty" autocomplete="off" placeholder="Party name…"><div class="mpl-pick-list" id="plPartyList"></div></div>'+
+                  '<button id="plLinkBtn" class="mpl-btn-add" type="button">Link Party</button>'+
+                '</div>'+
+                '<div id="plLinkedChips" class="mpl-chips"></div>'+
+              '</div>'+
+              '<div class="mpl-more" id="plMoreSection"><div class="mpl-more-head">More Details</div>'+
+                '<div class="mpl-info" id="plInfo"></div>'+
+                '<div class="mpl-row"><label>Delete this list</label><button id="plDeleteBtn" class="mpl-btn-del" type="button">Delete Price List</button></div>'+
+              '</div>'+
+            '</div>'+
+          '</div>'+
+        '</div>'+
+      '</div></div>'+
+      '<div class="mpl-footer"><div class="maya-create-foot"><span class="mcf-seg" id="mplQuitSeg"><u class="maya-u-dbl">Q</u> Quit</span><span class="mcf-seg" id="mplAcceptSeg"><u>A</u> Accept</span><span class="mcf-seg off" id="mplDelSeg"><u>D</u> Delete</span></div></div>'+
+      '<div id="plConfirmMod" class="mpl-mod"><div class="mpl-mod-card"><h3>Save Price List?</h3><p id="plConfirmText"></p><div class="mpl-mod-actions"><button type="button" id="plConfirmCancel">Cancel</button><button type="button" id="plConfirmSaveNew">Save &amp; New</button><button type="button" class="primary" id="plConfirmSave">Save</button></div></div></div>'+
+      '<div id="plDeleteMod" class="mpl-mod"><div class="mpl-mod-card"><h3>Delete Price List</h3><p id="plDeleteText"></p><p class="mpl-mod-sub">Parties linked to it will fall back to the standard selling rate.</p><div class="mpl-mod-actions"><button type="button" id="plDeleteCancel">Cancel</button><button type="button" class="primary danger" id="plDeleteYes">Yes, Delete</button></div></div></div>'+
+      '<div id="plDiscardMod" class="mpl-mod"><div class="mpl-mod-card"><h3>Discard unsaved changes?</h3><p id="plDiscardText"></p><div class="mpl-mod-actions"><button type="button" id="plDiscardCancel">Cancel</button><button type="button" class="primary" id="plDiscardYes">Discard</button></div></div></div>'+
     '</div>'+
-    '<div style="padding:10px 16px;border-top:1px solid #e3e8f0;display:flex;justify-content:space-between;align-items:center">'+
-      '<span style="font-size:11px;color:#6b7a90">Esc closes · Rates apply at Sales entry for parties linked to the list · Blank From/To means always active</span>'+
-      '<span><button type="button" id="maya-pl-del" style="height:34px;padding:0 14px;border:1px solid #e0a3a3;color:#b3261e;background:#fff;border-radius:8px;cursor:pointer">Delete List</button> '+
-      '<button type="button" id="maya-pl-save" class="primary" style="height:34px;padding:0 18px;border:0;background:#5478d4;color:#fff;border-radius:8px;cursor:pointer;font-weight:700">Save</button></span></div>'+
-    '</div>';
+    '<aside class="mpl-side">'+
+      '<div class="mlg-side-row off"><b>F2</b><span>Period</span></div>'+
+      '<div class="mlg-side-row" onclick="window.mayaF3Dropdown?window.mayaF3Dropdown():window.mayaCompanyMenu()"><b>F3</b><span>Company</span></div>'+
+      '<div class="mlg-side-row off mlg-blue"><b>F4</b></div>'+
+      '<div class="mlg-side-row off mlg-blue"><b>F5</b></div>'+
+      '<div class="mlg-side-row off mlg-blue"><b>F6</b></div>'+
+      '<div class="mlg-side-row off mlg-blue"><b>F7</b></div>'+
+      '<div class="mlg-side-row off mlg-blue"><b>F8</b></div>'+
+      '<div class="mlg-side-row off mlg-blue"><b>F9</b></div>'+
+      '<div class="mlg-side-row" onclick="window.mayaOpenOtherMasters&&window.mayaOpenOtherMasters(\'Price List\')"><b>F10</b><span>Other Masters</span></div>'+
+      '<div class="mlg-side-row" onclick="window.mayaTogglePriceListMore&&window.mayaTogglePriceListMore()"><b><u class="maya-u-dbl">I</u></b><span>More Details</span></div>'+
+      '<div class="mlg-side-row mlg-f12" tabindex="-1" onclick="mayaOpenPriceListConfig()"><b>F12</b><span>Configure</span></div>'+
+    '</aside>';
   document.body.appendChild(ov);
-  $('maya-pl-x').addEventListener('click',closePriceLists);
-  $('maya-pl-new').addEventListener('click',function(){__plEd={id:'PL-'+Date.now(),name:'',rates:[]};renderPriceLists();});
-  $('maya-pl-del').addEventListener('click',function(){
-    if(!__plEd)return;
-    if(!window.confirm('Delete price list “'+(__plEd.name||'(unnamed)')+'”? Parties linked to it will fall back to the standard selling rate.'))return;
-    var ls=pricelists().filter(function(x){return String(x.id)!==String(__plEd.id);});
-    savePricelists(cid(),ls);
-    /* unlink parties */
-    var key='mayaacc_ledgers_'+cid(),arr=readLS(key,[]);
-    arr.forEach(function(l){if(l&&String(l.priceListId)===String(__plEd.id))delete l.priceListId;});
-    writeLS(key,arr);
-    __plEd=null;renderPriceLists();toast('Price list deleted');
+  plBuildCfgBox();
+  $('maya-pl-x').addEventListener('click',function(){closePriceLists();});
+  $('mplQuitSeg').addEventListener('click',function(){closePriceLists();});
+  $('mplAcceptSeg').addEventListener('click',function(){plDoSaveFlow('save');});
+  $('mplDelSeg').addEventListener('click',function(){if(window.__mayaCreateDeleteToast)window.__mayaCreateDeleteToast('Price List');});
+  $('maya-pl-new').addEventListener('click',function(){plNewList();});
+  $('plAddRateBtn').addEventListener('click',function(){plAddRate();});
+  $('plLinkBtn').addEventListener('click',function(){plLinkParty();});
+  $('plDeleteBtn').addEventListener('click',function(){plDeleteFlow();});
+  /* DEFECT (b) FIX: the name input updates the working copy on every
+     keystroke — Add Rate never rebuilds it, so a typed name survives. */
+  $('plName').addEventListener('input',function(){if(__plEd)__plEd.name=$('plName').value;});
+  $('plConfirmCancel').addEventListener('click',function(){$('plConfirmMod').classList.remove('open');__plPendingSave=null;});
+  $('plConfirmSave').addEventListener('click',function(){plCommitSave(__plPendingSave?__plPendingSave.mode:'save');});
+  $('plConfirmSaveNew').addEventListener('click',function(){plCommitSave('new');});
+  $('plDeleteCancel').addEventListener('click',function(){$('plDeleteMod').classList.remove('open');});
+  $('plDeleteYes').addEventListener('click',function(){plDoDelete();});
+  $('plDiscardCancel').addEventListener('click',function(){$('plDiscardMod').classList.remove('open');__plPendingSwitch=null;});
+  $('plDiscardYes').addEventListener('click',function(){
+    $('plDiscardMod').classList.remove('open');
+    var t=__plPendingSwitch;__plPendingSwitch=null;
+    if(t==='__new')plDoNew();else plDoSwitch(t);
   });
-  $('maya-pl-save').addEventListener('click',savePriceListEditor);
-  ov.addEventListener('click',function(e){if(e.target===ov)closePriceLists();});
+  __plItemPicker=plMakePicker('plItem','plItemList',function(){
+    var out=[];try{(B.items(cid())||[]).forEach(function(i){if(i&&i.name)out.push(i.name);});}catch(e){}
+    return out;
+  });
+  __plPartyPicker=plMakePicker('plParty','plPartyList',function(){
+    return plParties().map(function(l){return l.name;});
+  });
   return ov;
 }
 function plParties(){
@@ -26100,113 +26554,520 @@ function plParties(){
   }catch(e){}
   return out;
 }
-function renderPriceLists(){
-  var ov=plOverlay();
-  $('maya-pl-co').textContent=companyName();
+/* ---- targeted renders (never rebuild the name input) ---- */
+function plRenderListCol(){
+  var host=$('maya-pl-list');if(!host)return;
   var ls=pricelists();
-  var listEl=$('maya-pl-list');
-  listEl.innerHTML=ls.length?ls.map(function(l){
-    return '<button type="button" data-pl="'+esc(l.id)+'" style="display:block;width:100%;text-align:left;padding:8px 10px;margin-bottom:4px;border-radius:8px;border:1px solid '+( __plEd&&String(__plEd.id)===String(l.id)?'#5478d4':'#e3e8f0')+';background:'+(__plEd&&String(__plEd.id)===String(l.id)?'#eaf0fe':'#fff')+';cursor:pointer;font-weight:600;color:#172033">'+esc(l.name||'(unnamed)')+'<span style="display:block;font-size:11px;color:#6b7a90;font-weight:400">'+((l.rates||[]).length)+' item rate(s)</span></button>';
+  host.innerHTML=ls.length?ls.map(function(l){
+    var sel=__plEd&&String(__plEd.id)===String(l.id);
+    return '<button type="button" data-pl="'+esc(l.id)+'" class="mpl-list-btn'+(sel?' sel':'')+'">'+esc(l.name||'(unnamed)')+'<small>'+((l.rates||[]).length)+' item rate(s)</small></button>';
   }).join(''):'<div style="font-size:12px;color:#6b7a90">No price lists yet. Create one — e.g. Retail, Wholesale, Dealer.</div>';
-  listEl.querySelectorAll('[data-pl]').forEach(function(b){
-    b.addEventListener('click',function(){
-      var l=findList(cid(),b.dataset.pl);
-      __plEd=l?{id:l.id,name:l.name,rates:(l.rates||[]).map(function(r){return {item:r.item,rate:r.rate,from:r.from||'',to:r.to||''};})} :null;
-      renderPriceLists();
+  host.querySelectorAll('[data-pl]').forEach(function(b){
+    b.addEventListener('click',function(){plSwitchTo(b.getAttribute('data-pl'));});
+  });
+}
+function plRenderRates(){
+  var tb=$('plRatesBody');if(!tb)return;
+  var rates=(__plEd&&__plEd.rates)||[];
+  tb.innerHTML=rates.map(function(r,i){
+    return '<tr><td>'+esc(r.item)+'</td>'+
+      '<td class="num"><input data-plr="rate" data-i="'+i+'" type="number" min="0" step="0.01" value="'+esc(r.rate)+'"></td>'+
+      '<td class="dt"><input data-plr="from" data-i="'+i+'" type="date" value="'+esc(r.from||'')+'"></td>'+
+      '<td class="dt"><input data-plr="to" data-i="'+i+'" type="date" value="'+esc(r.to||'')+'"></td>'+
+      '<td><button type="button" data-plrm="'+i+'" class="mpl-rm" aria-label="Remove rate">×</button></td></tr>';
+  }).join('');
+  var nr=$('plNoRates');if(nr)nr.style.display=rates.length?'none':'';
+  tb.querySelectorAll('[data-plr]').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      var i=+inp.getAttribute('data-i'),k=inp.getAttribute('data-plr');
+      if(__plEd&&__plEd.rates[i])__plEd.rates[i][k]=inp.value;
     });
   });
-  var body=$('maya-pl-body');
-  if(!__plEd){
-    body.innerHTML='<div style="color:#5b6b88;font-size:13px;padding:24px 6px">Pick a price list on the left, or create a new one.<br><br>Each list holds a selling rate per stock item, optionally valid only between two dates. Link a party to a list below and the rate fills in automatically when that party buys the item in a Sales voucher.</div>';
+  tb.querySelectorAll('[data-plrm]').forEach(function(b){
+    b.addEventListener('click',function(){
+      if(!__plEd)return;
+      __plEd.rates.splice(+b.getAttribute('data-plrm'),1);
+      plRenderRates();plRenderListCol();if(__plMoreOpen)plRenderInfo();
+    });
+  });
+}
+function plRenderChips(){
+  var host=$('plLinkedChips');if(!host)return;
+  if(!__plEd){host.innerHTML='';return;}
+  var linked=plParties().filter(function(l){return String(l.priceListId||'')===String(__plEd.id);});
+  host.innerHTML=linked.length?linked.map(function(l){
+    return '<span class="mpl-chip-item">'+esc(l.name)+' <button type="button" data-plunlink="'+esc(l.name)+'">×</button></span>';
+  }).join(''):'<div style="font-size:12px;color:#6b7a90">No party linked yet.</div>';
+  host.querySelectorAll('[data-plunlink]').forEach(function(b){
+    b.addEventListener('click',function(){plUnlinkParty(b.getAttribute('data-plunlink'));});
+  });
+}
+function plRenderInfo(){
+  var host=$('plInfo');if(!host)return;
+  var created=(__plEd&&__plEd.createdAt)?String(__plEd.createdAt).slice(0,10):'(not saved yet)';
+  var linked=__plEd?plParties().filter(function(l){return String(l.priceListId||'')===String(__plEd.id);}).length:0;
+  host.innerHTML='Created: <b>'+esc(created)+'</b> &nbsp;·&nbsp; Rates: <b>'+((__plEd&&__plEd.rates)?__plEd.rates.length:0)+'</b> &nbsp;·&nbsp; Linked parties: <b>'+linked+'</b>';
+}
+function plRenderEditor(){
+  if(!__plEd)return;
+  var empty=$('plEmpty'),wrap=$('plEditorWrap');
+  if(empty)empty.style.display='none';
+  if(wrap)wrap.style.display='';
+  $('plName').value=__plEd.name||'';
+  plRenderRates();plRenderChips();plRenderListCol();
+  if(__plMoreOpen)plRenderInfo();
+  plApplyConfig();
+}
+/* ---- pickers (mock pattern: focus opens full list, typing filters,
+   Enter picks, Esc closes with focus back on the FIELD) ---- */
+function plMakePicker(inputId,listId,itemsFn){
+  var open=false,items=[],sel=0;
+  var input=$(inputId),list=$(listId);
+  function all(){
+    var q=(input.value||'').trim().toLowerCase();
+    var src=itemsFn()||[];
+    if(!q)return src.slice();
+    return src.filter(function(s){return String(s).toLowerCase().indexOf(q)>=0;});
+  }
+  function paint(){
+    list.innerHTML='';
+    items.forEach(function(s,i){
+      var b=document.createElement('button');
+      b.type='button';b.textContent=s;
+      if(i===sel)b.classList.add('mpl-pick-cur');
+      b.addEventListener('mousedown',function(e){e.preventDefault();pick(i);});
+      list.appendChild(b);
+    });
+    if(!items.length){
+      var d=document.createElement('div');d.className='mpl-pick-empty';d.textContent='No match found';list.appendChild(d);
+    }
+  }
+  function openList(){items=all();sel=0;open=true;paint();list.classList.add('open');}
+  function closeList(){open=false;list.classList.remove('open');}
+  function pick(i){
+    var s=items[i];
+    if(s===undefined)return;
+    input.value=s;
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+    closeList();
+    input.focus();
+  }
+  input.addEventListener('focus',function(){openList();});
+  input.addEventListener('click',function(){if(!open)openList();});
+  /* Run #40 focus guard: a programmatic value set while the field is NOT
+     focused must not pop the picker open. */
+  input.addEventListener('input',function(){
+    if(document.activeElement!==input)return;
+    if(!open)openList();else{items=all();sel=0;paint();}
+  });
+  input.addEventListener('blur',function(){setTimeout(function(){if(open)closeList();},150);});
+  return{
+    isOpen:function(){return open;},
+    items:function(){return items.slice();},
+    openList:openList,closeList:closeList,
+    key:function(e){
+      if(e.key==='ArrowDown'){sel=Math.min(items.length-1,sel+1);paint();e.preventDefault();return true;}
+      if(e.key==='ArrowUp'){sel=Math.max(0,sel-1);paint();e.preventDefault();return true;}
+      if(e.key==='Enter'){pick(sel);e.preventDefault();return true;}
+      if(e.key==='Escape'){closeList();input.focus();e.preventDefault();return true;}
+      if(e.key==='Tab'){closeList();return false;}
+      return false;
+    }
+  };
+}
+/* ---- add rate / link / unlink ---- */
+function plAddRate(){
+  if(!__plEd)return;
+  var item=$('plItem').value.trim();
+  var rate=parseFloat($('plRate').value);
+  var from=$('plFrom').value,to=$('plTo').value;
+  if(!item){toast('Pick an item first.');$('plItem').focus();return;}
+  var found=null;try{found=B.findItem(cid(),item);}catch(e){}
+  if(!found){toast('“'+item+'” is not a stock item. Create it in Masters → Stock Item first.');$('plItem').focus();return;}
+  if(!isFinite(rate)||rate<=0){toast('Enter a rate more than 0.');$('plRate').focus();return;}
+  if(from&&to&&from>to){toast('From date cannot be after To date.');$('plFrom').focus();return;}
+  var rec={item:found.name,rate:rate,from:from||'',to:to||''};
+  var ex=__plEd.rates.findIndex(function(r){return norm(r.item)===norm(item);});
+  if(ex>=0){__plEd.rates[ex]=rec;toast('Rate updated for “'+item+'”.');}
+  else{__plEd.rates.push(rec);toast('Rate added for “'+item+'”.');}
+  /* NOTE: the name input is NOT touched here — defect (b) regression point. */
+  $('plItem').value='';$('plRate').value='';$('plFrom').value='';$('plTo').value='';
+  plRenderRates();plRenderListCol();
+  if(__plMoreOpen)plRenderInfo();
+  $('plItem').focus();
+}
+function plLinkParty(){
+  if(!__plEd)return;
+  /* No save-first guard: plDoNew() generates the list id immediately, so
+     a link made before save is stored on the ledger and survives the
+     save (same id is written). rateFor() returns null for a missing
+     list, so a discarded unsaved list leaves a harmless dangling link. */
+  var name=$('plParty').value.trim();
+  if(!name){toast('Pick a party first.');$('plParty').focus();return;}
+  var led=null;
+  plParties().forEach(function(l){if(l&&norm(l.name)===norm(name))led=l;});
+  if(!led){toast('Pick a party from the list.');$('plParty').focus();return;}
+  if(String(led.priceListId||'')===String(__plEd.id)){toast('“'+led.name+'” is already linked to this list.');return;}
+  setPartyPriceList(cid(),led.name,__plEd.id);
+  $('plParty').value='';
+  plRenderChips();
+  if(__plMoreOpen)plRenderInfo();
+  toast('“'+led.name+'” now uses price list “'+(__plEd.name||'(unnamed)')+'”.');
+}
+function plUnlinkParty(name){
+  setPartyPriceList(cid(),name,null);
+  plRenderChips();
+  if(__plMoreOpen)plRenderInfo();
+  toast('“'+name+'” unlinked — it will use the standard selling rate.');
+}
+/* ---- dirty tracking (editor vs stored list) ---- */
+function plEditorSnapshot(){
+  if(!__plEd)return '';
+  return JSON.stringify({name:__plEd.name||'',rates:__plEd.rates||[]});
+}
+function plIsDirty(){
+  if(!__plEd)return false;
+  var stored=findList(cid(),__plEd.id);
+  if(!stored)return !!(String(__plEd.name||'').trim())||(__plEd.rates||[]).length>0;
+  return plEditorSnapshot()!==JSON.stringify({name:stored.name||'',rates:stored.rates||[]});
+}
+/* ---- list switching (dirty guard) ---- */
+function plSwitchTo(id){
+  if(__plEd&&String(__plEd.id)===String(id))return;
+  if(plIsDirty()){
+    __plPendingSwitch=id;
+    var target=findList(cid(),id);
+    $('plDiscardText').textContent='You have unsaved changes to “'+(__plEd.name||'(unnamed)')+'”. Discard them and switch to “'+(target?target.name:id)+'”?';
+    $('plDiscardMod').classList.add('open');
+    setTimeout(function(){var b=$('plDiscardCancel');if(b)b.focus();},0);
     return;
   }
-  var items=[];try{items=B.items(cid())||[];}catch(e){}
-  var itemOpts=items.map(function(i){return '<option value="'+esc(i.name)+'">';}).join('');
-  var rows=(__plEd.rates||[]).map(function(r,i){
-    return '<tr><td style="padding:6px 4px">'+esc(r.item)+'</td>'+
-      '<td style="padding:6px 4px"><input data-plr="rate" data-i="'+i+'" type="number" min="0" step="0.01" value="'+esc(r.rate)+'" style="width:90px;height:30px;border:1px solid #aebbd0;border-radius:7px;padding:0 8px"></td>'+
-      '<td style="padding:6px 4px"><input data-plr="from" data-i="'+i+'" type="date" value="'+esc(r.from||'')+'" style="height:30px;border:1px solid #aebbd0;border-radius:7px;padding:0 6px"></td>'+
-      '<td style="padding:6px 4px"><input data-plr="to" data-i="'+i+'" type="date" value="'+esc(r.to||'')+'" style="height:30px;border:1px solid #aebbd0;border-radius:7px;padding:0 6px"></td>'+
-      '<td style="padding:6px 4px"><button type="button" data-plrm="'+i+'" style="border:0;background:none;color:#b3261e;cursor:pointer;font-size:16px" aria-label="Remove rate">×</button></td></tr>';
-  }).join('');
-  var linked=plParties().filter(function(l){return String(l.priceListId||'')===String(__plEd.id);});
-  body.innerHTML=
-    '<label style="font-size:11px;font-weight:800;color:#5b6b88">LIST NAME</label>'+
-    '<input id="maya-pl-name" value="'+esc(__plEd.name)+'" placeholder="e.g. Wholesale" style="display:block;width:280px;height:34px;border:1px solid #aebbd0;border-radius:8px;padding:0 10px;margin:4px 0 12px">'+
-    '<div style="font-size:11px;font-weight:800;color:#5b6b88;margin-bottom:4px">ITEM RATES</div>'+
-    '<table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr style="text-align:left;color:#5b6b88;font-size:11px"><th>Item</th><th>Rate (₹)</th><th>From</th><th>To</th><th></th></tr></thead><tbody>'+
-    (rows||'<tr><td colspan="5" style="color:#6b7a90;padding:8px 4px">No rates yet — add one below.</td></tr>')+
-    '</tbody></table>'+
-    '<div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">'+
-      '<input id="maya-pl-item" list="maya-pl-items" placeholder="Stock item…" style="flex:1;min-width:160px;height:32px;border:1px solid #aebbd0;border-radius:7px;padding:0 8px">'+
-      '<datalist id="maya-pl-items">'+itemOpts+'</datalist>'+
-      '<input id="maya-pl-rate" type="number" min="0" step="0.01" placeholder="Rate ₹" style="width:100px;height:32px;border:1px solid #aebbd0;border-radius:7px;padding:0 8px">'+
-      '<input id="maya-pl-from" type="date" title="Effective from" style="height:32px;border:1px solid #aebbd0;border-radius:7px;padding:0 6px">'+
-      '<input id="maya-pl-to" type="date" title="Effective to" style="height:32px;border:1px solid #aebbd0;border-radius:7px;padding:0 6px">'+
-      '<button type="button" id="maya-pl-add" style="height:32px;padding:0 14px;border:0;background:#172033;color:#fff;border-radius:7px;cursor:pointer;font-weight:700">Add Rate</button></div>'+
-    '<div style="font-size:11px;font-weight:800;color:#5b6b88;margin:16px 0 4px">LINKED PARTIES ('+linked.length+')</div>'+
-    '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
-      '<select id="maya-pl-party" style="flex:1;min-width:180px;height:32px;border:1px solid #aebbd0;border-radius:7px;padding:0 8px">'+
-        '<option value="">Select a party…</option>'+
-        plParties().map(function(l){return '<option value="'+esc(l.name)+'">'+esc(l.name)+'</option>';}).join('')+
-      '</select>'+
-      '<button type="button" id="maya-pl-link" style="height:32px;padding:0 14px;border:0;background:#5478d4;color:#fff;border-radius:7px;cursor:pointer;font-weight:700">Link Party</button></div>'+
-    (linked.length?'<div style="margin-top:6px;font-size:12px;color:#33415c">'+linked.map(function(l){return '<span style="display:inline-block;background:#eaf0fe;border-radius:99px;padding:3px 8px;margin:0 4px 4px 0">'+esc(l.name)+' <button type="button" data-plunlink="'+esc(l.name)+'" style="border:0;background:none;color:#b3261e;cursor:pointer">×</button></span>';}).join('')+'</div>':'<div style="margin-top:6px;font-size:12px;color:#6b7a90">No party linked yet.</div>');
-  body.querySelectorAll('[data-plr]').forEach(function(inp){
-    inp.addEventListener('change',function(){
-      var i=+inp.dataset.i,k=inp.dataset.plr;
-      if(__plEd.rates[i])__plEd.rates[i][k]=inp.value;
-    });
-  });
-  body.querySelectorAll('[data-plrm]').forEach(function(b){
-    b.addEventListener('click',function(){__plEd.rates.splice(+b.dataset.plrm,1);renderPriceLists();});
-  });
-  body.querySelectorAll('[data-plunlink]').forEach(function(b){
-    b.addEventListener('click',function(){setPartyPriceList(cid(),b.dataset.plunlink,null);renderPriceLists();});
-  });
-  $('maya-pl-add').addEventListener('click',function(){
-    var item=$('maya-pl-item').value.trim(),rate=num($('maya-pl-rate').value);
-    if(!item){toast('Pick a stock item first.');return;}
-    var found=null;try{found=B.findItem(cid(),item);}catch(e){}
-    if(!found){toast('“'+item+'” is not a stock item. Create it in Masters → Stock Item first.');return;}
-    if(!(rate>0)){toast('Enter a rate above zero.');return;}
-    var ex=__plEd.rates.findIndex(function(r){return norm(r.item)===norm(item);});
-    var rec={item:found.name,rate:String(rate),from:$('maya-pl-from').value||'',to:$('maya-pl-to').value||''};
-    if(ex>=0)__plEd.rates[ex]=rec;else __plEd.rates.push(rec);
-    renderPriceLists();
-  });
-  $('maya-pl-link').addEventListener('click',function(){
-    var p=$('maya-pl-party').value;
-    if(!p){toast('Select a party first.');return;}
-    setPartyPriceList(cid(),p,__plEd.id);
-    renderPriceLists();
-    toast(p+' now uses price list “'+__plEd.name+'”.');
-  });
+  plDoSwitch(id);
 }
-function savePriceListEditor(){
+function plDoSwitch(id){
+  var l=findList(cid(),id);
+  if(!l)return;
+  __plEd={id:l.id,name:l.name,rates:(l.rates||[]).map(function(r){return {item:r.item,rate:r.rate,from:r.from||'',to:r.to||''};}),createdAt:l.createdAt||''};
+  plRenderEditor();
+  $('plName').focus();
+}
+function plNewList(){
+  if(plIsDirty()){
+    __plPendingSwitch='__new';
+    $('plDiscardText').textContent='You have unsaved changes to “'+(__plEd.name||'(unnamed)')+'”. Discard them and start a new price list?';
+    $('plDiscardMod').classList.add('open');
+    setTimeout(function(){var b=$('plDiscardCancel');if(b)b.focus();},0);
+    return;
+  }
+  plDoNew();
+}
+function plDoNew(){
+  __plEd={id:'PL-'+Date.now(),name:'',rates:[],createdAt:''};
+  plRenderEditor();
+  $('plName').focus();
+}
+/* ---- save ---- */
+function plValidate(){
+  if(!__plEd)return false;
+  var name=($('plName')?$('plName').value.trim():'');
+  if(!name){toast('Enter a name for the price list.');if($('plName'))$('plName').focus();return false;}
+  var dup=pricelists().some(function(x){return String(x.id)!==String(__plEd.id)&&norm(x.name)===norm(name);});
+  if(dup){toast('A price list with this name already exists.');if($('plName'))$('plName').focus();return false;}
+  return true;
+}
+function plDoSaveFlow(mode){
   if(!__plEd)return;
-  var name=$('maya-pl-name')?$('maya-pl-name').value.trim():'';
-  if(!name){toast('Enter a name for the price list.');if($('maya-pl-name'))$('maya-pl-name').focus();return;}
-  __plEd.name=name;
-  __plEd.rates=(__plEd.rates||[]).filter(function(r){return r.item&&num(r.rate)>0;});
+  if(!plValidate())return;
+  __plPendingSave={mode:mode};
+  if(plGetCfg().confirm){
+    $('plConfirmText').textContent='Save “'+(($('plName').value||'').trim())+'”?';
+    $('plConfirmMod').classList.add('open');
+    setTimeout(function(){var b=$('plConfirmCancel');if(b)b.focus();},0);
+  }else{
+    plCommitSave(mode);
+  }
+}
+function plCommitSave(mode){
+  $('plConfirmMod').classList.remove('open');
+  var p=__plPendingSave;__plPendingSave=null;
+  if(!p||!__plEd)return;
+  __plEd.name=($('plName').value||'').trim();
+  __plEd.rates=(__plEd.rates||[]).filter(function(r){return r.item&&parseFloat(r.rate)>0;});
   var ls=pricelists();
   var ix=ls.findIndex(function(x){return String(x.id)===String(__plEd.id);});
-  var rec={id:__plEd.id,name:__plEd.name,rates:__plEd.rates,createdAt:new Date().toISOString()};
-  if(ix>=0)ls[ix]=rec;else ls.push(rec);
+  var isNew=ix<0;
+  if(isNew){
+    __plEd.createdAt=new Date().toISOString();
+    ls.push({id:__plEd.id,name:__plEd.name,rates:JSON.parse(JSON.stringify(__plEd.rates)),createdAt:__plEd.createdAt});
+  }else{
+    ls[ix]={id:__plEd.id,name:__plEd.name,rates:JSON.parse(JSON.stringify(__plEd.rates)),createdAt:ls[ix].createdAt||new Date().toISOString()};
+    __plEd.createdAt=ls[ix].createdAt;
+  }
   savePricelists(cid(),ls);
-  renderPriceLists();
-  toast('Price list “'+name+'” saved');
+  plRenderListCol();
+  if(__plMoreOpen)plRenderInfo();
+  if(mode==='new'){
+    var savedName=__plEd.name;
+    plDoNew();
+    toast('Saved “'+savedName+'”. Ready for the next list.');
+  }else{
+    closePriceListsRaw();
+    toast('Price list “'+__plEd.name+'” '+(isNew?'created.':'updated.'));
+  }
 }
+/* ---- delete ---- */
+function plDeleteFlow(){
+  if(!__plEd)return;
+  if(!plGetCfg().confirmDelete){plDoDelete();return;}
+  $('plDeleteText').textContent='Delete price list “'+(__plEd.name||'(unnamed)')+'”?';
+  $('plDeleteMod').classList.add('open');
+  setTimeout(function(){var b=$('plDeleteCancel');if(b)b.focus();},0);
+}
+function plDoDelete(){
+  $('plDeleteMod').classList.remove('open');
+  if(!__plEd)return;
+  var name=__plEd.name||'(unnamed)';
+  var ls=pricelists().filter(function(x){return String(x.id)!==String(__plEd.id);});
+  savePricelists(cid(),ls);
+  var key='mayaacc_ledgers_'+cid(),arr=readLS(key,[]);
+  arr.forEach(function(l){if(l&&String(l.priceListId)===String(__plEd.id))delete l.priceListId;});
+  writeLS(key,arr);
+  __plEd=null;
+  if(ls.length)plDoSwitch(ls[0].id);else plDoNew();
+  plRenderListCol();
+  toast('Price list “'+name+'” deleted.');
+}
+/* ---- F12 config box ---- */
+function plBuildCfgBox(){
+  if($('maya-pl-config'))return;
+  var d=document.createElement('div');
+  d.id='maya-pl-config';
+  d.setAttribute('aria-hidden','true');
+  d.innerHTML=
+    '<div class="mplc-head"><button class="mplc-close" type="button" id="mplcX">×</button><h3>Price List Configuration</h3></div>'+
+    '<span class="mplc-ind top" style="display:none">▲</span>'+
+    '<div class="mplc-body"><div class="mplc-cols">'+
+      '<div class="mplc-col">'+
+        '<h4 class="mplc-sec-h">Price List</h4>'+
+        '<label class="mplc-option"><span>Confirm Before Save</span><span class="v">: Yes</span><input id="mplcConfirm" type="checkbox" checked></label>'+
+        '<label class="mplc-option"><span>Use date range for rates</span><span class="v">: Yes</span><input id="mplcDateRange" type="checkbox" checked></label>'+
+      '</div>'+
+      '<div class="mplc-col">'+
+        '<h4 class="mplc-sec-h">Parties &amp; Delete</h4>'+
+        '<label class="mplc-option"><span>Show linked parties section</span><span class="v">: Yes</span><input id="mplcLinkedParties" type="checkbox" checked></label>'+
+        '<label class="mplc-option"><span>Confirm before deleting a price list</span><span class="v">: Yes</span><input id="mplcConfirmDelete" type="checkbox" checked></label>'+
+      '</div>'+
+    '</div></div>'+
+    '<span class="mplc-ind bot" style="display:none">▼</span>'+
+    '<div class="mplc-footer"><button type="button" id="mplcReset">Reset Defaults</button><button type="button" class="primary" id="mplcSave">Save Configuration</button></div>';
+  document.body.appendChild(d);
+  $('mplcX').addEventListener('click',function(){plConfigClose();});
+  $('mplcReset').addEventListener('click',function(){plResetConfig();});
+  $('mplcSave').addEventListener('click',function(){plSaveConfig(true);});
+  d.addEventListener('change',function(e){
+    if(e.target&&e.target.id&&e.target.id.indexOf('mplc')===0)plSyncCfgValues();
+  });
+}
+function plSyncCfgValues(){
+  ['confirm','dateRange','linkedParties','confirmDelete'].forEach(function(k){
+    var el=$('mplc'+k.charAt(0).toUpperCase()+k.slice(1));if(!el)return;
+    var row=el.closest('.mplc-option');var v=row?row.querySelector('.v'):null;
+    if(v)v.textContent=': '+(el.checked?'Yes':'No');
+  });
+}
+function plSyncCfgIndicators(){
+  var b=document.querySelector('#maya-pl-config .mplc-body');
+  var t=document.querySelector('#maya-pl-config .mplc-ind.top');
+  var bo=document.querySelector('#maya-pl-config .mplc-ind.bot');
+  if(!b||!t||!bo)return;
+  var sc=b.scrollHeight>b.clientHeight+4;
+  t.style.display=sc&&b.scrollTop>4?'':'none';
+  bo.style.display=sc&&b.scrollTop<b.scrollHeight-b.clientHeight-4?'':'none';
+}
+function plPaintCfg(){
+  var rows=[].slice.call(document.querySelectorAll('#maya-pl-config .mplc-option'));
+  rows.forEach(function(r,i){r.classList.toggle('mplc-focus',i===__plCfgIdx);});
+  plSyncCfgIndicators();
+}
+function plCfgActivate(i){
+  var rows=[].slice.call(document.querySelectorAll('#maya-pl-config .mplc-option'));
+  var row=rows[i];if(!row)return;
+  var cb=row.querySelector('input[type="checkbox"]');
+  if(cb){cb.checked=!cb.checked;cb.dispatchEvent(new Event('change',{bubbles:true}));}
+  plPaintCfg();
+}
+function plConfigOpen(){
+  plBuildCfgBox();
+  var c=plGetCfg();
+  var map={confirm:'mplcConfirm',dateRange:'mplcDateRange',linkedParties:'mplcLinkedParties',confirmDelete:'mplcConfirmDelete'};
+  Object.keys(map).forEach(function(k){var el=$(map[k]);if(el)el.checked=!!c[k];});
+  plSyncCfgValues();
+  $('maya-pl-config').style.display='block';$('maya-pl-config').setAttribute('aria-hidden','false');
+  if(window.__mayaTopScroll)window.__mayaTopScroll('#maya-pl-config');
+  __plCfgIdx=0;plPaintCfg();
+}
+function plConfigClose(){
+  var d=$('maya-pl-config');if(d){d.style.display='none';d.setAttribute('aria-hidden','true');}
+  document.querySelectorAll('#maya-pl-config .mplc-focus').forEach(function(e){e.classList.remove('mplc-focus');});
+  __plCfgIdx=0;
+}
+function plReadConfig(){
+  return{confirm:$('mplcConfirm').checked,dateRange:$('mplcDateRange').checked,linkedParties:$('mplcLinkedParties').checked,confirmDelete:$('mplcConfirmDelete').checked};
+}
+function plSaveConfig(closeAfter){plSaveCfg(plReadConfig());plApplyConfig();if(closeAfter!==false)plConfigClose();}
+function plResetConfig(){plSaveCfg({confirm:true,dateRange:true,linkedParties:true,confirmDelete:true});plConfigOpen();}
+function plToggleMore(){
+  __plMoreOpen=!__plMoreOpen;
+  /* Run #40 fix: 'block', not '' — the .mpl-more class rule is
+     display:none, so an empty inline value can never show the section. */
+  var m=$('plMoreSection');if(m)m.style.display=__plMoreOpen?'block':'none';
+  if(__plMoreOpen)plRenderInfo();
+  toast(__plMoreOpen?'More Details shown.':'More Details hidden.');
+}
+/* ---- Enter / Tab order + required-field rule ---- */
+var PL_ORDER=['plName','plItem','plRate','plFrom','plTo','plParty'];
+function plVisibleOrder(){
+  return PL_ORDER.filter(function(id){
+    var el=$(id);if(!el)return false;
+    var n=el;while(n&&n!==$('maya-pl-ov')){
+      if(n.classList&&(n.classList.contains('mpl-hidden-sect')))return false;
+      n=n.parentElement;
+    }
+    var cs=getComputedStyle(el);
+    return cs.display!=='none'&&cs.visibility!=='hidden'&&el.offsetWidth>0&&el.offsetHeight>0;
+  });
+}
+function plRequiredMsg(id){
+  if(id==='plName'&&!$('plName').value.trim())return 'List Name is required.';
+  return null;
+}
+function plMoveNext(fromId,isEnter){
+  var msg=plRequiredMsg(fromId);
+  if(msg){toast(msg);var el=$(fromId);if(el)el.focus();return false;}
+  /* Enter on the To date ADDS the rate (mock spec); Tab on To just
+     moves on to Link Party — Tab must never add a rate. */
+  if(fromId==='plTo'&&isEnter){plAddRate();return true;}
+  var vis=plVisibleOrder();
+  var i=vis.indexOf(fromId);
+  if(i<0)return false;
+  if(i===vis.length-1){plDoSaveFlow('save');return true;}
+  $(vis[i+1]).focus();
+  return true;
+}
+function plMovePrev(fromId){
+  var vis=plVisibleOrder();
+  var i=vis.indexOf(fromId);
+  if(i>0)$(vis[i-1]).focus();
+}
+/* ---- the one PL keydown handler (bubble phase, like the mock) ---- */
+function plKeydown(e){
+  var ov=$('maya-pl-ov');
+  if(!ov||ov.style.display==='none')return;
+  var k=e.key,ctrl=e.ctrlKey||e.metaKey;
+  var active=document.activeElement;
+  var activeId=active?active.id:'';
+  /* The shared quit dialog owns its keys. */
+  var qd=$('maya-quit-confirm');
+  if(qd&&qd.classList.contains('on'))return;
+  /* Save confirm dialog: Esc closes only the dialog (Enter commits,
+     like the other masters — the mock had Esc only). */
+  if($('plConfirmMod').classList.contains('open')){
+    if(k==='Escape'){$('plConfirmMod').classList.remove('open');__plPendingSave=null;e.preventDefault();}
+    else if(k==='Enter'){e.preventDefault();plCommitSave(__plPendingSave?__plPendingSave.mode:'save');}
+    return;
+  }
+  /* Delete dialog: Esc / n closes, y confirms. */
+  if($('plDeleteMod').classList.contains('open')){
+    if(k==='Escape'){$('plDeleteMod').classList.remove('open');e.preventDefault();}
+    else if(String(k).toLowerCase()==='y'){e.preventDefault();plDoDelete();}
+    else if(String(k).toLowerCase()==='n'){$('plDeleteMod').classList.remove('open');e.preventDefault();}
+    return;
+  }
+  /* Discard dialog: Esc / n closes, y discards + switches. */
+  if($('plDiscardMod').classList.contains('open')){
+    if(k==='Escape'){$('plDiscardMod').classList.remove('open');__plPendingSwitch=null;e.preventDefault();}
+    else if(String(k).toLowerCase()==='y'){
+      e.preventDefault();
+      $('plDiscardMod').classList.remove('open');
+      var t=__plPendingSwitch;__plPendingSwitch=null;
+      if(t==='__new')plDoNew();else plDoSwitch(t);
+    }
+    else if(String(k).toLowerCase()==='n'){$('plDiscardMod').classList.remove('open');__plPendingSwitch=null;e.preventDefault();}
+    return;
+  }
+  /* F12 config box: Ctrl+A / Ctrl+S save it; the final F12 authority
+     (Script C) owns Escape / F12 / arrows / Enter / Space. */
+  var cfg=$('maya-pl-config');
+  if(cfg&&cfg.style.display==='block'&&cfg.getAttribute('aria-hidden')!=='true'){
+    if(ctrl&&!e.altKey&&(k==='a'||k==='A')){e.preventDefault();e.stopImmediatePropagation();plSaveConfig(true);}
+    else if(ctrl&&!e.altKey&&(k==='s'||k==='S')){e.preventDefault();e.stopImmediatePropagation();plSaveConfig(false);}
+    return;
+  }
+  /* F10 picker / F3 menu own their keys. */
+  if($('mlgOtherMasters')&&$('mlgOtherMasters').style.display==='flex')return;
+  if($('maya-f3-menu')&&$('maya-f3-menu').style.display==='block')return;
+  /* Item / Party pickers own their keys; Ctrl+A / Ctrl+S / Ctrl+I /
+     F12 / F10 / F3 close the picker and fall through to the form. */
+  if(__plItemPicker&&__plItemPicker.isOpen()){
+    if((ctrl&&(k==='a'||k==='A'||k==='s'||k==='S'||k==='i'||k==='I'))||k==='F12'||k==='F10'||k==='F3'){__plItemPicker.closeList();}
+    else if(__plItemPicker.key(e))return;
+    else return;
+  }
+  if(__plPartyPicker&&__plPartyPicker.isOpen()){
+    if((ctrl&&(k==='a'||k==='A'||k==='s'||k==='S'||k==='i'||k==='I'))||k==='F12'||k==='F10'||k==='F3'){__plPartyPicker.closeList();}
+    else if(__plPartyPicker.key(e))return;
+    else return;
+  }
+  /* Form-level keys. */
+  if(k==='F12'){e.preventDefault();plConfigOpen();return;}
+  if(k==='F10'){e.preventDefault();if(window.mayaOpenOtherMasters)window.mayaOpenOtherMasters('Price List');return;}
+  if(k==='F3'){e.preventDefault();if(window.mayaF3Dropdown)window.mayaF3Dropdown();else if(window.mayaCompanyMenu)window.mayaCompanyMenu();return;}
+  if(ctrl&&!e.altKey&&(k==='i'||k==='I')){e.preventDefault();plToggleMore();return;}
+  if(ctrl&&!e.altKey&&(k==='a'||k==='A')){e.preventDefault();plDoSaveFlow('save');return;}
+  if(ctrl&&!e.altKey&&(k==='s'||k==='S')){e.preventDefault();plDoSaveFlow('new');return;}
+  if(k==='Escape'){e.preventDefault();closePriceLists();return;}
+  if((k==='Enter'||k==='Tab')&&PL_ORDER.indexOf(activeId)>=0){
+    e.preventDefault();
+    if(e.shiftKey&&k==='Tab')plMovePrev(activeId);
+    else plMoveNext(activeId,k==='Enter');
+    return;
+  }
+}
+document.addEventListener('keydown',plKeydown);
 function openPriceLists(){
   try{
+    if(typeof closeCreateMaster==='function')closeCreateMaster();
     var ov=plOverlay();
-    if(!__plEd){var ls=pricelists();if(ls.length)__plEd={id:ls[0].id,name:ls[0].name,rates:(ls[0].rates||[]).map(function(r){return {item:r.item,rate:r.rate,from:r.from||'',to:r.to||''};})};}
-    renderPriceLists();
+    $('maya-pl-co').textContent=companyName();
+    if(!__plEd){
+      var ls=pricelists();
+      if(ls.length)plDoSwitch(ls[0].id);
+      else plDoNew();
+    }else{
+      plRenderEditor();
+    }
     ov.style.display='flex';
-    setTimeout(function(){var n=$('maya-pl-name');if(n)n.focus();},30);
+    ov.setAttribute('aria-hidden','false');
+    setTimeout(function(){var n=$('plName');if(n)n.focus();},30);
   }catch(e){toast('Could not open Price Lists.');}
 }
-function closePriceLists(){var ov=$('maya-pl-ov');if(ov)ov.style.display='none';}
+function plClosePanelRaw(){
+  plConfigClose();
+  if(__plItemPicker)__plItemPicker.closeList();
+  if(__plPartyPicker)__plPartyPicker.closeList();
+  ['plConfirmMod','plDeleteMod','plDiscardMod'].forEach(function(id){var d=$(id);if(d)d.classList.remove('open');});
+  var ov=$('maya-pl-ov');
+  if(ov){ov.style.display='none';ov.setAttribute('aria-hidden','true');}
+  if(window.__mayaReturnToMenu)window.__mayaReturnToMenu();
+}
+function closePriceLists(after){
+  var done=function(){plClosePanelRaw();if(typeof after==='function')after();};
+  if(plIsDirty()){
+    if(window.__mayaAskQuit)window.__mayaAskQuit('Price List',done);
+    else done();
+  }else done();
+}
+function closePriceListsRaw(){plClosePanelRaw();}
 
 /* ================================================================
    #10b POS — COUNTER SALE
@@ -26519,18 +27380,16 @@ if(typeof window.mayaAction==='function'&&!window.mayaAction.__sfWrapped){
   window.mayaAction.__sfWrapped=1;
 }
 /* Esc: close the topmost of our screens (suggestions first in POS). */
+/* Run #40: Price List Escape is owned by its own handler (plKeydown);
+   this handler keeps POS only. */
 document.addEventListener('keydown',function(e){
   if(e.key!=='Escape')return;
-  var pos=$('maya-pos-ov'),pl=$('maya-pl-ov');
+  var pos=$('maya-pos-ov');
   var posOpen=pos&&pos.style.display==='flex';
-  var plOpen=pl&&pl.style.display==='flex';
-  if(!posOpen&&!plOpen)return;
-  if(posOpen){
-    var sg=$('maya-pos-sugg');
-    if(sg&&sg.style.display!=='none'){e.preventDefault();posSuggHide();return;}
-    e.preventDefault();closePOS();return;
-  }
-  if(plOpen){e.preventDefault();closePriceLists();}
+  if(!posOpen)return;
+  var sg=$('maya-pos-sugg');
+  if(sg&&sg.style.display!=='none'){e.preventDefault();posSuggHide();return;}
+  e.preventDefault();closePOS();
 });
 
 /* ---------------- public API ---------------- */
@@ -26539,6 +27398,13 @@ window.mayaClosePOS=closePOS;
 window.mayaPriceLists=openPriceLists;
 window.mayaOpenPriceLists=openPriceLists;
 window.mayaClosePriceLists=closePriceLists;
+window.mayaClosePriceListsRaw=closePriceListsRaw;
+window.mayaOpenPriceListConfig=plConfigOpen;
+window.mayaClosePriceListConfig=plConfigClose;
+window.mayaSavePriceListConfig=plSaveConfig;
+window.mayaResetPriceListConfig=plResetConfig;
+window.mayaTogglePriceListMore=plToggleMore;
+window.__plDirty=plIsDirty;
 window.MayaSalesFeatures={
   version:'1.0.0',
   pricelists:pricelists,savePricelists:savePricelists,
@@ -30651,7 +31517,7 @@ function __ctOpenForm(){
    stayed floating over the Select Company screen. */
 window.__ctOpenForm=__ctOpenForm;
 function __ctDeepBusy(){
-  var ids=['mayaacc-group-config','mayaacc-ledger-config','mayaacc-stock-config','mayaacc-unit-config','mayaacc-godown-config','mayaacc-cost-centre-config','mayaacc-voucher-type-config','mayaacc-tax-gst-config','mayaacc-stock-group-config','mayaacc-stock-cat-config','mayaacc-currency-config','mgConfirm','mlgConfirm','msiConfirm','muConfirm','mgdConfirm','mccConfirm','mvtConfirm','mtgConfirm','msgConfirm','mscConfirm','mcurConfirm','mgTree','mlgTree','msiTree','muTree','mgdTree','mccTree','mvtTree','mtgTree','msgTree','mscTree','mlgStateList','mlgDistrictList','mlgCountryList','mlgGSTTypeList','mlgGstRateList','mlgOtherMasters','mayaacc-hsn-finder','muUqcList','muUqcNew','maya-print-dialog','mcf-ov','mcm','createMasterDialog'];
+  var ids=['mayaacc-group-config','mayaacc-ledger-config','mayaacc-stock-config','mayaacc-unit-config','mayaacc-godown-config','mayaacc-cost-centre-config','mayaacc-voucher-type-config','mayaacc-tax-gst-config','mayaacc-stock-group-config','mayaacc-stock-cat-config','mayaacc-currency-config','mgConfirm','mlgConfirm','msiConfirm','muConfirm','mgdConfirm','mccConfirm','mvtConfirm','mtgConfirm','msgConfirm','mscConfirm','mcurConfirm','mgTree','mlgTree','msiTree','muTree','mgdTree','maya-pl-ov','maya-pl-config','mccTree','mvtTree','mtgTree','msgTree','mscTree','mlgStateList','mlgDistrictList','mlgCountryList','mlgGSTTypeList','mlgGstRateList','mlgOtherMasters','mayaacc-hsn-finder','muUqcList','muUqcNew','maya-print-dialog','mcf-ov','mcm','createMasterDialog'];
   for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(__ctShownEl(el))return true;}
   var mod=document.querySelector('.maya-mod-ov.on');if(mod)return true;
   return false;
@@ -31058,7 +31924,7 @@ function __mayaTopLayer(){
      pickers / print dialog / reports / voucher entry. */
   var mod=document.querySelector('.maya-mod-ov.on');if(mod)return mod;
   var uqn=$('muUqcNew');if(__ctShownEl(uqn))return uqn;
-  var cfgIds=['mayaacc-group-config','mayaacc-ledger-config','mayaacc-stock-config','mayaacc-unit-config','mayaacc-godown-config','mayaacc-cost-centre-config','mayaacc-voucher-type-config','mayaacc-tax-gst-config','mayaacc-stock-group-config','mayaacc-stock-cat-config','mayaacc-currency-config'];
+  var cfgIds=['mayaacc-group-config','mayaacc-ledger-config','mayaacc-stock-config','mayaacc-unit-config','mayaacc-godown-config','mayaacc-cost-centre-config','mayaacc-voucher-type-config','mayaacc-tax-gst-config','mayaacc-stock-group-config','mayaacc-stock-cat-config','mayaacc-currency-config','maya-pl-config'];
   for(var i=0;i<cfgIds.length;i++){var c=$(cfgIds[i]);if(__ctShownEl(c))return c;}
   var confIds=['mgConfirm','mlgConfirm','msiConfirm','muConfirm','mgdConfirm','mccConfirm','mvtConfirm','mtgConfirm','msgConfirm','mscConfirm','mcurConfirm'];
   for(var j=0;j<confIds.length;j++){var cf=$(confIds[j]);if(__ctShownEl(cf))return cf;}
@@ -31094,7 +31960,7 @@ function __mayaTopLayerBlocksShortcuts(){
      shortcuts are meant to work from the form. */
   if(document.querySelector('.maya-mod-ov.on'))return true;
   var pd=$('maya-print-dialog');if(__ctShownEl(pd))return true;
-  var ids=['mayaacc-group-config','mayaacc-ledger-config','mayaacc-stock-config','mayaacc-unit-config','mayaacc-godown-config','mayaacc-cost-centre-config','mayaacc-voucher-type-config','mayaacc-tax-gst-config','mayaacc-stock-group-config','mayaacc-stock-cat-config','mayaacc-currency-config','mgConfirm','mlgConfirm','msiConfirm','muConfirm','mgdConfirm','mccConfirm','mvtConfirm','mtgConfirm','msgConfirm','mscConfirm','mcurConfirm','createMasterDialog','alterMasterDialog','mayaacc-hsn-finder'];
+  var ids=['mayaacc-group-config','mayaacc-ledger-config','mayaacc-stock-config','mayaacc-unit-config','mayaacc-godown-config','mayaacc-cost-centre-config','mayaacc-voucher-type-config','mayaacc-tax-gst-config','mayaacc-stock-group-config','mayaacc-stock-cat-config','mayaacc-currency-config','maya-pl-config','mgConfirm','mlgConfirm','msiConfirm','muConfirm','mgdConfirm','mccConfirm','mvtConfirm','mtgConfirm','msgConfirm','mscConfirm','mcurConfirm','createMasterDialog','alterMasterDialog','mayaacc-hsn-finder'];
   for(var i=0;i<ids.length;i++){if(__ctShownEl($(ids[i])))return true;}
   return false;
 }
