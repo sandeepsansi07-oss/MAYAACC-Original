@@ -238,8 +238,8 @@ footer{padding:28px 6%;color:#788295;font-size:13px;border-top:1px solid #e6e9ef
 .invoice{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid #edf0f4;font-size:13px}.invoice:last-child{border-bottom:0}.invoice strong{display:block}.invoice small{color:#8a93a3}.amount{font-weight:700}.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick button{padding:13px;border:1px solid #e1e6ee;background:#fff;border-radius:9px;text-align:left;font-weight:600;cursor:pointer}.quick button:hover{background:#f6f8fb}
 
 /* Create Master dialog */
-.create-dialog-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:9999;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
-.create-dialog{width:min(520px,94vw);max-height:min(720px,88vh);background:#fff;border:1px solid #d6e1ec;border-radius:12px;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}
+.create-dialog-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:9999;align-items:center;justify-content:center;padding:8px 20px;box-sizing:border-box}
+.create-dialog{width:min(520px,94vw);height:calc(100vh - 16px);max-height:calc(100vh - 16px);background:#fff;border:1px solid #d6e1ec;border-radius:0;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}
 .create-dialog-head{padding:18px 20px 14px;border-bottom:1px solid #e1e8ef}
 .create-dialog-title{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .create-dialog-title h2{margin:0;font-size:18px;color:#1e3047}
@@ -256,7 +256,7 @@ footer{padding:28px 6%;color:#788295;font-size:13px;border-top:1px solid #e6e9ef
 .create-dialog-foot{border-top:1px solid #e1e8ef;padding:9px 18px;color:#8995a5;font-size:11px;text-align:right}
 @media(max-width:600px){.create-dialog{width:96vw;max-height:90vh}.create-dialog-head{padding:15px}.create-dialog-list{padding:7px 9px 10px}}
 /* Alter Master dialog — mirrors Create Master */
-.alter-dialog-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:10000;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}.alter-dialog{width:min(520px,94vw);max-height:min(720px,88vh);background:#fff;border:1px solid #d6e1ec;border-radius:12px;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}.alter-dialog-head{padding:18px 20px 14px;border-bottom:1px solid #e1e8ef}.alter-dialog-title{display:flex;align-items:center;justify-content:space-between;gap:14px}.alter-dialog-title h2{margin:0;font-size:18px;color:#1e3047}.alter-dialog-title button{border:0;background:transparent;color:#718096;font-size:22px;cursor:pointer;padding:2px 6px}.alter-dialog-sub{margin:5px 0 13px;color:#7a8798;font-size:12px}.alter-search{width:100%;box-sizing:border-box;border:1px solid #cfdbe7;border-radius:7px;padding:10px 12px;font-size:13px;outline:none;background:#fbfdff}.alter-search:focus{border-color:#8eb6dd;box-shadow:0 0 0 2px rgba(66,126,184,.1)}.alter-dialog-list{padding:10px 12px 14px;overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}.alter-option{display:flex;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1f5;background:#fff;padding:13px 12px;color:#26384e;font-size:14px;cursor:pointer}.alter-option:last-child{border-bottom:0}.alter-option:hover{background:#edf5fc}.alter-option.keyboard-active{background:#e6f1fb;outline:2px solid #9bbddd;outline-offset:-2px}.alter-option-name{font-weight:600}.alter-dialog-foot{border-top:1px solid #e1e8ef;padding:9px 18px;color:#8995a5;font-size:11px;text-align:right}@media(max-width:600px){.alter-dialog{width:96vw;max-height:90vh}.alter-dialog-head{padding:15px}.alter-dialog-list{padding:7px 9px 10px}}
+.alter-dialog-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:10000;align-items:center;justify-content:center;padding:8px 20px;box-sizing:border-box}.alter-dialog{width:min(520px,94vw);height:calc(100vh - 16px);max-height:calc(100vh - 16px);background:#fff;border:1px solid #d6e1ec;border-radius:0;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}.alter-dialog-head{padding:18px 20px 14px;border-bottom:1px solid #e1e8ef}.alter-dialog-title{display:flex;align-items:center;justify-content:space-between;gap:14px}.alter-dialog-title h2{margin:0;font-size:18px;color:#1e3047}.alter-dialog-title button{border:0;background:transparent;color:#718096;font-size:22px;cursor:pointer;padding:2px 6px}.alter-dialog-sub{margin:5px 0 13px;color:#7a8798;font-size:12px}.alter-search{width:100%;box-sizing:border-box;border:1px solid #cfdbe7;border-radius:7px;padding:10px 12px;font-size:13px;outline:none;background:#fbfdff}.alter-search:focus{border-color:#8eb6dd;box-shadow:0 0 0 2px rgba(66,126,184,.1)}.alter-dialog-list{padding:10px 12px 14px;overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}.alter-option{display:flex;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1f5;background:#fff;padding:13px 12px;color:#26384e;font-size:14px;cursor:pointer}.alter-option:last-child{border-bottom:0}.alter-option:hover{background:#edf5fc}.alter-option.keyboard-active{background:#e6f1fb;outline:2px solid #9bbddd;outline-offset:-2px}.alter-option-name{font-weight:600}.alter-dialog-foot{border-top:1px solid #e1e8ef;padding:9px 18px;color:#8995a5;font-size:11px;text-align:right}@media(max-width:600px){.alter-dialog{width:96vw;max-height:90vh}.alter-dialog-head{padding:15px}.alter-dialog-list{padding:7px 9px 10px}}
 
 
 @media(max-width:900px){.dash-wrap{grid-template-columns:1fr}.sidebar{display:none}.stats{grid-template-columns:1fr 1fr}.dash-grid{grid-template-columns:1fr}}
@@ -284,8 +284,8 @@ footer{padding:28px 6%;color:#788295;font-size:13px;border-top:1px solid #e6e9ef
 .gateway-brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.12em;font-size:18px}.gateway-nav{display:flex;gap:4px;align-items:center;flex-wrap:wrap}.gateway-nav button{border:0;background:transparent;padding:7px 11px;color:#43516a;font-size:12px;cursor:pointer}.gateway-nav .goto{background:#e9f1ff;border:1px solid #cbdcf7;border-radius:6px;color:#245b9c}.gateway-sub{height:30px;background:#e8f2fb;border-bottom:1px solid #d3e2f0;padding:7px 24px;font-size:12px;color:#5b6a7d;position:relative;text-align:center;box-sizing:border-box}.gateway-sub .workspace-breadcrumb{position:absolute;left:24px;top:7px;text-align:left}.gateway-sub .workspace-greeting-header{display:inline-block;font-size:12px;color:#4f6075;font-weight:600;line-height:16px;white-space:nowrap}.gateway-sub .workspace-close{position:absolute;right:24px;top:7px;font-size:18px;line-height:12px;cursor:pointer}.gateway-body{display:grid;grid-template-columns:minmax(0,1fr) 390px;min-height:calc(100vh - 150px)}.gateway-main{padding:32px 38px}.workspace-summary{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 24px;margin-bottom:34px}.summary-label{display:block;font-size:10px;letter-spacing:.08em;color:#758298;margin-bottom:7px}.workspace-summary strong{font-size:14px}.summary-date{text-align:right;flex:1 1 200px;min-width:0}#currentDate{overflow-wrap:anywhere}.company-data-head{display:flex;justify-content:space-between;border-top:1px solid #cfd9e5;border-bottom:1px solid #cfd9e5;padding:8px 0;font-size:10px;color:#728097;letter-spacing:.06em}.selected-company-row{display:flex;justify-content:space-between;padding:18px 0 24px;border-bottom:1px solid #e0e6ed}.selected-company-row strong{font-size:14px}.selected-company-row small{display:block;color:#758298;margin-top:6px}.gateway-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:30px}.gateway-stat{background:#fff;border:1px solid #e1e7ee;border-radius:12px;padding:14px 18px}.gateway-stat span{display:block;color:#77849a;font-size:11px}.gateway-stat strong{display:block;font-size:18px;margin:5px 0}.gateway-stat small{color:#9aa5b5;font-size:10px}.gateway-note{margin-top:20px;padding:14px 16px;border-left:3px solid #2c72bd;background:#fff;border-radius:8px;color:#647188;font-size:13px}.gateway-menu{background:#eaf4fc;border-left:1px solid #d4e2ee;padding:0 0 12px}.menu-title{background:#fff;border-bottom:1px solid #d4e2ee;text-align:center;padding:11px 9px;font-size:14px;font-weight:700}.menu-section{font-size:10px;color:#8190a4;letter-spacing:.07em;margin:15px 26px 6px}.gateway-menu button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:3px 42px;color:#25364d;font-size:13px;cursor:pointer}.gateway-menu button:hover{background:#dcecf9}.gateway-menu .quit{margin-top:12px;color:#9a4545}.company-management{display:none}
 
 /* Create Master dialog */
-.create-dialog-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:9999;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
-.create-dialog{width:min(520px,94vw);max-height:min(720px,88vh);background:#fff;border:1px solid #d6e1ec;border-radius:12px;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}
+.create-dialog-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:9999;align-items:center;justify-content:center;padding:8px 20px;box-sizing:border-box}
+.create-dialog{width:min(520px,94vw);height:calc(100vh - 16px);max-height:calc(100vh - 16px);background:#fff;border:1px solid #d6e1ec;border-radius:0;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}
 .create-dialog-head{padding:18px 20px 14px;border-bottom:1px solid #e1e8ef}
 .create-dialog-title{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .create-dialog-title h2{margin:0;font-size:18px;color:#1e3047}
@@ -716,6 +716,7 @@ window.addEventListener('DOMContentLoaded',()=>{populate();updateGSTFields()}) }
   window.showCompanyWorkspace=function(id){
     const c=getCompanies().find(x=>x.id===id); if(!c)return;
     localStorage.setItem('mayaacc_active_company',id);
+    try{if(window.MayaBooks&&typeof window.MayaBooks.ensureStandardLedgers==='function')window.MayaBooks.ensureStandardLedgers(id);}catch(e){}
     if(typeof hideAllPages==='function')hideAllPages();
     $('dashboard').style.display='block';
     $('workspaceCompanyName').textContent=c.companyName;
@@ -3782,8 +3783,8 @@ $('msiHSN').value=row.code; $('msiHSNDescription').value=row.description||''; co
 <style>
 
 /* Create Master dialog */
-.create-dialog-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:9999;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
-.create-dialog{width:min(520px,94vw);max-height:min(720px,88vh);background:#fff;border:1px solid #d6e1ec;border-radius:12px;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}
+.create-dialog-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:9999;align-items:center;justify-content:center;padding:8px 20px;box-sizing:border-box}
+.create-dialog{width:min(520px,94vw);height:calc(100vh - 16px);max-height:calc(100vh - 16px);background:#fff;border:1px solid #d6e1ec;border-radius:0;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}
 .create-dialog-head{padding:18px 20px 14px;border-bottom:1px solid #e1e8ef}
 .create-dialog-title{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .create-dialog-title h2{margin:0;font-size:18px;color:#1e3047}
@@ -6437,8 +6438,8 @@ window.mayaCloseVoucherTypeLists=function(){closeTypeList();bkClose();};window.m
 
 <!-- ALTER > GROUP PICKER: permanent + company-created groups -->
 <style id="mayaacc-alter-group-picker-style">
-.alter-group-picker-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:10020;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
-.alter-group-picker{width:min(520px,94vw);max-height:min(720px,88vh);background:#fff;border:1px solid #d6e1ec;border-radius:12px;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}
+.alter-group-picker-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:10020;align-items:center;justify-content:center;padding:8px 20px;box-sizing:border-box}
+.alter-group-picker{width:min(520px,94vw);height:calc(100vh - 16px);max-height:calc(100vh - 16px);background:#fff;border:1px solid #d6e1ec;border-radius:0;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}
 .alter-group-picker-head{padding:18px 20px 14px;border-bottom:1px solid #e1e8ef}
 .alter-group-picker-title{display:flex;align-items:center;justify-content:space-between;gap:14px}
 .alter-group-picker-title h2{margin:0;font-size:18px;color:#1e3047}
@@ -6577,6 +6578,11 @@ window.mayaCancelAlterGroupForm=function(){if(typeof window.mayaCloseGroup==='fu
 <style id="mayaacc-alter-ledger-style">
 .alter-ledger-picker-backdrop,.alter-ledger-form-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:11020;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
 .alter-ledger-picker,.alter-ledger-form{width:min(620px,95vw);max-height:min(760px,90vh);background:#fff;border:1px solid #d6e1ec;border-radius:12px;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}
+/* 2026-12-08 full-height lists: list dialogs span the viewport height with square corners; the shared .alter-ledger-form keeps the old geometry. */
+.alter-ledger-picker-backdrop{padding:8px 20px}.alter-ledger-picker{height:calc(100vh - 16px);max-height:calc(100vh - 16px);border-radius:0}
+/* 2026-12-08 full-height lists, top-bar shift: the fixed #maya-topbar (z-index 2147482800) paints ABOVE these backdrops (z-index 10000-11020), so a dialog starting at y=8 hides its title under the bar. When the bar is on, start the dialogs just below it — the same --maya-topbar-h shift the full-screen overlays use (body.maya-topbar-on #...{top:var(--maya-topbar-h,48px)}). Bottom stays at viewport bottom minus 8px. */
+body.maya-topbar-on .create-dialog-backdrop,body.maya-topbar-on .alter-dialog-backdrop,body.maya-topbar-on .alter-group-picker-backdrop,body.maya-topbar-on .maya-ast-backdrop,body.maya-topbar-on .alter-ledger-picker-backdrop{top:var(--maya-topbar-h,48px)!important}
+body.maya-topbar-on .create-dialog,body.maya-topbar-on .alter-dialog,body.maya-topbar-on .alter-group-picker,body.maya-topbar-on .maya-ast-picker,body.maya-topbar-on .alter-ledger-picker{height:calc(100vh - var(--maya-topbar-h,48px) - 16px)!important;max-height:calc(100vh - var(--maya-topbar-h,48px) - 16px)!important}
 .alter-ledger-head{padding:18px 20px 14px;border-bottom:1px solid #e1e8ef}.alter-ledger-title{display:flex;align-items:center;justify-content:space-between;gap:14px}.alter-ledger-title h2{margin:0;font-size:18px;color:#1e3047}.alter-ledger-title button{border:0;background:transparent;color:#718096;font-size:22px;cursor:pointer;padding:2px 6px}.alter-ledger-sub{margin:5px 0 13px;color:#7a8798;font-size:12px}.alter-ledger-search{width:100%;box-sizing:border-box;border:1px solid #cfdbe7;border-radius:7px;padding:10px 12px;font-size:13px;outline:none;background:#fbfdff}.alter-ledger-list{padding:10px 12px 14px;overflow:auto;flex:1;min-height:0;overscroll-behavior:contain}.alter-ledger-row{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1f5;background:#fff;padding:12px;color:#26384e;font-size:14px;cursor:pointer}.alter-ledger-row:hover,.alter-ledger-row.keyboard-active{background:#e6f1fb;outline:2px solid #9bbddd;outline-offset:-2px}.alter-ledger-row .meta{display:flex;gap:8px;align-items:center;color:#7a8798;font-size:11px}.alter-ledger-badge{padding:3px 7px;border-radius:10px;background:#eef2f7;color:#607086;font-size:10px;font-weight:700}.alter-ledger-badge.created{background:#e8f5ec;color:#39704a}.alter-ledger-foot{border-top:1px solid #e1e8ef;padding:9px 18px;color:#8995a5;font-size:11px;text-align:right}
 .alter-ledger-form{width:min(760px,96vw)}.alter-ledger-form-body{padding:18px 20px;overflow:auto;min-height:0}.alf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.alf-field{display:flex;flex-direction:column;gap:6px}.alf-field.full{grid-column:1/-1}.alf-field label{font-size:12px;font-weight:700;color:#526174}.alf-field input,.alf-field select,.alf-field textarea{width:100%;box-sizing:border-box;border:1px solid #cfdbe7;border-radius:7px;padding:10px 11px;font:inherit;font-size:13px;outline:none;background:#fbfdff}.alf-field textarea{min-height:72px;resize:vertical}.alf-field input:focus,.alf-field select:focus,.alf-field textarea:focus{border-color:#8eb6dd;box-shadow:0 0 0 2px rgba(66,126,184,.1)}.alf-section{margin:0 0 18px}.alf-section h4{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6f7d90}.alf-under-wrap{position:relative}.alf-under-list{display:none;position:absolute;z-index:3;left:0;right:0;top:100%;max-height:190px;overflow:auto;background:#fff;border:1px solid #cfdbe7;border-radius:7px;box-shadow:0 10px 30px rgba(24,43,68,.16)}.alf-under-option{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1f5;background:#fff;padding:9px 11px;cursor:pointer;font-size:13px}.alf-under-option.keyboard-active,.alf-under-option:hover{background:#e6f1fb}.alf-note{font-size:11px;color:#8995a5;margin-top:4px}.alf-dup-warn{color:#d92d20;font-size:11px;font-weight:700;margin-top:2px}.alf-actions{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e1e8ef;padding:12px 18px}.alf-actions .right{display:flex;gap:8px}.alf-btn{border:1px solid #cfdbe7;background:#fff;padding:9px 14px;border-radius:7px;font-weight:700;cursor:pointer}.alf-btn.primary{background:#172033;color:#fff;border-color:#172033}.alf-btn:disabled{opacity:.5;cursor:not-allowed}.alf-status{font-size:11px;color:#718096;align-self:center}.alf-readonly{background:#f2f5f8!important;color:#7a8798}
 @media(max-width:650px){.alf-grid{grid-template-columns:1fr}.alf-field.full{grid-column:auto}}
@@ -6800,8 +6806,8 @@ window.mayaCancelAlterGroupForm=function(){if(typeof window.mayaCloseGroup==='fu
 
 <!-- MAYAACC ALTER -> STOCK ITEM -->
 <style id="mayaacc-alter-stock-style">
-.maya-ast-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:120000;align-items:center;justify-content:center;padding:20px;box-sizing:border-box}
-.maya-ast-picker{width:min(650px,95vw);max-height:min(760px,90vh);background:#fff;border:1px solid #d6e1ec;border-radius:12px;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}
+.maya-ast-backdrop{display:none;position:fixed;inset:0;background:rgba(15,27,43,.34);z-index:120000;align-items:center;justify-content:center;padding:8px 20px;box-sizing:border-box}
+.maya-ast-picker{width:min(650px,95vw);height:calc(100vh - 16px);max-height:calc(100vh - 16px);background:#fff;border:1px solid #d6e1ec;border-radius:0;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}
 .maya-ast-head{padding:18px 20px 14px;border-bottom:1px solid #e1e8ef}.maya-ast-title{display:flex;align-items:center;justify-content:space-between;gap:14px}.maya-ast-title h2{margin:0;font-size:18px;color:#1e3047}.maya-ast-title button{border:0;background:transparent;color:#718096;font-size:22px;cursor:pointer;padding:2px 6px}.maya-ast-sub{margin:5px 0 13px;color:#7a8798;font-size:12px}.maya-ast-search{width:100%;box-sizing:border-box;border:1px solid #cfdbe7;border-radius:7px;padding:10px 12px;font-size:13px;outline:none;background:#fbfdff}.maya-ast-search:focus{border-color:#8eb6dd;box-shadow:0 0 0 2px rgba(66,126,184,.1)}
 .maya-ast-list{padding:10px 12px 14px;overflow:auto;flex:1;min-height:0}.maya-ast-row{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;border:0;border-bottom:1px solid #edf1f5;background:#fff;text-align:left;padding:12px;color:#26384e;font-size:13px;cursor:pointer}.maya-ast-row:hover,.maya-ast-row.keyboard-active{background:#e6f1fb;outline:2px solid #9bbddd;outline-offset:-2px}.maya-ast-main{min-width:0}.maya-ast-name{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.maya-ast-subrow{display:block;margin-top:3px;color:#7a8798;font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.maya-ast-meta{display:flex;gap:7px;align-items:center;flex:0 0 auto}.maya-ast-badge{padding:3px 7px;border-radius:10px;background:#e8f5ec;color:#39704a;font-size:10px;font-weight:700}.maya-ast-empty{padding:38px 20px;text-align:center;color:#78859a;font-size:12px}.maya-ast-foot{border-top:1px solid #e1e8ef;padding:9px 18px;color:#8995a5;font-size:11px;text-align:right}
 .maya-ast-form{width:min(900px,97vw);max-height:min(860px,94vh);background:#fff;border:1px solid #d6e1ec;border-radius:12px;box-shadow:0 18px 55px rgba(24,43,68,.22);overflow:hidden;display:flex;flex-direction:column}.maya-ast-form-head{padding:17px 20px 13px;border-bottom:1px solid #e1e8ef}.maya-ast-form-body{padding:18px 20px;overflow:auto;min-height:0}.maya-ast-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.maya-ast-section{margin-bottom:19px}.maya-ast-section h4{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#6f7d90}.maya-ast-field{display:flex;flex-direction:column;gap:6px}.maya-ast-field.full{grid-column:1/-1}.maya-ast-field label{font-size:12px;font-weight:700;color:#526174}.maya-ast-field input,.maya-ast-field select,.maya-ast-field textarea{width:100%;box-sizing:border-box;border:1px solid #cfdbe7;border-radius:7px;padding:10px 11px;font:inherit;font-size:13px;outline:none;background:#fbfdff}.maya-ast-field textarea{min-height:72px;resize:vertical}.maya-ast-field input:focus,.maya-ast-field select:focus,.maya-ast-field textarea:focus{border-color:#8eb6dd;box-shadow:0 0 0 2px rgba(66,126,184,.1)}.maya-ast-field[hidden]{display:none!important}.maya-ast-under-wrap{position:relative}.maya-ast-under-list{display:none;position:absolute;z-index:130;left:0;right:0;top:100%;max-height:220px;overflow:auto;background:#fff;border:1px solid #cfdbe7;border-radius:7px;box-shadow:0 10px 30px rgba(24,43,68,.16)}.maya-ast-under-option{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid #edf1f5;background:#fff;padding:9px 11px;cursor:pointer;font-size:13px}.maya-ast-under-option:hover,.maya-ast-under-option.keyboard-active{background:#e6f1fb}.maya-ast-note{font-size:11px;color:#8995a5;margin-top:4px}.maya-ast-status{font-size:11px;color:#718096}.maya-ast-actions{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e1e8ef;padding:12px 18px}.maya-ast-actions .right{display:flex;gap:8px}.maya-ast-btn{border:1px solid #cfdbe7;background:#fff;padding:9px 14px;border-radius:7px;font-weight:700;cursor:pointer}.maya-ast-btn.primary{background:#172033;color:#fff;border-color:#172033}.maya-ast-btn:disabled{opacity:.5;cursor:not-allowed}.maya-ast-readonly{background:#f2f5f8!important;color:#7a8798}
@@ -7209,6 +7215,40 @@ body.maya-alter-stock-open #mayaacc-stock-overlay{z-index:110000!important}
     if(changed)write(VT_KEY(c),list);
     return list;
   }
+  /* ---------- predefined ledgers (2026-12-08, Sandeep): Tally ships only
+     Cash and Profit & Loss A/c; MAYAACC also ships Purchase, Sales and
+     Suspense. Idempotent, same pattern as ensureStandardVoucherTypes:
+     runs when a company is opened (showCompanyWorkspace), from the Alter
+     Ledger picker, and from the Chart of Accounts. A ledger whose
+     normalized name already exists in the normal store OR the tax ledger
+     store is left untouched - never duplicated, never overwritten - so a
+     user's own 'Sales A/c' (or Cash from the personal-mode seed) stays
+     exactly as it is. system:true + permanent:true, so the existing
+     delete path (masterUsage) blocks deleting them. Opening balance 0,
+     no other fields. */
+  const STD_LEDGERS=[
+    {id:'LED-STD-CASH',name:'Cash',under:'Cash-in-Hand',balance:'dr'},
+    {id:'LED-STD-PNL',name:'Profit & Loss A/c',under:'Capital Account',balance:'cr'},
+    {id:'LED-STD-PURCHASE',name:'Purchase A/c',under:'Purchase Accounts',balance:'dr'},
+    {id:'LED-STD-SALES',name:'Sales A/c',under:'Sales Accounts',balance:'cr'},
+    {id:'LED-STD-SUSPENSE',name:'Suspense A/c',under:'Suspense Account',balance:'dr'}
+  ];
+  function ensureStandardLedgers(c){
+    if(!c)return [];
+    const list=rawLedgers(c);let changed=false;
+    const tax=taxLedgers(c);
+    STD_LEDGERS.forEach(function(sl){
+      if(list.some(function(x){return x&&norm(x.name)===norm(sl.name);}))return;
+      if(tax.some(function(x){return x&&norm(x.name)===norm(sl.name);}))return;
+      list.push({id:sl.id,name:sl.name,under:sl.under,openingBalance:'0',balance:sl.balance,system:true,permanent:true,createdAt:new Date().toISOString()});
+      changed=true;
+    });
+    /* System seeding, not a user action: keep it out of the Audit Trail
+       (same convention as restore / rename propagation, which set
+       __mayaAuditSuppress around their writes). */
+    if(changed){try{root.__mayaAuditSuppress=true;}catch(e){}try{write('mayaacc_ledgers_'+c,list);}finally{try{root.__mayaAuditSuppress=false;}catch(e){}}}
+    return list;
+  }
   const vtSettings=(c,type)=>Object.assign({numberingEnabled:'Yes',numbering:'Automatic',startNo:1,prefix:'',suffix:'',separator:'/',padding:'1',yearPosition:'none',annualReset:'No'},read(VT_KEY(c),[]).find(x=>x&&norm(x.name)===norm(type))||{});
   const fyLabel=d=>{const x=d?new Date(d+'T00:00:00'):new Date();const y=x.getMonth()<3?x.getFullYear()-1:x.getFullYear();return y+'-'+String((y+1)%100).padStart(2,'0');};
   /* serial taken from a voucher number by matching the company's own number format (a year suffix like 0001/2026-27 must not be read as the serial) */
@@ -7293,7 +7333,7 @@ body.maya-alter-stock-open #mayaacc-stock-overlay{z-index:110000!important}
     warnNegStock:true,billRefVchNo:true,modifyAll:false,refNo:false,discountCol:true,skipDate:true,warnVchLen:true,
     showTurnover:false,showBalance:true,balAsOnDate:false,balFinal:false,consolidate:false,compoundUnit:false,compoundDetails:false,stripe:false,
     marks:false,packages:false,bankDefault:false,bankRecon:false,rateInclusive:false,roundOff:true,taxOnSubtotal:false,modifyGst:false,sendEwb:true};
-  const FEAT_DEFAULTS={billWise:true,costCentres:true,discount:true,godowns:true,batches:false,expiry:false,bom:false,interest:false,multiCur:false,budgets:false,einv:false,ewb:true,tds:false,tcs:false,msme:false,showMore:false,showAll:false,
+  const FEAT_DEFAULTS={billWise:true,costCentres:true,discount:true,godowns:true,batches:false,expiry:false,bom:false,interest:false,multiCur:false,budgets:false,einv:false,ewb:true,tds:false,tcs:false,msme:false,pos:true,orders:true,payroll:true,showMore:false,showAll:false,
     tdsCfg:{rate:10,section:'194C',threshold:0},tcsCfg:{rate:1,section:'206C(1H)',threshold:0},interestCfg:{rate:18},
     ewbCfg:{from:'',threshold:50000,intra:true,mode:'Road',vtype:'Regular',trName:'',trId:'',fromName:'',fromPlace:'',fromState:'',fromPin:'',promptAfterSave:true,printOnInvoice:true},
     einvCfg:{from:'',limit:5,supply:'B2B',promptAfterSave:true,printOnInvoice:true,remarks:''}};
@@ -8189,7 +8229,7 @@ body.maya-alter-stock-open #mayaacc-stock-overlay{z-index:110000!important}
     };
   }
 
-  root.MayaBooks={bomGet,bomList,bomSave,bomDelete,bomExpand,canonGd,godownNames,godownStock,sjSides,avgCostOn,postStockJournal,updateStockJournal,nextNumber,features:featuresOf,saveFeatures,FEAT_DEFAULTS,pendingBills,autoAllocate,outstanding,billGuard,OPENING_REF,INV_TYPES,isInv,isSalesSide,partyDebit,stockIn,stockOut,STD_VT,STOCK_TYPES,ORDER_TYPES,isNewT,ensureStandardVoucherTypes,vtSettings,formatNumber,nextSerial,stateCode,GSTIN_RE,VEHICLE_RE,validateDetails,detailWarnings,VCFG_DEFAULTS,voucherConfig,saveVoucherConfig,stockQtyOn,stockShortfalls,fyLabel,stockMovements,stockCoverage,balanceSheetTree,profitLossTree,reportEnvelope,masterUsage,deleteMaster,saveMaster,masterList,MKEY,gstPreview:gstCompute,itemGstRate,taxLedgers,companyOf,rawLedgers,voucherToSpec,updateVoucher,cancelVoucher,deleteVoucher,stockSummary,profitLoss,balanceSheet,rootOf,PARTY_KINDS,chartOfAccounts,defaultSide,fyStart,trialBalance,dayBook,ledgerVouchers,voucherById,summary,itemAmt,cid,ledgers,items,vouchers,find,findItem,kind,isCB,balance,statement,validate,post,previewVoucher,buildEntries,nextNumber,fmt,num,r2,norm};
+  root.MayaBooks={bomGet,bomList,bomSave,bomDelete,bomExpand,canonGd,godownNames,godownStock,sjSides,avgCostOn,postStockJournal,updateStockJournal,nextNumber,features:featuresOf,saveFeatures,FEAT_DEFAULTS,pendingBills,autoAllocate,outstanding,billGuard,OPENING_REF,INV_TYPES,isInv,isSalesSide,partyDebit,stockIn,stockOut,STD_VT,STOCK_TYPES,ORDER_TYPES,isNewT,ensureStandardVoucherTypes,ensureStandardLedgers,vtSettings,formatNumber,nextSerial,stateCode,GSTIN_RE,VEHICLE_RE,validateDetails,detailWarnings,VCFG_DEFAULTS,voucherConfig,saveVoucherConfig,stockQtyOn,stockShortfalls,fyLabel,stockMovements,stockCoverage,balanceSheetTree,profitLossTree,reportEnvelope,masterUsage,deleteMaster,saveMaster,masterList,MKEY,gstPreview:gstCompute,itemGstRate,taxLedgers,companyOf,rawLedgers,voucherToSpec,updateVoucher,cancelVoucher,deleteVoucher,stockSummary,profitLoss,balanceSheet,rootOf,PARTY_KINDS,chartOfAccounts,defaultSide,fyStart,trialBalance,dayBook,ledgerVouchers,voucherById,summary,itemAmt,cid,ledgers,items,vouchers,find,findItem,kind,isCB,balance,statement,validate,post,previewVoucher,buildEntries,nextNumber,fmt,num,r2,norm};
 })(window);
 </script>
 
@@ -9635,6 +9675,9 @@ body.mve-inline-master [id^="mayaacc-ledger-"],body.mve-inline-master [id^="maya
   function openOther(){
     if(st.editId){banner('The voucher type cannot be changed while altering a voucher.','info');return;}
     const list=Books.ensureStandardVoucherTypes(Books.cid()).filter(x=>x&&(x.permanent||!x.system)&&String(x.active||'Active')!=='Inactive').map(x=>Object.assign({},x,{custom:!x.system}));
+    /* F11 (2026-12-08): order voucher types are offered for new entry only while order processing is ON. */
+    let _ordOn=true;try{_ordOn=Books.features(Books.cid()).orders!==false;}catch(e){}
+    if(!_ordOn){for(let i=list.length-1;i>=0;i--){if(list[i].name==='Sales Order'||list[i].name==='Purchase Order')list.splice(i,1);}}
     const baseImpl=x=>{const b=String(x.base||'').trim();if(!b||b==='None')return false;const bt=list.find(y=>y&&y.name===b);return !!(bt&&bt.implemented);};
     const isImpl=x=>x.custom?baseImpl(x):!!x.implemented;
     let idx=Math.max(0,list.findIndex(x=>x.name===st.type));
@@ -10213,6 +10256,7 @@ html.mayaacc-reports-open,body.mayaacc-reports-open{overflow:hidden!important;he
     $('mrp-body').innerHTML='<table class="mrp-table"><thead><tr><th>Bill Ref</th><th>Bill Date</th><th>Due Date</th><th class="r">Pending</th><th class="r">Overdue</th></tr></thead><tbody>'+h+'<tr class="tot"><td colspan="3">Total pending</td><td class="r">'+fmt(Math.abs(B.r2(tot)))+'</td><td></td></tr></tbody></table>';
   }
   function viewCoa(){
+    try{if(window.MayaBooks&&typeof window.MayaBooks.ensureStandardLedgers==='function')window.MayaBooks.ensureStandardLedgers(window.MayaBooks.cid());}catch(e){}
     const rows=B.chartOfAccounts(B.cid());
     st.sel=[];
     $('mrp-title').textContent='Chart of Accounts';
@@ -10550,6 +10594,7 @@ html.mayaacc-reports-open,body.mayaacc-reports-open{overflow:hidden!important;he
       const S=B.summary(c),m=n=>'₹ '+n.toLocaleString('en-IN',{maximumFractionDigits:2});
       const set=(id,v)=>{const el=$(id);if(el)el.textContent=v;};
       set('wsSales',m(S.sales));set('wsReceivables',m(S.receivables));set('wsPayables',m(S.payables));try{const SS=B.stockSummary(c,'0000-01-01',new Date().toISOString().slice(0,10));set('wsStock',m(SS.hasItems?SS.totals.closeVal:0));}catch(e){}
+      if(window.mayaSyncPosButton)window.mayaSyncPosButton();
     }catch(e){}
   };
 })();
@@ -10800,6 +10845,7 @@ html.mayaacc-reports-open,body.mayaacc-reports-open{overflow:hidden!important;he
     if(!KINDS[kind])return;
     if(!cid()){toast('Open a company first.');return;}
     if(kind==='Voucher Type')B.ensureStandardVoucherTypes(cid());
+    if(kind==='Ledger')B.ensureStandardLedgers(cid());
     st.kind=kind;st.idx=0;st.filter='';st.rec=null;st.dirty=false;st.opener=document.activeElement;
     $('mao-search').value='';
     ov.classList.add('is-open');ov.setAttribute('aria-hidden','false');
@@ -11520,9 +11566,9 @@ body.maya-no-company #companySetup button[onclick="showDashboard()"]{display:non
    {sec:'STATUTORY'},{l:'Statutory Reports',k:'O',m:'stat'},
    {sec:'EXCEPTION'},{l:'Exception Reports',k:'X',v:'exceptions'},{l:'Analysis & Verification',k:'V',v:'analysis'},{l:'Audit Trail',k:'Y',v:'audittrail'},
    {sec:'TAX & BUDGETS'},{l:'TDS Summary',k:'U',v:'tdssum'},{l:'TCS Summary',k:'W',v:'tcssum'},{l:'Budget Variance',k:'J',v:'budgets'},
-   {sec:'PAYROLL'},{l:'Payroll',k:'P',fn:'mayaOpenPayroll'},
-   {l:'Payroll Challans (PF / ESI / TDS)',k:'L',fn:'mayaOpenPayrollChallans'},
-   {l:'Form 16 (TDS certificate)',k:'M',fn:'mayaOpenForm16'},
+   {sec:'PAYROLL'},{l:'Payroll',k:'P',fn:'mayaOpenPayroll',gate:'payroll'},
+   {l:'Payroll Challans (PF / ESI / TDS)',k:'L',fn:'mayaOpenPayrollChallans',gate:'payroll'},
+   {l:'Form 16 (TDS certificate)',k:'M',fn:'mayaOpenForm16',gate:'payroll'},
    {sec:'PRINTING'},{l:'Invoice Designer',k:'N',fn:'mayaOpenInvoiceDesigner'},
    {gap:1},{l:'Quit',k:'Q',quit:1}]},
   books:{label:'Account Books',items:[
@@ -13250,18 +13296,22 @@ const ROWS=[
  {k:'batches',l:'Maintain batches',more:1},
  {k:'expiry',l:'Track expiry dates',more:1},
  {k:'bom',l:'Enable bill of materials',more:2},
+ {col:0,sec:'Sales & Orders'},
+ {k:'orders',l:'Enable order processing',n:'Sales Order / Purchase Order vouchers'},
+ {k:'pos',l:'Enable POS (Counter Sale)',n:'POS — Counter Sale in the Gateway menu'},
  {col:1,sec:'Taxation'},
  {info:'gst'},
  {k:'einv',l:'Enable e-Invoicing',sub:'einv',subl:'Set / alter e-Invoice details'},
  {k:'ewb',l:'Enable e-Way Bill',sub:'ewb',subl:'Set / alter e-Way Bill details'},
  {k:'tds',l:'Enable Tax Deducted at Source (TDS)',more:2,sub:'tds',subl:'Set / alter TDS details'},
  {k:'tcs',l:'Enable Tax Collected at Source (TCS)',more:2,sub:'tcs',subl:'Set / alter TCS details'},
+ {k:'payroll',l:'Enable payroll',n:'Payroll, challans & Form 16 menus'},
  {col:1,sec:'Online Access'},
  {text:'MAYAACC runs in the browser. No extra set-up is needed for online access.'},
  {col:1,sec:'Others'},
  {k:'msme',l:'Registered under MSME (Udyam)',sub:'udyam',subl:'Set / alter Udyam details'}
 ];
-const WIRED={billWise:1,costCentres:1,godowns:1,discount:1,bom:1,batches:1,expiry:1,interest:1,budgets:1,tds:1,tcs:1,einv:1,ewb:1,msme:1,multiCur:1};
+const WIRED={billWise:1,costCentres:1,godowns:1,discount:1,bom:1,batches:1,expiry:1,interest:1,budgets:1,tds:1,tcs:1,einv:1,ewb:1,msme:1,multiCur:1,orders:1,pos:1,payroll:1};
 function visible(r,f){const m=r.more||0;return !m||(m===1&&(f.showMore||f.showAll))||(m===2&&f.showAll)}
 function buildItems(){
   const f=S.list.f,items=[],cols=[[],[]];let col=0;
@@ -21059,7 +21109,7 @@ var num=function(n){try{return B().num(n);}catch(e){return parseFloat(n)||0;}};
 var norm=function(s){try{return B().norm(s);}catch(e){return String(s||'').trim().toLowerCase();}};
 var toast=function(m){try{if(window.mayaToast)window.mayaToast(m);}catch(e){}};
 var cid=function(){try{return B().cid();}catch(e){return '';}};
-var ACTION_VIEWS=['ledger','daybook','pickledger','monthly','regmonth','groupvch'];
+var ACTION_VIEWS=['ledger','daybook','pickledger','monthly','regmonth','groupvch','coa'];
 /* Selected Summary bar (Tally, 2026-11-17): Tally's Day Book has NO
    Selected Summary bar (Capture-5 — the table runs straight to the
    footer line), but Ledger Vouchers DOES show it (4Capture, 1Capture-2,
@@ -21068,7 +21118,7 @@ var ACTION_VIEWS=['ledger','daybook','pickledger','monthly','regmonth','groupvch
    tracking keeps its own list (SELECT_VIEWS) separate from bar
    visibility (SUMMARY_VIEWS). */
 var SUMMARY_VIEWS=['ledger','regmonth','groupvch'];
-var SELECT_VIEWS=['ledger','daybook','regmonth','groupvch'];
+var SELECT_VIEWS=['ledger','daybook','regmonth','groupvch','coa'];
 
 /* ---------- hidden ledgers (per company) ---------- */
 var hideKey=function(){return 'mayaacc_hidden_ledgers_'+cid();};
@@ -21154,7 +21204,7 @@ function unhideLedger(name){if(!name)return;writeHidden(readHidden().filter(func
   +'#mtl-type-ov{display:none;position:fixed;inset:0;z-index:11200;align-items:center;justify-content:center;background:rgba(20,32,60,.45);font-family:Segoe UI,Inter,Arial,sans-serif;color:#172033}'
   +'#mtl-type-ov.on{display:flex}'
   +'#mtl-type-list{flex:1;min-height:0;overflow:auto;padding:4px 12px 12px}'
-  +'@media print{#mtl-rail{display:none!important}#mtl-chart{display:none!important}#mtl-footline{display:none!important}#mtl-foot2{display:none!important}#mtl-main{display:contents!important}}';
+  +'@media print{#mtl-rail{display:none!important}#mtl-chart{display:none!important}#mtl-footline{display:none!important}#mtl-foot2{display:none!important}#mtl-main{display:contents!important}}#mtl-coa-count{grid-column:1/-1;font-weight:700;color:#1d2b40;padding:2px 0}body.mrp-inline-master #mayaacc-ledger-overlay,body.mrp-inline-master #mayaacc-group-overlay,body.mrp-inline-master #alterMasterDialog,body.mrp-inline-master #createMasterDialog{z-index:12000!important}';
   +'#mtl-summary b{color:#1f3f86}#mtl-summary .mtl-diff b{color:#a02424}';
   document.head.appendChild(s);
 })();
@@ -21323,6 +21373,10 @@ function ensureBar(){
       +'<span class="mtl-bal-row"><span>Closing Balance :</span><b id="mtl-bal-close"></b></span>';
     $('mtl-foot2').appendChild(bal);
   }else if($('mtl-balances').parentNode!==$('mtl-foot2')){$('mtl-foot2').appendChild($('mtl-balances'));}
+  if(!$('mtl-coa-count')){
+    var cc=document.createElement('div');cc.id='mtl-coa-count';cc.style.display='none';
+    $('mtl-foot2').appendChild(cc);
+  }else if($('mtl-coa-count').parentNode!==$('mtl-foot2')){$('mtl-foot2').appendChild($('mtl-coa-count'));}
 }
 function highlightedVoucher(cur){
   if(!cur)return null;
@@ -21344,12 +21398,124 @@ function hideTarget(cur){
   }
   return null;
 }
+/* ---------- Chart of Accounts footer actions (Tally list screens, 2026-12-08)
+   The CoA report is a master list, so its footer mirrors Tally's List of
+   Groups / List of Ledgers: Q Quit, Enter Alter, Space Select, C Create
+   Master, D Delete, R Remove Line, U Restore Line. Enter opens the Alter
+   form for the highlighted row; a permanent (standard) group can neither
+   be altered nor deleted, exactly like the Alter Group picker says.
+   R / U reuse the footer Remove Line machinery (session-only display
+   removal, same as Day Book / Trial Balance) - NOT the persistent Hide
+   store: R must only take the line off this view, and Hide already lives
+   in the rail for ledgers. D goes through mayaAlterDeleteFlow, so the
+   usage protection applies; a non-zero opening balance is still only a
+   warning there (known pending gap - NOT changed by this fix).
+   The Alter / Create dialogs live below the reports overlay (z-index),
+   so opening one from here adds body.mrp-inline-master, which lifts the
+   master dialogs above the report (same pattern as body.mve-inline-master
+   for voucher entry); a MutationObserver drops the class once every
+   master dialog is closed again. */
+var _mrpInlineObs=null;
+function armMrpInlineMaster(){
+  document.body.classList.add('mrp-inline-master');
+  if(_mrpInlineObs)return;
+  var targets=['mayaacc-ledger-overlay','mayaacc-group-overlay','alterMasterDialog','createMasterDialog'].map(function(id){return document.getElementById(id);}).filter(Boolean);
+  if(!targets.length)return;
+  var _mrpInlineTimer=null;
+  var check=function(){
+    var anyOpen=targets.some(function(el){return el&&(el.style.display==='block'||el.style.display==='flex');});
+    if(anyOpen){if(_mrpInlineTimer){clearTimeout(_mrpInlineTimer);_mrpInlineTimer=null;}return;}
+    /* Debounce the removal: the Alter form closes and the Alter list
+       re-opens on a setTimeout(0), so a microtask check in between would
+       see every dialog closed and drop the boost too early. */
+    if(_mrpInlineTimer)return;
+    _mrpInlineTimer=setTimeout(function(){
+      _mrpInlineTimer=null;
+      var stillClosed=targets.every(function(el){return !(el&&(el.style.display==='block'||el.style.display==='flex'));});
+      if(stillClosed){document.body.classList.remove('mrp-inline-master');if(_mrpInlineObs){_mrpInlineObs.disconnect();_mrpInlineObs=null;}}
+    },250);
+  };
+  _mrpInlineObs=new MutationObserver(check);
+  targets.forEach(function(el){_mrpInlineObs.observe(el,{attributes:true,attributeFilter:['style']});});
+  setTimeout(check,3000);
+}
+function coaSelRow(){
+  var cur=curView2();if(!cur||cur.view!=='coa')return null;
+  var st=cur.st;if(!st||!st.sel||!st.sel.length)return null;
+  return st.sel[Math.max(0,Math.min(st.idx||0,st.sel.length-1))];
+}
+function coaLedgerView(){
+  var cur=curView2();if(!cur||cur.view!=='coa')return;
+  var it=coaSelRow();
+  if(it&&it.kind==='ledger'){if(window.MayaReportCtx&&MayaReportCtx.drill)MayaReportCtx.drill();}
+  else toast('Ledger View needs a ledger row. Select a ledger first.');
+}
+function doAlterCoa(){
+  var it=coaSelRow();if(!it){toast('Nothing to alter.');return;}
+  var c=cid();
+  if(it.kind==='ledger'){
+    var rec=null,kind='normal';
+    try{rec=(B().ledgers(c)||[]).filter(function(l){return l&&norm(l.name)===norm(it.name);})[0]||null;}catch(e){}
+    if(!rec){try{rec=(B().taxLedgers(c)||[]).filter(function(l){return l&&norm(l.name)===norm(it.name);})[0]||null;if(rec)kind='tax';}catch(e){}}
+    if(!rec){toast('That ledger could not be found.');return;}
+    if(rec.permanent===true){toast('Permanent ledger — cannot be altered.');return;}
+    if(typeof window.mayaOpenAlterLedger!=='function'){toast('Alter Ledger is not available.');return;}
+    armMrpInlineMaster();window.mayaOpenAlterLedger(rec,kind);return;
+  }
+  if(it.kind==='group'){
+    if(it.name==='(No Group)'){toast('There is no group to alter here.');return;}
+    var custom=false;
+    try{custom=(B().masterList(c,'Group')||[]).some(function(g){return g&&norm(g.name)===norm(it.name);});}catch(e){}
+    if(!custom){toast('Permanent group \u2014 can be used as Under Group, but cannot be altered.');return;}
+    if(typeof window.mayaOpenAlterGroup!=='function'){toast('Alter Group is not available.');return;}
+    armMrpInlineMaster();window.mayaOpenAlterGroup(it.name);return;
+  }
+  toast('Nothing to alter on this row.');
+}
+function doDeleteCoa(){
+  var it=coaSelRow();if(!it){toast('Nothing to delete. Select a row first.');return;}
+  var c=cid();
+  var refresh=function(){if(window.mayaReportRefresh){try{window.mayaReportRefresh();}catch(e){}}};
+  if(typeof window.mayaAlterDeleteFlow!=='function'){toast('Delete is not available here.');return;}
+  if(it.kind==='ledger'){
+    var rec=null,kind='Ledger';
+    try{rec=(B().ledgers(c)||[]).filter(function(l){return l&&norm(l.name)===norm(it.name);})[0]||null;}catch(e){}
+    if(!rec){try{rec=(B().taxLedgers(c)||[]).filter(function(l){return l&&norm(l.name)===norm(it.name);})[0]||null;if(rec)kind='Tax / GST Ledger';}catch(e){}}
+    if(!rec){toast('That ledger could not be found.');return;}
+    window.mayaAlterDeleteFlow(kind,rec,refresh);return;
+  }
+  if(it.kind==='group'){
+    if(it.name==='(No Group)'){toast('There is no group to delete here.');return;}
+    var rec2=null;
+    try{rec2=(B().masterList(c,'Group')||[]).filter(function(g){return g&&norm(g.name)===norm(it.name);})[0]||null;}catch(e){}
+    if(!rec2){toast('Permanent group \u2014 cannot be deleted.');return;}
+    window.mayaAlterDeleteFlow('Group',rec2,refresh);return;
+  }
+  toast('Nothing to delete on this row.');
+}
+function doCreateMasterCoa(){
+  var cur=curView2();if(!cur||cur.view!=='coa'){toast('Create Master is not available on this screen right now.');return;}
+  if(typeof window.openCreateMaster!=='function'){toast('Create Master is not available.');return;}
+  armMrpInlineMaster();window.openCreateMaster();
+}
+function updateCoaCount(cur){
+  var el=$('mtl-coa-count');if(!el)return;
+  if(!cur||cur.view!=='coa'){el.style.display='none';el.textContent='';return;}
+  var rows=document.querySelectorAll('#mrp-body tbody tr[data-i]');
+  var ng=0,nl=0;
+  rows.forEach(function(tr){if(tr.classList.contains('grp'))ng++;else nl++;});
+  el.textContent=ng+' Group'+(ng===1?'':'s')+' and '+nl+' Ledger'+(nl===1?'':'s');
+  el.style.display='block';
+}
 function doSelect(){
+  var _c=curView2&&curView2();
+  if(_c&&_c.view==='coa'){doAlterCoa();return;}
   if(window.MayaReportCtx&&MayaReportCtx.drill)MayaReportCtx.drill();
   else toast('Nothing to select.');
 }
 function doDelete(){
   var cur=curView();if(!cur)return;
+  if(cur.view==='coa'){doDeleteCoa();return;}
   var it=highlightedVoucher(cur);
   if(!it){toast('Select a voucher entry first (↑ ↓ to move).');return;}
   var v=null;try{v=B().voucherById(cid(),it.id);}catch(e){}
@@ -21472,6 +21638,19 @@ function footerSegs(cur){
       {act:'f12',key:'F12',label:'Configure',title:'Print configuration for this report (F12)'}
     ];
   }
+  /* Chart of Accounts (Tally List of Groups / List of Ledgers): the
+     master-list footer - Quit / Alter / Select / Create Master / Delete /
+     Remove Line / Restore Line / Configure, same key order as Tally. */
+  if(cur.view==='coa')return [
+    {act:'quit',key:'Q',label:'Quit',title:'Back / close this report (Q)'},
+    {act:'select',key:'Enter',label:'Alter',title:'Open the highlighted group or ledger for alteration (Enter)'},
+    {act:'space',key:'Space',label:'Select',title:'Tick / untick the highlighted row (Space)'},
+    {act:'create',key:'C',label:'Create Master',title:'Open the Create master list (C)'},
+    {act:'delete',key:'D',label:'Delete',title:'Delete the highlighted group or ledger (D)'},
+    {act:'remove',key:'R',label:'Remove Line',title:'Remove this line from the display (R)'},
+    {act:'restore',key:'U',label:'Restore Line',title:'Bring removed lines back (U)'},
+    {act:'f12',key:'F12',label:'Configure',title:'Print configuration for this report (F12)'}
+  ];
   /* Trial Balance / Cash-Bank Summary / Bill-wise / register views (shot 12):
      no voucher actions there — Quit / Select / Remove / Restore / Configure */
   return [
@@ -21493,6 +21672,7 @@ function footerAction(act){
   else if(act==='cancelvch')doCancelVch();
   else if(act==='remove')doRemoveLine();
   else if(act==='restore')doRestoreLines();
+  else if(act==='create')doCreateMasterCoa();
   else if(act==='f12')doF12();
 }
 /* m8 (audit #3): a greyed footer action behaves the SAME from mouse and
@@ -21551,12 +21731,14 @@ function updateFooterLine(cur){
   var hasRemoved=false;
   var prefix=viewKey(cur)+'|';
   Object.keys(removedLines).forEach(function(k){if(k.indexOf(prefix)===0)hasRemoved=true;});
+  var _isCoa=cur.view==='coa';
   var dis={
     quit:false,f12:false,
     select:!hasRows,space:!hasRows,
-    add:(cur.view==='daybook'||cur.view==='groupvch')&&!hasV,
-    dup:!hasV,insert:!hasV,delete:!hasV,cancelvch:!hasV,
-    remove:!hasRows,restore:!hasRemoved
+    add:_isCoa?true:((cur.view==='daybook'||cur.view==='groupvch')&&!hasV),
+    dup:_isCoa?true:!hasV,insert:_isCoa?true:!hasV,delete:_isCoa?!hasRows:!hasV,cancelvch:_isCoa?true:!hasV,
+    remove:!hasRows,restore:!hasRemoved,
+    create:_isCoa?false:true
   };
   lastFooterDis=dis;
   fl.querySelectorAll('.mtl-fl-seg').forEach(function(sg){
@@ -22287,6 +22469,7 @@ function railDefs(cur){
   if(v==='daybook')return [P,{k:'vtype',t:'F4 · Voucher Type'},F,S];
   if(v==='trial')return [P,{k:'groupmode',t:'F4 · Group'},{k:'ledgermode',t:'F5 · Ledger-wise'},{k:'monthlymode',t:'F6 · Monthly'},F,S];
   if(v==='register'||v==='salesreg'||v==='purreg')return [P,F,S];
+  if(v==='coa')return [P,{k:'ledgerview',t:'F5 · Ledger View'},F,S];
   if(v==='regmonth'||v==='groupvch'||v==='cashbook'||v==='cashsummary'||v==='groupled'||v==='pickgroup')return [P,F,S];
   return null;
 }
@@ -22296,6 +22479,8 @@ function railAction(k){
   if(k==='hide'){doHide();return;}
   if(k==='unhide'){openUnhide();return;}
   if(k==='f12'){doF12();return;}
+  if(k==='ledgerview'){coaLedgerView();return;}
+  if(k==='othermasters'){if(typeof window.openAlterMaster==='function'){armMrpInlineMaster();window.openAlterMaster();}else toast('Alter Master is not available.');return;}
   if(k==='period'){if(cur.view==='daybook'){openDayDate();return;}var f=$('mrpFrom');if(f)f.focus();return;}
   if(k==='ledger'){openPicker();return;}
   if(k==='ledgerback'){if(cur.name)window.mayaOpenReportView('ledger',{name:cur.name});return;}
@@ -22389,6 +22574,31 @@ function sidebarDefs(cur){
   if(v==='daybookcol'||v==='ledgercol')return [P,C,
     {k:'f8',key:'F8',label:'Columnar',live:true,hint:'Toggle back to the normal view'},
     S,F,hideRow,unhideRow,F12];
+  /* Chart of Accounts (Tally List of Groups / List of Ledgers rail): F2
+     Period, F3 Company, F4-F9 (F5 = Ledger View on a ledger row, the rest
+     empty like Tally), F10 Other Masters, L Save View, F Apply Filter,
+     F Filter Details (greyed, as on Ledger / Day Book / Trial Balance),
+     Hide (greyed here - Hide is for ledgers from a ledger screen; use
+     Remove Line (R) to hide a row from this view), Unhide, F12.
+     B Basis of Values, H Change View, J Exception Reports and
+     H Multi-Masters are deliberately NOT here: those Tally features have
+     no CoA meaning in MAYAACC (Basis / Exceptions live on the Ledger
+     Vouchers screen). Hide / Unhide use CoA-local rows so the doubled
+     labels ('Hide Hide ledger') are fixed here without touching the
+     other screens' rails. */
+  if(v==='coa'){
+    var _it=cur.st&&cur.st.sel&&cur.st.sel[cur.st.idx||0];
+    var _isLedger=!!(_it&&_it.kind==='ledger');
+    return [P,C,
+      G('F4',''),
+      {k:'ledgerview',key:'F5',label:'Ledger View',live:_isLedger,hint:_isLedger?'Open this ledger\u2019s vouchers (F5)':'Ledger View needs a ledger row'},
+      G('F6',''),G('F7',''),G('F8',''),G('F9',''),
+      {k:'othermasters',key:'F10',label:'Other Masters',live:true,hint:'Open the Alter master list (F10)'},
+      S,F,FD,
+      {k:'hide',key:'',label:'Hide ledger',live:false,hint:'Hide is not available on the Chart of Accounts - use Remove Line (R) to hide a row from this view'},
+      {k:'unhide',key:'',label:'Unhide…',live:true,hint:'Show hidden ledgers to restore them'},
+      F12];
+  }
   /* register / register-month / group-voucher / Cash-Bank Summary and other
      list views: Period, Company, Filter, Save View, Hide, Unhide, F12. */
   return [P,C,S,F,hideRow,unhideRow,F12];
@@ -22450,7 +22660,7 @@ function renderRail(cur){
   var sv=$('mtl-saved');
   if(sv){
     var all=readSaved();
-    sv.innerHTML=all.length?all.map(function(x){return '<div data-sv="'+esc(x.id)+'" title="'+esc(x.label)+'"><span>'+esc(x.label)+'</span><button type="button" data-svdel="'+esc(x.id)+'" title="Delete this saved view">×</button></div>';}).join(''):'<div style="font-size:11px;color:#6b7a90;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">No saved views yet — press L.</div>';
+    sv.innerHTML=all.length?all.map(function(x){return '<div data-sv="'+esc(x.id)+'" title="'+esc(x.label)+'"><span>'+esc(x.label)+'</span><button type="button" data-svdel="'+esc(x.id)+'" title="Delete this saved view">×</button></div>';}).join(''):'<div style="font-size:11px;color:#6b7a90;padding:2px 4px;white-space:normal;line-height:1.35">No saved views yet — press L.</div>';
   }
 }
 
@@ -22506,15 +22716,16 @@ function mtl2AfterRender(cur){
      data on the Tally-style screens (Day Book, Ledger Vouchers, monthly,
      register-month, group-voucher, Trial Balance, registers). */
   var _bd=$('mrp-body');
-  if(_bd){var _tv=cur&&(railDefs(cur)||cur.view==='daybookcol'||cur.view==='ledgercol'||cur.view==='daybookcond');_bd.classList.toggle('mtl-flat',!!_tv);}
+  if(_bd){var _tv=cur&&((railDefs(cur)&&cur.view!=='coa')||cur.view==='daybookcol'||cur.view==='ledgercol'||cur.view==='daybookcond');_bd.classList.toggle('mtl-flat',!!_tv);}
   applyDomFilter(cur);
   if(cur&&(cur.view==='register'||cur.view==='salesreg'||cur.view==='purreg'))renderRegisterChart(cur);
   renderRail(cur);
   updateFooterLine(cur);
+  updateCoaCount(cur);
   var f2=$('mtl-foot2');
   if(f2){
-    var sv=$('mtl-summary'),bv=$('mtl-balances');
-    var any=(sv&&sv.style.display!=='none')||(bv&&bv.style.display!=='none');
+    var sv=$('mtl-summary'),bv=$('mtl-balances'),cc=$('mtl-coa-count');
+    var any=(sv&&sv.style.display!=='none')||(bv&&bv.style.display!=='none')||(cc&&cc.style.display!=='none');
     f2.style.display=any?'grid':'none';
   }
 }
@@ -22528,6 +22739,7 @@ function doF4(cur){
 }
 function doF5(cur){
   if(!cur)return;
+  if(cur.view==='coa'){coaLedgerView();return;}
   if(cur.view==='ledger'||cur.view==='monthly'){if(cur.name)window.mayaOpenReportView('billwise',{name:cur.name});else toast('Open a ledger first.');}
   else if(cur.view==='billwise'){if(cur.name)window.mayaOpenReportView('ledger',{name:cur.name});}
   else if(cur.view==='trial')setTbMode('ledger');
@@ -22655,6 +22867,7 @@ document.addEventListener('keydown',function(e){
   if(ACTION_VIEWS.indexOf(cur2.view)<0)return;
   /* m8: letter keys consult the same disabled map as the footer line */
   var keyAct={a:'add','2':'dup',i:'insert',d:'delete',x:'cancelvch',r:'remove',u:'restore'}[k];
+  if(!keyAct&&k==='c'&&cur2.view==='coa')keyAct='create';
   if(keyAct){e.preventDefault();if(footerActOff(keyAct))footerOffToast(keyAct);else footerAction(keyAct);}
 });
 try{mtlAfterRender();}catch(e){}
@@ -27447,6 +27660,8 @@ function posPrintBill(v){
 function posReset(){__posLines=[];__posTendered=0;var t=$('maya-pos-tender');if(t)t.value='';posMsg('');posHint('',true);}
 function openPOS(){
   try{
+    var __pf=null;try{__pf=window.MayaBooks&&window.MayaBooks.features?window.MayaBooks.features(window.MayaBooks.cid()):null;}catch(e){}
+    if(__pf&&__pf.pos===false){toast('POS is turned off. Enable it in Company Features (F11) to use Counter Sale.');return;}
     var ov=posOverlay();
     $('maya-pos-co').textContent=companyName()+' · '+posToday();
     posRender();
@@ -27459,6 +27674,7 @@ function closePOS(){var ov=$('maya-pos-ov');if(ov)ov.style.display='none';posSug
 /* ================================================================
    MENU WIRING + KEYBOARD + PUBLIC API
    ================================================================ */
+window.mayaSyncPosButton=function(){try{var b=document.getElementById('maya-pos-menu-btn');if(!b)return;var f=null;try{f=window.MayaBooks&&window.MayaBooks.features?window.MayaBooks.features(window.MayaBooks.cid()):null;}catch(e){}b.style.display=(f&&f.pos===false)?'none':'';}catch(e){}};
 function wireMenu(){
   try{
     /* Gateway menu: POS button after the Vouchers button. */
@@ -27470,6 +27686,7 @@ function wireMenu(){
         b.textContent='POS — Counter Sale';
         b.addEventListener('click',function(){openPOS();});
         vb.insertAdjacentElement('afterend',b);
+        if(window.mayaSyncPosButton)window.mayaSyncPosButton();
       }
     }
     /* Masters → Create dialog: Price List option in the Inventory section (after Godown). */
