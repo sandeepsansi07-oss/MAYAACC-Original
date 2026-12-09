@@ -1679,7 +1679,7 @@ document.addEventListener('keydown',e=>{const m=document.getElementById('alterMa
   function pickerPick(){var items=pickerItems();var i=-1;items.forEach(function(el,j){if(el.classList.contains('sel'))i=j;});if(i<0)i=0;if(window.mayaPickOtherMaster)window.mayaPickOtherMaster(i);}
   function formOpen(){
     try{if(window.__ctOpenForm&&window.__ctOpenForm())return true;}catch(e){}
-    var ids=['mayaacc-group-overlay','mayaacc-ledger-overlay','mayaacc-stock-overlay','mayaacc-unit-overlay','mayaacc-godown-overlay','mayaacc-cost-centre-overlay','mayaacc-voucher-type-overlay','mayaacc-stock-group-overlay','mayaacc-stock-cat-overlay','mayaacc-currency-overlay','maya-pl-ov','mayaacc-reports-overlay','mayaacc-voucher-entry-overlay','mayaacc-alter-group-form','mayaacc-alter-ledger-form','alterMasterDialog','createMasterDialog'];
+    var ids=['mayaacc-group-overlay','mayaacc-ledger-overlay','mayaacc-stock-overlay','mayaacc-unit-overlay','mayaacc-godown-overlay','mayaacc-cost-centre-overlay','mayaacc-voucher-type-overlay','mayaacc-stock-group-overlay','mayaacc-stock-cat-overlay','mayaacc-currency-overlay','maya-pl-ov','mayaacc-reports-overlay','mayaacc-coa-config','mayaacc-voucher-entry-overlay','mayaacc-alter-group-form','mayaacc-alter-ledger-form','alterMasterDialog','createMasterDialog'];
     for(var i=0;i<ids.length;i++){var el=document.getElementById(ids[i]);if(el&&getComputedStyle(el).display!=='none'&&el.getAttribute('aria-hidden')!=='true')return true;}
     return false;
   }
@@ -10977,7 +10977,7 @@ header nav a.active{color:#2f57b8;font-weight:700}
   /* v12b #3: local "any blocking screen open" check — the app's
      blockingModalOpen()/anyScreenOpen() are scoped inside their own script
      and are NOT on window, so this must not call them. Mirrors isOpenEl. */
-  var __mayaToastBlockIds=['createMasterDialog','mayaacc-group-overlay','mayaacc-group-config','mgConfirm','mgTree','mayaacc-ledger-overlay','mayaacc-ledger-config','mlgConfirm','mlgTree','mayaacc-stock-overlay','mayaacc-stock-config','msiConfirm','msiTree','mayaacc-hsn-finder','mayaacc-unit-overlay','mayaacc-unit-config','muConfirm','mayaacc-godown-overlay','mayaacc-godown-config','mgdConfirm','mgdTree','maya-pl-ov','maya-pl-config','mayaacc-cost-centre-overlay','mayaacc-cost-centre-config','mccConfirm','mccTree','mayaacc-voucher-type-overlay','mayaacc-voucher-type-config','mvtConfirm','mayaacc-alter-other','mayaacc-sound-settings','mayaacc-backup','mayaacc-stock-group-overlay','mayaacc-stock-group-config','msgConfirm','msgTree','mayaacc-stock-cat-overlay','mayaacc-stock-cat-config','mscConfirm','mscTree','mayaacc-currency-overlay','mayaacc-currency-config','mcurConfirm','mayaacc-voucher-entry-config','mveOtherDialog','mveMasterPicker','alterMasterDialog','alterGroupPickerDialog','mayaacc-alter-group-form','alterLedgerPickerDialog','alterPriceListPickerDialog','alterCurrencyPickerDialog','alterStockGroupPickerDialog','alterStockCategoryPickerDialog','mayaacc-alter-ledger-form','mcf-ov','maya-security-dialog','maya-setup-screen','maya-unlock-screen','mayaacc-reports-overlay','mayaacc-voucher-entry-overlay','mayaInvDesigner','mdb-ov','mdt-ov','mxc-ov','mhp-ov','mpy-ov','mbm-ov','miox-ov'];
+  var __mayaToastBlockIds=['createMasterDialog','mayaacc-group-overlay','mayaacc-group-config','mgConfirm','mgTree','mayaacc-ledger-overlay','mayaacc-ledger-config','mlgConfirm','mlgTree','mayaacc-stock-overlay','mayaacc-stock-config','msiConfirm','msiTree','mayaacc-hsn-finder','mayaacc-unit-overlay','mayaacc-unit-config','muConfirm','mayaacc-godown-overlay','mayaacc-godown-config','mgdConfirm','mgdTree','maya-pl-ov','maya-pl-config','mayaacc-cost-centre-overlay','mayaacc-cost-centre-config','mccConfirm','mccTree','mayaacc-voucher-type-overlay','mayaacc-voucher-type-config','mvtConfirm','mayaacc-alter-other','mayaacc-sound-settings','mayaacc-backup','mayaacc-stock-group-overlay','mayaacc-stock-group-config','msgConfirm','msgTree','mayaacc-stock-cat-overlay','mayaacc-stock-cat-config','mscConfirm','mscTree','mayaacc-currency-overlay','mayaacc-currency-config','mcurConfirm','mayaacc-voucher-entry-config','mveOtherDialog','mveMasterPicker','alterMasterDialog','alterGroupPickerDialog','mayaacc-alter-group-form','alterLedgerPickerDialog','alterPriceListPickerDialog','alterCurrencyPickerDialog','alterStockGroupPickerDialog','alterStockCategoryPickerDialog','mayaacc-alter-ledger-form','mcf-ov','maya-security-dialog','maya-setup-screen','maya-unlock-screen','mayaacc-reports-overlay','mayaacc-coa-config','mayaacc-voucher-entry-overlay','mayaInvDesigner','mdb-ov','mdt-ov','mxc-ov','mhp-ov','mpy-ov','mbm-ov','miox-ov'];
   function __mayaToastElOpen(el){
     if(!el)return false;
     if(el.classList.contains('on')||el.classList.contains('is-open'))return true;
@@ -12951,6 +12951,13 @@ body.maya-no-company #companySetup button[onclick="showDashboard()"]{display:non
  }
  window.addEventListener('keydown',function(e){
   if(!C.isOpen())return;
+  /* CoA F12 config box owns the keyboard while open. This handler is
+     registered before the CoA handler, so yield every key to it — otherwise
+     Escape/Enter/arrows with focus in the search box are swallowed here
+     (Escape clears/blurs the search) and never reach the box. Returning
+     without stopping propagation lets the CoA handler close/toggle it. */
+  var _cc=document.getElementById('mayaacc-coa-config');
+  if(_cc&&_cc.style.display==='block')return;
   const k=e.key,lk=k.length===1?k.toLowerCase():'';
   if(menu()&&!menu().hidden){
    e.preventDefault();e.stopImmediatePropagation();
@@ -21233,10 +21240,17 @@ function unhideLedger(name){if(!name)return;writeHidden(readHidden().filter(func
   +'#mayaacc-reports-overlay.mrp-coa-view .mrp-table tr.coa-sec td{background:#dfe8fa;color:#233a6b;font-weight:800;letter-spacing:.4px;padding:8px 12px}'
   +'#mayaacc-coa-config{display:none;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1020px,94vw);max-height:calc(100vh - 60px);background:#fff;border:1px solid #dbe4ec;border-radius:10px;box-shadow:0 24px 70px rgba(15,25,50,.35);z-index:11000;overflow:auto}'
   +'#mayaacc-coa-config .cfgcols{display:flex;gap:36px;padding-right:22px}'
+  +'#mayaacc-coa-config .mlgc-head{padding:14px 20px 10px}'
+  +'#mayaacc-coa-config .mlgc-head h3{font-size:15px}'
+  +'#mayaacc-coa-config .mlgc-body{padding:12px 24px 14px;max-height:calc(100vh - 260px)}'
+  +'#mayaacc-coa-config .mlgc-option{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 8px;font-size:13px;border:0;border-bottom:1px solid #f0f2f6;border-radius:6px;background:transparent;margin:0;cursor:pointer}'
+  +'#mayaacc-coa-config .mlgc-option .v{font-weight:700;color:#172033;flex:none}'
+  +'#mayaacc-coa-config .mlgc-option input{display:none}'
+  +'#mayaacc-coa-config .mlgc-option:hover{background:#f4f7fd}'
   +'#mayaacc-coa-config .mlgc-option.mlgc-focus{background:#edf1fb;outline:none;box-shadow:none}'
   +'#mayaacc-coa-config .mlgc-ind{position:absolute;right:10px;font-size:11px;color:#7a8798;font-weight:700;z-index:3;pointer-events:none}'
   +'#mayaacc-coa-config .mlgc-ind.top{top:60px}'
-  +'#mayaacc-coa-config .mlgc-ind.bot{bottom:64px}';
+  +'#mayaacc-coa-config .mlgc-ind.bot{bottom:12px}';
   +'#mtl-summary b{color:#1f3f86}#mtl-summary .mtl-diff b{color:#a02424}';
   document.head.appendChild(s);
 })();
@@ -21806,16 +21820,18 @@ function coaCfgBuild(){
   var b=$('mayaacc-coa-config');
   if(b)return b;
   b=document.createElement('div');b.id='mayaacc-coa-config';b.setAttribute('aria-hidden','true');
-  b.innerHTML='<div class="mlgc-head"><button class="mlgc-close" type="button" id="coaCfgX">×</button><h3 id="coaCfgTitle">Configure</h3><p>List display options for this company. Ctrl+A saves, Esc closes without saving.</p></div>'
+  b.innerHTML='<div class="mlgc-head"><button class="mlgc-close" type="button" id="coaCfgX">×</button><h3 id="coaCfgTitle">Configure</h3></div>'
     +'<span class="mlgc-ind top" style="display:none">▲</span>'
     +'<div class="mlgc-body"><div class="cfgcols"><div class="cfgcol" id="coaCfgColA"></div><div class="cfgcol" id="coaCfgColB"></div></div></div>'
-    +'<span class="mlgc-ind bot" style="display:none">▼</span>'
-    +'<div class="mlgc-footer"><span class="mlgc-status">Ctrl+A saves · Esc closes without saving</span><span style="display:flex;gap:8px"><button type="button" id="coaCfgCloseBtn">Close</button><button type="button" class="primary" id="coaCfgSaveBtn">Save (Ctrl+A)</button></span></div>';
+    +'<span class="mlgc-ind bot" style="display:none">▼</span>';
   document.body.appendChild(b);
   $('coaCfgX').addEventListener('click',function(){closeCoaConfig();});
-  $('coaCfgCloseBtn').addEventListener('click',function(){closeCoaConfig();});
-  $('coaCfgSaveBtn').addEventListener('click',function(){saveCoaConfig(true);});
-  b.addEventListener('click',function(e){var row=e.target.closest('.mlgc-option');if(row)toggleCoaCfgRow(row);});
+  /* Canonical label-row pattern (Ledger/Group F12): the checkbox IS the
+     input — a label click toggles it natively and the change event syncs
+     the draft. The click handler only moves the keyboard focus; toggling
+     here as well would double-flip (label click + synthetic input click). */
+  b.addEventListener('click',function(e){var row=e.target.closest('.mlgc-option');if(row){var a=coaCfgControls(),i=a.indexOf(row);if(i>=0){coaCfgIndex=i;paintCoaConfig();}}});
+  b.addEventListener('change',function(e){var cb=e.target&&e.target.closest?e.target.closest('input[type=checkbox]'):null;if(!cb)return;var row=cb.closest('.mlgc-option');if(!row||!row.dataset||!row.dataset.opt||!coaCfgDraft)return;coaCfgDraft[row.dataset.opt]=cb.checked;var v=row.querySelector('.v');if(v)v.textContent=': '+(cb.checked?'Yes':'No');});
   var bd=b.querySelector('.mlgc-body');
   if(bd)bd.addEventListener('scroll',syncCoaCfgIndicators);
   return b;
@@ -21827,23 +21843,29 @@ function coaCfgRender(){
   [['coaCfgColA',opts.slice(0,half)],['coaCfgColB',opts.slice(half)]].forEach(function(pair){
     var el=$(pair[0]);if(!el)return;
     el.innerHTML=pair[1].map(function(o){
-      return '<div class="mlgc-option" tabindex="0" data-opt="'+o.key+'"><div><strong>'+esc(o.label)+'</strong><small>'+esc(o.hint)+'</small></div><label class="mlgc-check"><input type="checkbox"'+(cfg[o.key]?' checked':'')+'><span></span></label></div>';
+      return '<label class="mlgc-option" tabindex="0" data-opt="'+o.key+'"><span>'+esc(o.label)+'</span><span class="v">: '+(cfg[o.key]?'Yes':'No')+'</span><input type="checkbox"'+(cfg[o.key]?' checked':'')+'></label>';
     }).join('');
   });
   coaCfgIndex=0;paintCoaConfig();
 }
-function coaCfgControls(){return Array.prototype.slice.call(document.querySelectorAll('#mayaacc-coa-config .mlgc-option, #mayaacc-coa-config .mlgc-footer button'));}
+function coaCfgControls(){return Array.prototype.slice.call(document.querySelectorAll('#mayaacc-coa-config .mlgc-option'));}
 function paintCoaConfig(){var a=coaCfgControls();a.forEach(function(x,i){x.classList.toggle('mlgc-focus',i===coaCfgIndex);});if(coaCfgIndex>=0&&a[coaCfgIndex])a[coaCfgIndex].scrollIntoView({block:'nearest'});}
 function toggleCoaCfgRow(row){
   if(!row||!row.dataset||!row.dataset.opt||!coaCfgDraft)return;
   var k=row.dataset.opt;coaCfgDraft[k]=!coaCfgDraft[k];
   var cb=row.querySelector('input[type=checkbox]');if(cb)cb.checked=coaCfgDraft[k];
+  var v=row.querySelector('.v');if(v)v.textContent=': '+(coaCfgDraft[k]?'Yes':'No');
 }
 function openCoaConfig(){
   var cur=curView2();if(!cur||!isCoaView(cur.view)){toast('Configuration is not available on this screen.');return;}
   coaCfgView=cur.view;coaCfgDraft=coaCfgRead();
   coaCfgBuild();coaCfgRender();
   var b=$('mayaacc-coa-config');b.style.display='block';b.setAttribute('aria-hidden','false');
+  /* v12b #3: a toast must never float over this box. The global toast sync
+     cannot drop them here — the enclosing reports overlay is itself a
+     blocking screen, so there is no false->true transition while inside a
+     report. Drop pre-existing toasts on open, like other dialogs do. */
+  try{var _th=document.getElementById('mayaToastHost');if(_th)_th.querySelectorAll('.maya-toast').forEach(function(t){t.remove();});}catch(_e){}
   if(window.__mayaTopScroll)window.__mayaTopScroll('#mayaacc-coa-config');
   coaCfgIndex=0;paintCoaConfig();syncCoaCfgIndicators();
 }
@@ -21870,7 +21892,7 @@ window.addEventListener('keydown',function(e){
   var k=e.key;
   if(k==='Escape'||k==='F12'){closeCoaConfig();return;}
   if(k==='ArrowDown'||k==='ArrowUp'){var a=coaCfgControls();if(a.length){coaCfgIndex=(coaCfgIndex+(k==='ArrowDown'?1:-1)+a.length)%a.length;paintCoaConfig();}return;}
-  if(k==='Enter'||k===' '){var els=coaCfgControls(),el=els[coaCfgIndex];if(el){if(el.tagName==='BUTTON')el.click();else toggleCoaCfgRow(el);}return;}
+  if(k==='Enter'||k===' '){var els=coaCfgControls(),el=els[coaCfgIndex];if(el)toggleCoaCfgRow(el);return;}
   if(e.ctrlKey&&!e.altKey&&!e.metaKey&&k.toLowerCase()==='a'){saveCoaConfig(true);return;}
   if(e.ctrlKey&&!e.altKey&&!e.metaKey&&k.toLowerCase()==='s'){saveCoaConfig(false);return;}
 },true);
